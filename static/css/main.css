@@ -1,0 +1,204 @@
+/* ==========================================================================
+   IPL CYBER INTELLIGENCE — MAIN.CSS
+   Global variables, resets, layout standards, typography.
+   Never hardcode colors — always use the CSS variables below.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* Colors */
+  --bg: #0D1117;
+  --card: #161B22;
+  --border: #30363D;
+  --primary: #58A6FF;
+  --success: #3FB950;
+  --danger: #F85149;
+  --warning: #D29922;
+  --text-white: #F0F6FC;
+  --text-secondary: #8B949E;
+
+  /* Derived / rgba helpers */
+  --primary-glow: rgba(88, 166, 255, 0.35);
+  --success-glow: rgba(63, 185, 80, 0.35);
+  --danger-glow: rgba(248, 81, 73, 0.35);
+  --overlay-bg: rgba(13, 17, 23, 0.86);
+
+  /* Fonts */
+  --font-heading: 'Orbitron', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+
+  /* Radius */
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --radius-input: 8px;
+  --radius-popup: 12px;
+
+  /* Layout */
+  --max-width: 1200px;
+  --page-padding: 32px;
+  --card-gap: 24px;
+  --section-gap: 40px;
+
+  /* Motion */
+  --transition-fast: 0.2s ease;
+  --transition-shake: 250ms;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-width: 1280px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: 0.02em;
+  color: var(--text-white);
+}
+
+code, pre, .mono {
+  font-family: var(--font-code);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+/* ---- Animated background layer (behind everything) --------------------- */
+#animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(88, 166, 255, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(63, 185, 80, 0.06), transparent 45%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+#animated-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(88, 166, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(88, 166, 255, 0.04) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.5;
+}
+
+/* ---- Page structure ----------------------------------------------------- */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--page-padding);
+  min-height: calc(100vh - 140px);
+}
+
+header {
+  border-bottom: 1px solid var(--border);
+  background: rgba(22, 27, 34, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+header .header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header .brand {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+header .brand .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success-glow);
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 20px 32px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+/* ---- Sections ------------------------------------------------------------ */
+section + section {
+  margin-top: var(--section-gap);
+}
+
+.grid {
+  display: grid;
+  gap: var(--card-gap);
+}
+
+/* ---- Scrollbar ------------------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* ---- Text selection -------------------------------------------------------- */
+::selection {
+  background: var(--primary);
+  color: var(--bg);
+}
+
+/* ---- Utility ---------------------------------------------------------------- */
+.text-secondary { color: var(--text-secondary); }
+.text-primary { color: var(--primary); }
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+.text-warning { color: var(--warning); }
+.text-center { text-align: center; }
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.hidden { display: none !important; }

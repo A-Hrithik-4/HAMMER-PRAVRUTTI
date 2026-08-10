@@ -1,0 +1,265 @@
+/* ==========================================================================
+   IPL Mega Auction — Executive Victory Screen
+   ========================================================================== */
+
+/* 1. Completely Hide Header & Navigation */
+header {
+  display: none !important;
+}
+
+/* 1b. base.html renders a shared #animated-bg layer before <main> on every
+   page. On the victory page it can sit directly on top of the body::before
+   background below and hide it completely, which is almost certainly why
+   the blurred auction background wasn't visible. Victory page supplies its
+   own background system, so the shared layer is neutralized here. */
+#animated-bg {
+  display: none !important;
+}
+
+/* 2. Blurred Auction Background Image */
+body, 
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: #030712 !important;
+  color: #ffffff !important;
+  font-family: var(--font-sans, 'Inter', -apple-system, sans-serif);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Background image layer with soft blur and dark vignette overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: -5%;
+  left: -5%;
+  width: 110vw;
+  height: 110vh;
+  background: 
+    radial-gradient(
+      circle at center,
+      rgba(15, 23, 42, 0.4) 0%,
+      rgba(3, 7, 18, 0.86) 90%
+    ),
+    /* NOTE: victory.css is served from /static/css/victory.css, so the
+       image lives two levels up from here — /static/images/auction.jpeg —
+       which is reached with "../images/...", not "../../images/...".
+       The old path escaped outside /static entirely, AND had the wrong
+       extension (.jpg vs the actual .jpeg file) — both 404'd. */
+    url('../images/auction.jpeg') center/cover no-repeat !important;
+  filter: blur(5px) brightness(0.68);
+  z-index: -2;
+  transform: scale(1.03);
+}
+
+/* Fullscreen Confetti Canvas Layer */
+.confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 3. Centered Layout Wrapper */
+main {
+  padding: 0 !important;
+}
+
+.victory-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+
+/* 4. Luxury Glassmorphism Card */
+.victory-card {
+  background: rgba(15, 23, 42, 0.55) !important;
+  border: 1px solid rgba(234, 179, 8, 0.35) !important;
+  border-radius: 20px;
+  padding: 52px 44px;
+  max-width: 620px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8),
+              0 0 40px rgba(234, 179, 8, 0.12);
+  animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* 5. Gold Auction Badge */
+.auction-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.2), rgba(202, 138, 4, 0.1));
+  border: 1px solid rgba(234, 179, 8, 0.5);
+  color: #fef08a;
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.2);
+}
+
+.auction-badge svg {
+  width: 16px;
+  height: 16px;
+  color: #eab308;
+}
+
+/* 6. Typography */
+.victory-heading {
+  font-family: var(--font-heading, 'Orbitron', sans-serif);
+  font-size: 32px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 4px;
+  margin: 0;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+}
+
+.team-title {
+  font-family: var(--font-heading, 'Orbitron', sans-serif);
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #ca8a04 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 8px 0 0;
+  letter-spacing: 2px;
+}
+
+.victory-description {
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 18px auto 0;
+  max-width: 500px;
+}
+
+/* 7. Summary Credentials Card */
+.summary-card {
+  background: rgba(3, 7, 18, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-top: 32px;
+  text-align: left;
+}
+
+.summary-header {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.summary-divider {
+  height: 1px;
+  background: linear-gradient(90deg, rgba(234, 179, 8, 0.4) 0%, rgba(255, 255, 255, 0.05) 100%);
+  margin: 12px 0 16px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.summary-row:last-child {
+  margin-bottom: 0;
+}
+
+.summary-label {
+  color: #64748b;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.summary-value {
+  font-weight: 700;
+  font-family: var(--font-code, 'JetBrains Mono', monospace);
+}
+
+.success-text {
+  color: #22c55e;
+}
+
+.gold-text {
+  color: #eab308;
+}
+
+.white-text {
+  color: #f8fafc;
+}
+
+/* 8. Auction Primary Gold Button */
+.action-wrapper {
+  margin-top: 36px;
+}
+
+.btn-auction-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 52px;
+  background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+  color: #0f172a;
+  border: 1px solid #fef08a;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+  box-shadow: 0 10px 25px rgba(234, 179, 8, 0.3);
+  transition: all 0.25s ease;
+}
+
+.btn-auction-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  box-shadow: 0 14px 32px rgba(234, 179, 8, 0.45);
+}
+
+@media (max-width: 480px) {
+  .victory-card {
+    padding: 36px 24px;
+  }
+  .victory-heading {
+    font-size: 24px;
+  }
+  .team-title {
+    font-size: 20px;
+  }
+}

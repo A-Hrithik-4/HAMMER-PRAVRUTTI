@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Level 0 — Stay Alert{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level1.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
+  <div class="state-icon">EVENT PAUSED</div>
+  <h2>Hold your position, Analyst.</h2>
+  <p>Command has paused the mission. Play will resume shortly.</p>
+</div>
+<div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
+  <div class="state-icon">TERMINAL FROZEN</div>
+  <h2>Your terminal has been frozen</h2>
+  <p>Contact Command for reactivation.</p>
+</div>
+
+<div style="max-width: 640px; margin: 40px auto 0;">
+  <div class="badge playing"><i data-lucide="shield-alert"></i> LEVEL 0 — STAY ALERT</div>
+  <h1 class="mt-16" style="font-size: 26px;">ORIENTATION PROTOCOL</h1>
+  <p class="mt-8">Before we begin, a routine check for all field analysts.</p>
+
+  <div class="card mt-24">
+    <div class="card-title">Quick Check</div>
+    <p style="color: var(--text-white); font-size: 16px; margin-bottom: 20px;">
+      Who is the Prime Minister of India?
+    </p>
+
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
+      <button class="btn btn-secondary" data-choice="a">A. Narendra Modi</button>
+      <button class="btn btn-secondary" data-choice="b">B. Thalapathy Vijay</button>
+      <button class="btn btn-secondary" data-choice="c">C. Virat Kohli</button>
+      <button class="btn btn-secondary" data-choice="d">D. Hrithik</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/levels/level0.js') }}"></script>
+{% endblock %}

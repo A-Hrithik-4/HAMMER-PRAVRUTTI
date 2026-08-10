@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Level 3 — System Authentication{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level3.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
+  <div class="state-icon">EVENT PAUSED</div>
+  <h2>Hold your position, Analyst.</h2>
+</div>
+<div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
+  <div class="state-icon">TERMINAL FROZEN</div>
+  <h2>Your terminal has been frozen</h2>
+</div>
+
+<div class="level3-wrapper">
+  <div class="badge playing text-center"><i data-lucide="lock"></i> LEVEL 3 — SYSTEM AUTHENTICATION</div>
+
+  <!-- SIDE-BY-SIDE GRID CONTAINER -->
+  <div class="level3-grid mt-24">
+    
+    <!-- LEFT CARD: SECURITY PASSCODE -->
+    <div class="card level3-card" id="passcode-card">
+      <div class="card-title text-center">Security Passcode</div>
+      <p class="card-hint text-center">
+        "Some secrets aren't displayed on screen — they live in the skeleton of the code."
+        <br>
+        <span class="source-hint">Source : 84</span>
+      </p>
+      <div class="field">
+        <input class="input level3-input text-center" id="passcode-input" placeholder="SECURITY PASSCODE" autocomplete="off">
+      </div>
+      <button class="btn btn-primary btn-block mt-16 level3-btn" id="unlock-btn">
+        <i data-lucide="unlock"></i> UNLOCK DOSSIER
+      </button>
+    </div>
+
+    <!-- RIGHT CARD: BLURRED DOSSIER (UNBLURS ON PASSCODE) -->
+    <div class="card level3-card dossier-card locked-card" id="dossier-card">
+      <div class="lock-overlay" id="dossier-lock-overlay">
+        <i data-lucide="shield-alert" class="lock-icon"></i>
+        <span>ENCRYPTED DOSSIER</span>
+      </div>
+      
+      <div class="dossier-content">
+        <div class="card-title text-center">Dossier #185</div>
+        <h2 class="dossier-name">Virat Kohli</h2>
+        <p class="mt-8 dossier-stat"><strong>113 (50)</strong> — 12 Fours · 8 Sixes</p>
+        <p class="text-secondary mt-8">Rain-shortened match.</p>
+
+        <div class="mt-24 dossier-question-box">
+          <p class="question-header">FINAL QUESTION</p>
+          <p class="question-body mt-8">How many overs per side was this match reduced to?</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PASSCODE : 18_MAY_2016 -->
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/levels/level3.js') }}"></script>
+{% endblock %}

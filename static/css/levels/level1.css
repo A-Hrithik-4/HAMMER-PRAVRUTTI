@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Level 1 — Algorithmic Logic & Decision Tree Theme
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,800;1,400&display=swap');
+
+body, 
+html {
+  background: #030708 !important;
+  color: #e2e8f0 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  min-height: 100vh;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.level5-wrapper {
+  max-width: 900px;
+  margin: 30px auto 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 0 16px;
+}
+
+.level5-wrapper::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  width: 500px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Badge Header */
+.badge {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(6, 78, 59, 0.2) !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  color: #34d399 !important;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+/* Cards */
+.card.level5-card {
+  position: relative;
+  width: 100%;
+  background: #080d0f !important;
+  border: 1px solid #162421 !important;
+  border-radius: 12px;
+  padding: 24px 28px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 
+              0 0 0 1px rgba(16, 185, 129, 0.05) !important;
+  box-sizing: border-box;
+}
+
+.card.level5-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #10b981, transparent);
+  opacity: 0.6;
+}
+
+.card-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px dashed #162421;
+  padding-bottom: 12px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f8fafc !important;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.status-indicator {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.status-indicator.warning {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.status-indicator.success {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.card-hint {
+  color: #94a3b8 !important;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Code Syntax Styling */
+.code-editor {
+  background: #030708;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+}
+
+.code-editor pre {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.code-comment { color: #64748b; font-style: italic; }
+.code-var { color: #f8fafc; }
+.code-num { color: #f59e0b; }
+.code-keyword { color: #f43f5e; font-weight: 600; }
+
+/* Execution Inputs */
+.execution-terminal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.field {
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+}
+
+.input.level5-input {
+  width: 100%;
+  background: #030708 !important;
+  border: 1px solid #1e293b !important;
+  color: #34d399 !important;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 2px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.input.level5-input:focus {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+}
+
+.btn.level5-btn {
+  width: 100%;
+  max-width: 340px;
+  background: #0f172a !important;
+  border: 1px solid #10b981 !important;
+  color: #34d399 !important;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btn.level5-btn:hover:not(:disabled) {
+  background: #10b981 !important;
+  color: #022c22 !important;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important;
+}
+
+.btn.level5-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  border-color: #334155 !important;
+  color: #64748b !important;
+}
+
+/* Decision Tree Diagram Box */
+.tree-container {
+  background: #030708;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.ascii-tree {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  line-height: 1.25;
+  color: #38bdf8;
+  white-space: pre;
+}
+
+/* Error Shake */
+.input.error {
+  border-color: #f43f5e !important;
+  animation: micro-shake 0.25s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes micro-shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.decision-tree-card {
+  animation: fadeInUp 0.4s ease-out;
+}

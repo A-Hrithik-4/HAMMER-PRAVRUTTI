@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Register — IPL Cyber Intelligence{% endblock %}
+
+{% block content %}
+<div style="max-width: 440px; margin: 60px auto 0;">
+  <div class="text-center mt-8">
+    <h1 style="font-size: 24px;">ANALYST REGISTRATION</h1>
+    <p class="mt-8">Enter your team name to receive field clearance.</p>
+  </div>
+
+  <form class="card mt-32" method="POST" action="{{ url_for('register') }}" id="register-form">
+    <div class="field">
+      <label for="team_name">Team Name</label>
+      <input
+        class="input {% if error %}error{% endif %}"
+        type="text"
+        id="team_name"
+        name="team_name"
+        maxlength="30"
+        placeholder="e.g. CHENNAI_SUPER_ANALYSTS"
+        autocomplete="off"
+        required
+      >
+      {% if error %}
+        <div class="error-message">{{ error }}</div>
+      {% endif %}
+      <p class="text-secondary" style="font-size: 12px;">Max 30 characters · One laptop per team.</p>
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block mt-24">
+      <i data-lucide="log-in"></i> REGISTER
+    </button>
+  </form>
+</div>
+{% endblock %}

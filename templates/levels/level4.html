@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Level 4 — Encrypted Tactical Intercept{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level4.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
+  <div class="state-icon">EVENT PAUSED</div>
+  <h2>Hold your position, Analyst.</h2>
+</div>
+<div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
+  <div class="state-icon">TERMINAL FROZEN</div>
+  <h2>Your terminal has been frozen</h2>
+</div>
+
+<div class="level4-wrapper">
+  <div class="badge playing text-center">
+    <i data-lucide="radio-tower"></i> LEVEL 4 — ENCRYPTED TACTICAL INTERCEPT
+  </div>
+
+  <!-- 2x2 GRID LAYOUT (2 TOP, 2 DOWN) -->
+  <div class="level4-grid mt-24">
+    
+    <!-- BLOCK 1 (TOP-LEFT): QUESTION 1 -->
+    <div class="card level4-card" id="q1-card">
+      <div class="intel-tag"><i data-lucide="shield-alert"></i> INTERCEPT Q-01</div>
+      <p class="question-text mt-12">
+        How many individual players crossed the ₹20 Crore barrier in the history of IPL auctions across all seasons?
+      </p>
+      <div class="field mt-16">
+        <input class="input level4-input text-center" id="q1-input" placeholder="ENTER NUMBER" autocomplete="off">
+      </div>
+      <button class="btn level4-btn mt-16" id="q1-btn">
+        <i data-lucide="shield-check"></i> VERIFY ANSWER
+      </button>
+    </div>
+
+    <!-- BLOCK 2 (TOP-RIGHT): CIPHER 1 (LOCKED UNTIL Q1 VERIFIED) -->
+    <div class="card level4-card cipher-card locked-card" id="cipher-card-1">
+      <div class="lock-overlay" id="lock-overlay-1">
+        <i data-lucide="lock" class="lock-icon"></i>
+        <span>FREQUENCY #1 ENCRYPTED</span>
+      </div>
+
+      <div class="cipher-content">
+        <div class="card-title text-center">Cipher Frequency #1</div>
+        <div class="frequency-display mt-12" id="freq-display-1">+0</div>
+        
+        <div class="transmission-wrap mt-16" id="trans-wrap-1" style="display: none;">
+          <div class="transmission-label">INTERCEPTED TRANSMISSION</div>
+          <div class="transmission-block mt-8" id="trans-text-1">---</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCK 3 (BOTTOM-LEFT): QUESTION 2 -->
+    <div class="card level4-card" id="q2-card">
+      <div class="intel-tag"><i data-lucide="shield-alert"></i> INTERCEPT Q-02</div>
+      <p class="question-text mt-12">
+        What is the maximum number of runs ever scored off a single over in IPL history?
+      </p>
+      <div class="field mt-16">
+        <input class="input level4-input text-center" id="q2-input" placeholder="ENTER NUMBER" autocomplete="off">
+      </div>
+      <button class="btn level4-btn mt-16" id="q2-btn">
+        <i data-lucide="shield-check"></i> VERIFY ANSWER
+      </button>
+    </div>
+
+    <!-- BLOCK 4 (BOTTOM-RIGHT): CIPHER 2 (LOCKED UNTIL Q2 VERIFIED) -->
+    <div class="card level4-card cipher-card locked-card" id="cipher-card-2">
+      <div class="lock-overlay" id="lock-overlay-2">
+        <i data-lucide="lock" class="lock-icon"></i>
+        <span>FREQUENCY #2 ENCRYPTED</span>
+      </div>
+
+      <div class="cipher-content">
+        <div class="card-title text-center">Cipher Frequency #2</div>
+        <div class="frequency-display mt-12" id="freq-display-2">+0</div>
+        
+        <div class="transmission-wrap mt-16" id="trans-wrap-2" style="display: none;">
+          <div class="transmission-label">INTERCEPTED TRANSMISSION</div>
+          <div class="transmission-block mt-8" id="trans-text-2">---</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/levels/level4.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,286 @@
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 3px, 6px 100%;
+  opacity: 0.8;
+}
+.morse-chart-trigger {
+  background: none;
+  border: none;
+  outline: none;
+  color: #00e5ff;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease, text-shadow 0.2s ease;
+}
+
+.morse-chart-trigger:hover {
+  opacity: 0.8;
+  text-shadow: 0 0 8px #00e5ff;
+}
+/* =========================================================
+   MORSE CODE CHART — LARGE / READABLE
+========================================================= */
+
+#morse-chart-modal > .card {
+  max-width: 700px !important;
+  width: 92% !important;
+  max-height: 88vh !important;
+  padding: 28px !important;
+}
+
+/* Chart heading */
+#morse-chart-modal .card-title {
+  font-size: 16px !important;
+  margin-bottom: 22px !important;
+}
+
+/* Section headings */
+#morse-chart-modal .card-title + div,
+#morse-chart-modal .card > div[style*="font-weight:bold"] {
+  font-size: 14px !important;
+}
+
+/* Morse letter/number entries */
+#morse-chart-modal .card > div[style*="grid-template-columns"] {
+  font-size: 14px !important;
+  line-height: 1.8 !important;
+}
+
+/* A-Z grid */
+#morse-chart-modal .card > div[style*="minmax(65px"] {
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 10px 18px !important;
+}
+
+/* 0-9 grid */
+#morse-chart-modal .card > div[style*="minmax(80px"] {
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 10px 18px !important;
+}
+
+/* Close button */
+#morse-close-btn {
+  font-size: 13px !important;
+  padding: 5px 12px !important;
+}
+.matrix-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  opacity: 0.35;
+}
+
+.matrix-column {
+  font-family: monospace;
+  font-size: 11px;
+  color: #00ff66;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  white-space: nowrap;
+  animation: matrixScroll linear infinite;
+  text-shadow: 0 0 8px #00ff66;
+}
+
+.col-fast { animation-duration: 4.5s; }
+.col-mid { animation-duration: 7s; color: #00e5ff; text-shadow: 0 0 8px #00e5ff; }
+.col-slow { animation-duration: 11s; }
+
+.matrix-column:nth-child(2n) { animation-delay: -1s; }
+.matrix-column:nth-child(3n) { animation-delay: -2.5s; }
+.matrix-column:nth-child(5n) { animation-delay: -4s; }
+
+@keyframes matrixScroll {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.entire-page-rotated {
+  transform: rotate(180deg);
+  -webkit-transform: rotate(180deg);
+  transform-origin: center center;
+  position: relative;
+  z-index: 1;
+}
+
+.noise-stage {
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  user-select: none;
+  padding: 20px 0;
+}
+
+.hacker-alert-bar {
+  background: rgba(255, 0, 85, 0.15);
+  border: 1px solid #ff0055;
+  color: #ff0055;
+  font-family: monospace;
+  font-size: 11px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  text-align: center;
+  letter-spacing: 0.05em;
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+}
+
+.blink-text {
+  animation: blinkAnim 1s infinite;
+  font-weight: bold;
+}
+
+@keyframes blinkAnim {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.cyber-border {
+  border: 1px dashed rgba(0, 229, 255, 0.3) !important;
+  box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.05);
+}
+
+.cyber-border-green {
+  border: 1px solid rgba(0, 255, 102, 0.4) !important;
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.1);
+}
+
+.system-grid-noise {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  opacity: 0.85;
+}
+
+.noise-card {
+  background: rgba(10, 15, 26, 0.85);
+  padding: 14px;
+  border-radius: 6px;
+}
+
+.noise-title {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  color: #00e5ff;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.noise-code {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.terminal-noise-container {
+  background: rgba(5, 10, 20, 0.95);
+  opacity: 0.9;
+}
+
+.noise-log-stream {
+  font-family: monospace;
+  font-size: 12px;
+  color: #00ffaa;
+  line-height: 1.6;
+  max-height: 180px;
+  overflow-y: hidden;
+  text-shadow: 0 0 4px rgba(0, 255, 170, 0.4);
+}
+
+.st-trg,
+.st-trg:hover,
+.st-trg:focus,
+.st-trg:active,
+.st-trg:visited {
+  background: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  display: inline !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+#ctx-sys-node {
+  position: fixed;
+  background: rgba(10, 15, 26, 0.95);
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  border-radius: 8px;
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 9999;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+#ctx-sys-node.active {
+  display: flex;
+}
+
+#ctx-sys-node .sys-item {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text-white);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  font-family: monospace;
+}
+
+#ctx-sys-node .sys-item:hover {
+  background: rgba(0, 229, 255, 0.15);
+  color: #00e5ff;
+}
+
+.shake-btn {
+  animation: shakeBtn 0.3s ease-in-out;
+}
+
+@keyframes shakeBtn {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.glitching {
+  animation: glitchAnim 0.5s ease-in-out forwards;
+}
+
+@keyframes glitchAnim {
+  0% { opacity: 1; transform: rotate(180deg) scale(1); filter: blur(0); }
+  50% { opacity: 0.5; transform: rotate(180deg) scale(1.02) skewX(5deg); filter: blur(4px); }
+  100% { opacity: 0; transform: rotate(180deg) scale(0.95); filter: blur(10px); }
+}

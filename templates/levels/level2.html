@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Level 2 — System Diagnostics & Machine Memory{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level2.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
+  <div class="state-icon">EVENT PAUSED</div>
+  <h2>Hold your position, Analyst.</h2>
+</div>
+<div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
+  <div class="state-icon">TERMINAL FROZEN</div>
+  <h2>Your terminal has been frozen</h2>
+</div>
+
+<div class="level2-container">
+  <!-- TOP-RIGHT HACKER / SYSTEM DATA (ONLY BINARY LOGS RETAINED HERE) -->
+  <aside class="top-right-diagnostics">
+    <div class="diag-header">[SYS_DIAG_v2.04] ARCHIVE BUFFER</div>
+    <div class="diag-line">MEM_ADDR_0x01 :: <span class="hidden-ascii-val">BIN: 00111001</span></div>
+    <div class="diag-line">MEM_ADDR_0x02 :: <span class="visible-ascii-val">BIN: 01001010</span></div>
+    <div class="diag-line">MEM_ADDR_0x03 :: <span class="hidden-ascii-val">BIN: 01010011</span></div>
+    <div class="diag-line">MEM_ADDR_0x04 :: <span class="hidden-ascii-val">BIN: 00110000</span></div>
+    <div class="diag-line mt-8 text-secondary">&gt; SYMBOLIC PARITY LOG: PASS</div>
+  </aside>
+
+  <!-- CENTER HEADER -->
+  <div class="badge playing"><i data-lucide="terminal"></i> LEVEL 2 — SYSTEM DIAGNOSTICS</div>
+  <h1 class="mt-16" style="font-size: 26px;">ARCHIVE MATRIX <span class="text-secondary" style="font-size:15px;">v2.3</span></h1>
+
+  <div class="engine-terminal mt-16" id="engine-log">
+    [SCOUTING AI v2.3]<br>
+    Fetching 8-tier archival dataset...<br>
+    <span class="text-secondary">&gt; Solve the grid questions to extract indices.</span><span class="terminal-cursor">▌</span>
+  </div>
+  
+  <!-- CENTER GRID: 8 IPL QUESTIONS -->
+  <div class="quiz-grid mt-24">
+    <div class="quiz-card">
+      <span class="q-num">Q01</span>
+      <p class="q-text">Who bowled the first ball in IPL history?</p>
+    </div>
+    
+    <div class="quiz-card highlight-target">
+      <span class="q-num">Q02</span>
+      <p class="q-text">Which Indian player has scored the most IPL centuries?</p>
+    </div>
+
+    <div class="quiz-card">
+      <span class="q-num">Q03</span>
+      <p class="q-text">Which player has represented the most IPL franchises?</p>
+    </div>
+
+    <div class="quiz-card highlight-target">
+      <span class="q-num">Q04</span>
+      <p class="q-text">Which player is famously known as "Mr. IPL"?</p>
+    </div>
+
+    <div class="quiz-card">
+      <span class="q-num">Q05</span>
+      <p class="q-text">Which Kerala-based franchise featured in the 2011 IPL season?</p>
+    </div>
+
+    <div class="quiz-card">
+      <span class="q-num">Q06</span>
+      <p class="q-text">Who was the most expensive player bought in the 2014 auction?</p>
+    </div>
+
+    <div class="quiz-card highlight-target">
+      <span class="q-num">Q07</span>
+      <p class="q-text">What was MS Dhoni's score in the 2023 IPL Final?</p>
+    </div>
+
+    <div class="quiz-card highlight-target">
+      <span class="q-num">Q08</span>
+      <p class="q-text">Which bowler registered the worst IPL bowling figures (0/76)?</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM ASCII CONVERSION MATRIX (HIDDEN AT THE VERY BOTTOM OF THE PAGE) -->
+  <footer class="bottom-ascii-section mt-32">
+    <div class="ascii-reference-table hidden-ascii-val">
+      <div class="ascii-title">=== ASCII CONVERSION BUFFER ===</div>
+      <div class="ascii-grid">
+        <span>48 ➔ '0'</span><span>49 ➔ '1'</span><span>50 ➔ '2'</span><span>51 ➔ '3'</span><span>52 ➔ '4'</span><span>53 ➔ '5'</span>
+        <span>54 ➔ '6'</span><span>55 ➔ '7'</span><span>56 ➔ '8'</span><span>57 ➔ '9'</span><span>65 ➔ 'A'</span><span>66 ➔ 'B'</span>
+        <span>67 ➔ 'C'</span><span>68 ➔ 'D'</span><span>69 ➔ 'E'</span><span>70 ➔ 'F'</span><span>71 ➔ 'G'</span><span>72 ➔ 'H'</span>
+        <span>73 ➔ 'I'</span><span>74 ➔ 'J'</span><span>75 ➔ 'K'</span><span>76 ➔ 'L'</span><span>77 ➔ 'M'</span><span>78 ➔ 'N'</span>
+        <span>79 ➔ 'O'</span><span>80 ➔ 'P'</span><span>81 ➔ 'Q'</span><span>82 ➔ 'R'</span><span>83 ➔ 'S'</span><span>84 ➔ 'T'</span>
+        <span>85 ➔ 'U'</span><span>86 ➔ 'V'</span><span>87 ➔ 'W'</span><span>88 ➔ 'X'</span><span>89 ➔ 'Y'</span><span>90 ➔ 'Z'</span>
+      </div>
+    </div>
+  </footer>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/levels/level2.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin Access{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 100px auto 0;">
+  <div class="text-center">
+    <h1 style="font-size: 22px;">HOST ACCESS</h1>
+    <p class="mt-8">Restricted to event command only.</p>
+  </div>
+  <form class="card mt-24" method="POST" action="{{ url_for('admin_login') }}">
+    <div class="field">
+      <label for="password">Admin Password</label>
+      <input class="input {% if error %}error{% endif %}" type="password" id="password" name="password" autocomplete="off" required>
+      {% if error %}<div class="error-message">{{ error }}</div>{% endif %}
+    </div>
+    <button type="submit" class="btn btn-primary btn-block mt-24">
+      <i data-lucide="key"></i> ENTER
+    </button>
+  </form>
+</div>
+{% endblock %}

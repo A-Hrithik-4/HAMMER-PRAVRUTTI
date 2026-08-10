@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Access Denied{% endblock %}
+
+{% block content %}
+<div style="max-width: 480px; margin: 100px auto 0;" class="text-center">
+  <div class="badge frozen"><i data-lucide="shield-off"></i> ACCESS DENIED</div>
+  <h1 class="mt-16" style="font-size: 26px;">UNKNOWN TERMINAL</h1>
+  <p class="mt-8">This route does not exist, or your answer wasn't quite right. The system will not tell you which.</p>
+  <a href="javascript:history.back()" class="btn btn-primary mt-32">
+    <i data-lucide="arrow-left-circle"></i> RETURN TO MISSION
+  </a>
+</div>
+{% endblock %}

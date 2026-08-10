@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Live Leaderboard{% endblock %}
+
+{% block header_right %}
+<div id="lb-timer" class="mono" style="font-size: 20px; color: var(--primary);">00:00:00</div>
+{% endblock %}
+
+{% block content %}
+<div class="text-center">
+  <h1 style="font-size: 28px;">MISSION LEADERBOARD</h1>
+  <p class="mt-8">Live standings — auto-refreshing</p>
+</div>
+
+<div class="card mt-32">
+  <table style="width:100%; border-collapse: collapse;">
+    <thead>
+      <tr style="text-align:left; color: var(--text-secondary); font-size: 13px;">
+        <th style="padding: 10px 14px; border-bottom:1px solid var(--border);">Rank</th>
+        <th style="padding: 10px 14px; border-bottom:1px solid var(--border);">Team</th>
+        <th style="padding: 10px 14px; border-bottom:1px solid var(--border);">Level</th>
+        <th style="padding: 10px 14px; border-bottom:1px solid var(--border);">Status</th>
+      </tr>
+    </thead>
+    <tbody id="lb-tbody"></tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>window.TOTAL_LEVELS = {{ total_levels }};</script>
+<script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+{% endblock %}

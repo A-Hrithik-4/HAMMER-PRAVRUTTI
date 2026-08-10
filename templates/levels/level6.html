@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block title %}Level 6 — Distress Frequency{% endblock %}
+
+{% block content %}
+<style>
+  .transmission-container {
+    max-width: 1100px;
+    margin: 28px auto 0;
+  }
+
+  /* 2x2 Grid Layout */
+  .transmission-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .transmission-card {
+    background: rgba(13, 17, 23, 0.85);
+    border: 1px solid var(--border, #21262d);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .transmission-card:hover {
+    border-color: var(--primary, #00f0ff);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .transmission-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .transmission-tag {
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--primary, #00f0ff);
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+
+  .transmission-text {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: 17px;
+    font-weight: 500;
+    color: #f0f6fc;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    word-break: break-word;
+  }
+
+  .instruction-banner {
+    background: rgba(22, 27, 34, 0.6);
+    border: 1px dashed var(--border, #30363d);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-secondary, #8b949e);
+    font-size: 15px;
+    font-family: monospace;
+  }
+
+  .instruction-banner i {
+    color: var(--primary, #00f0ff);
+  }
+
+  /* Responsive switch to single column on medium/small screens */
+  @media (max-width: 768px) {
+    .transmission-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
+  <div class="state-icon">EVENT PAUSED</div>
+  <h2>Hold your position, Analyst.</h2>
+</div>
+<div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
+  <div class="state-icon">TERMINAL FROZEN</div>
+  <h2>Your terminal has been frozen</h2>
+</div>
+
+<div class="transmission-container">
+  <div class="badge playing" style="margin-bottom: 24px; font-size: 14px; padding: 8px 16px;">
+    <i data-lucide="antenna"></i> LEVEL 6 — DISTRESS FREQUENCY
+  </div>
+
+  <div class="card" style="padding: 28px;">
+    <div class="card-title" style="margin-bottom: 24px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 14px; color: var(--text-secondary, #8b949e);">
+      Intercepted Transmissions
+    </div>
+    
+    <!-- 2x2 Grid Layout -->
+    <div class="transmission-grid">
+      <!-- Transmission 1 -->
+      <div class="transmission-card">
+        <div class="transmission-header">
+          <span class="transmission-tag">SIGNAL #01</span>
+        </div>
+        <div class="transmission-text">
+          "The most famous and - . . . - . -.. moment between .--. --- .-.. .-.. .- .-. -.. and ... - .- .-. -.- happened in - .... . / -.-- . .- .-."
+        </div>
+      </div>
+
+      <!-- Transmission 2 -->
+      <div class="transmission-card">
+        <div class="transmission-header">
+          <span class="transmission-tag">SIGNAL #02</span>
+        </div>
+        <div class="transmission-text">
+          "In which year were the -... .- -. / -... .-. --- ... / -... .- -. -. . -.. ?"
+        </div>
+      </div>
+
+      <!-- Transmission 3 -->
+      <div class="transmission-card">
+        <div class="transmission-header">
+          <span class="transmission-tag">SIGNAL #03</span>
+        </div>
+        <div class="transmission-text">
+          "Which year did the famous ... .-.. .- .--. / --. .- - . / .. -. -.-. .. -.. . -. - take place ?"
+        </div>
+      </div>
+
+      <!-- Transmission 4 -->
+      <div class="transmission-card">
+        <div class="transmission-header">
+          <span class="transmission-tag">SIGNAL #04</span>
+        </div>
+        <div class="transmission-text">
+          "In which year did the .... --- .-.. -.-- / - .-. .. -. .. - -.-- end ?"
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  if (typeof IPL !== 'undefined' && IPL.startStatusPolling) {
+    IPL.startStatusPolling();
+  }
+</script>
+{% endblock %}

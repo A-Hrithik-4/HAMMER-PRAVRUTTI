@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Level 7 — Champions Archive{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level7.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
+  <div class="state-icon">EVENT PAUSED</div>
+  <h2>Hold your position, Analyst.</h2>
+</div>
+<div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
+  <div class="state-icon">TERMINAL FROZEN</div>
+  <h2>Your terminal has been frozen</h2>
+</div>
+
+<div class="level7-container">
+  <!-- Top Badge -->
+  <div class="badge playing">
+    <i data-lucide="trophy"></i> LEVEL 7 — CHAMPIONS ARCHIVE (FINAL LEVEL)
+  </div>
+
+  <!-- Main Headers & Description -->
+  <h1 class="level7-title">SYSTEM ALERT</h1>
+  <p class="level7-desc">
+    The IPL Champions Archive has been corrupted. Only candidates with complete knowledge of
+    IPL history can restore the archive and earn Franchise Owner status.
+  </p>
+
+  <!-- Level Content Area -->
+  <div class="card level7-card-wrapper mt-24">
+    <!-- Clean 5-Column Grid -->
+    <div class="archive-grid">
+      {% for year in years %}
+      <div class="archive-box">
+        <input 
+          type="text" 
+          class="archive-input" 
+          data-year="{{ year }}" 
+          placeholder="{{ year }}" 
+          maxlength="10"
+          autocomplete="off"
+        >
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Alert Banner -->
+    <div class="archive-alert" id="archive-alert">
+      <strong class="alert-title">ARCHIVE RESTORATION FAILED</strong>
+      <p class="alert-message">Data Integrity Check Failed. The archive has been reset. Please try again.</p>
+    </div>
+
+    <!-- Centered Action Button -->
+    <div class="btn-wrapper mt-24">
+      <button class="btn btn-primary" id="verify-btn">
+        <i data-lucide="shield-check"></i> VERIFY ARCHIVE
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/levels/level7.js') }}"></script>
+{% endblock %}
