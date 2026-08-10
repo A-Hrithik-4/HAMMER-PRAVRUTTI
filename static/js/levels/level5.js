@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  if (ctxNode) {
+    if (ctxNode) {
     const menuItems = ctxNode.querySelectorAll(".sys-item");
     menuItems.forEach((item) => {
       item.addEventListener("click", () => {
@@ -90,12 +90,14 @@ document.addEventListener("DOMContentLoaded", () => {
             alert("Session lock active.");
             break;
           case "exec":
-            alert("DIRECT OVERRIDE BLOCKED.\n\nInput verification required.");
+            // Trigger the stage unlock and viewport restoration
+            unlockStage();
             break;
         }
       });
     });
   }
+
 
   window.unlockStage = function () {
     if (!stageRotated || !stageBrief) return;
