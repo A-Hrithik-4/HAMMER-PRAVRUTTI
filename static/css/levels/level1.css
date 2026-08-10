@@ -214,22 +214,28 @@ html {
   color: #64748b !important;
 }
 
-/* Decision Tree Diagram Box */
 .tree-container {
   background: #030708;
   border: 1px solid #1e293b;
   border-radius: 8px;
-  padding: 20px;
-  overflow-x: auto;
+  padding: 16px 8px;
+  width: 100%;
+  overflow: hidden;
+  text-align: left;
 }
 
 .ascii-tree {
+  display: block;
+  width: 100%;
   margin: 0;
+  text-align: left;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.25;
   color: #38bdf8;
   white-space: pre;
+  transform: scaleX(0.72);
+  transform-origin: left top;
 }
 
 /* Error Shake */

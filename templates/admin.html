@@ -2,46 +2,324 @@
 {% block title %}Admin Dashboard{% endblock %}
 
 {% block header_right %}
-<a href="{{ url_for('admin_logout') }}" class="btn btn-secondary" style="height:36px; padding:0 16px;">
+<a href="{{ url_for('admin_logout') }}"
+   class="btn btn-secondary"
+   style="height:36px; padding:0 16px;">
   <i data-lucide="log-out"></i> Logout
 </a>
 {% endblock %}
 
 {% block content %}
-<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap: wrap; gap: 16px;">
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<div class="admin-header">
   <div>
-    <div class="badge playing" id="event-status-badge"><i data-lucide="activity"></i> —</div>
-    <h1 class="mt-8" style="font-size: 24px;">EVENT CONTROLS</h1>
+    <div class="badge playing" id="event-status-badge">
+      <i data-lucide="activity"></i> —
+    </div>
+
+    <h1 class="mt-8" style="font-size:24px;">
+      EVENT CONTROL CENTER
+    </h1>
+
+    <p class="text-secondary mt-8">
+      Live event management and team monitoring
+    </p>
   </div>
-  <div id="event-timer" class="mono" style="font-size: 22px; color: var(--primary);">00:00:00</div>
+
+  <div class="admin-timer">
+    <div class="text-secondary" style="font-size:11px; letter-spacing:.08em;">
+      EVENT TIME
+    </div>
+
+    <div id="event-timer"
+         class="mono"
+         style="font-size:24px; color:var(--primary);">
+      00:00:00
+    </div>
+  </div>
 </div>
 
-<div class="card mt-24">
-  <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
-    <button class="btn btn-primary" id="btn-start"><i data-lucide="play"></i> Start Event</button>
-    <button class="btn btn-secondary" id="btn-pause"><i data-lucide="pause"></i> Pause Event</button>
-    <button class="btn btn-secondary" id="btn-resume"><i data-lucide="play-circle"></i> Resume Event</button>
-    <button class="btn btn-danger" id="btn-reset"><i data-lucide="rotate-ccw"></i> Reset Event</button>
+
+<!-- =========================================================
+     LIVE STATISTICS
+========================================================= -->
+
+<div class="admin-stats mt-24">
+
+  <div class="card admin-stat-card">
+    <div class="stat-icon">
+      <i data-lucide="users"></i>
+    </div>
+    <div>
+      <div class="stat-label">TOTAL TEAMS</div>
+      <div class="stat-value" id="stat-total">0</div>
+    </div>
   </div>
+
+  <div class="card admin-stat-card">
+    <div class="stat-icon">
+      <i data-lucide="radio"></i>
+    </div>
+    <div>
+      <div class="stat-label">ACTIVE</div>
+      <div class="stat-value" id="stat-active">0</div>
+    </div>
+  </div>
+
+  <div class="card admin-stat-card">
+    <div class="stat-icon">
+      <i data-lucide="snowflake"></i>
+    </div>
+    <div>
+      <div class="stat-label">FROZEN</div>
+      <div class="stat-value" id="stat-frozen">0</div>
+    </div>
+  </div>
+
+  <div class="card admin-stat-card">
+    <div class="stat-icon">
+      <i data-lucide="trophy"></i>
+    </div>
+    <div>
+      <div class="stat-label">COMPLETED</div>
+      <div class="stat-value" id="stat-completed">0</div>
+    </div>
+  </div>
+
 </div>
 
+
+<!-- =========================================================
+     EVENT CONTROLS
+========================================================= -->
+
 <div class="card mt-24">
-  <div class="card-title">Registered Teams</div>
-  <table style="width:100%; border-collapse: collapse; margin-top: 12px;">
-    <thead>
-      <tr style="text-align:left; color: var(--text-secondary); font-size: 12px;">
-        <th style="padding: 8px 12px; border-bottom:1px solid var(--border);">Team</th>
-        <th style="padding: 8px 12px; border-bottom:1px solid var(--border);">Level</th>
-        <th style="padding: 8px 12px; border-bottom:1px solid var(--border);">Status</th>
-        <th style="padding: 8px 12px; border-bottom:1px solid var(--border);">Completed</th>
-        <th style="padding: 8px 12px; border-bottom:1px solid var(--border);">Actions</th>
-      </tr>
-    </thead>
-    <tbody id="teams-tbody"></tbody>
-  </table>
-  <p class="text-secondary mt-16" id="no-teams-msg" style="display:none;">No teams registered yet.</p>
+
+  <div class="card-header-bar">
+    <div class="card-title">
+      <i data-lucide="sliders-horizontal"></i>
+      EVENT CONTROLS
+    </div>
+
+    <div class="status-indicator"
+         id="control-status">
+      STANDBY
+    </div>
+  </div>
+
+  <div class="admin-controls mt-16">
+
+    <button class="btn btn-primary" id="btn-start">
+      <i data-lucide="play"></i>
+      Start Event
+    </button>
+
+    <button class="btn btn-secondary" id="btn-pause">
+      <i data-lucide="pause"></i>
+      Pause Event
+    </button>
+
+    <button class="btn btn-secondary" id="btn-resume">
+      <i data-lucide="play-circle"></i>
+      Resume Event
+    </button>
+
+    <button class="btn btn-danger" id="btn-end">
+      <i data-lucide="square"></i>
+      End Event
+    </button>
+
+    <button class="btn btn-danger" id="btn-reset">
+      <i data-lucide="rotate-ccw"></i>
+      Reset Event
+    </button>
+
+  </div>
+
 </div>
+
+
+<!-- =========================================================
+     LIVE MONITORING
+========================================================= -->
+
+<div class="card mt-24">
+
+  <div class="card-header-bar">
+
+    <div class="card-title">
+      <i data-lucide="monitor"></i>
+      LIVE TEAM MONITORING
+    </div>
+
+    <div class="status-indicator success">
+      LIVE
+    </div>
+
+  </div>
+
+
+  <div class="table-wrapper mt-16">
+
+    <table class="admin-team-table">
+
+      <thead>
+        <tr>
+          <th>TEAM</th>
+          <th>LEVEL</th>
+          <th>STATUS</th>
+          <th>COMPLETED</th>
+          <th>ACTIONS</th>
+        </tr>
+      </thead>
+
+      <tbody id="teams-tbody"></tbody>
+
+    </table>
+
+  </div>
+
+  <p class="text-secondary mt-16"
+     id="no-teams-msg"
+     style="display:none;">
+    No teams registered yet.
+  </p>
+
+</div>
+
 {% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+.admin-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  flex-wrap:wrap;
+}
+
+.admin-timer {
+  text-align:right;
+}
+
+.admin-stats {
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:16px;
+}
+
+.admin-stat-card {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:18px;
+}
+
+.stat-icon {
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(0,229,255,.25);
+  border-radius:6px;
+  color:#00e5ff;
+  background:rgba(0,229,255,.05);
+}
+
+.stat-label {
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--text-secondary);
+}
+
+.stat-value {
+  margin-top:4px;
+  font-size:22px;
+  font-weight:700;
+  color:var(--text-white);
+}
+
+.admin-controls {
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:12px;
+}
+
+.table-wrapper {
+  width:100%;
+  overflow-x:auto;
+}
+
+.admin-team-table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:850px;
+}
+
+.admin-team-table th {
+  padding:10px 12px;
+  text-align:left;
+  font-size:10px;
+  letter-spacing:.08em;
+  color:var(--text-secondary);
+  border-bottom:1px solid var(--border);
+}
+
+.admin-team-table td {
+  padding:12px;
+  border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+
+.team-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.team-action-btn {
+  height:32px;
+  padding:0 10px;
+  font-size:11px;
+}
+
+@media (max-width:900px) {
+
+  .admin-stats {
+    grid-template-columns:repeat(2, 1fr);
+  }
+
+  .admin-controls {
+    grid-template-columns:repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width:520px) {
+
+  .admin-stats {
+    grid-template-columns:1fr;
+  }
+
+  .admin-controls {
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+
+{% endblock %}
+
 
 {% block extra_js %}
 <script src="{{ url_for('static', filename='js/admin.js') }}"></script>

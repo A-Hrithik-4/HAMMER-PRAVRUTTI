@@ -22,51 +22,49 @@
 
   <!-- MISSION BRIEF & RULES (TRANSFERRED FROM TUTORIAL) -->
   <div class="card level5-card mt-16" style="border-color: rgba(0, 229, 255, 0.3) !important;">
-    <div class="card-header-bar">
-      <div class="card-title" style="color: #00e5ff !important;"><i data-lucide="terminal"></i> MISSION BRIEF & RULES</div>
-      <div class="status-indicator success">ACCESS GRANTED</div>
-    </div>
-    <p class="card-hint mt-12" style="font-size: 13px; line-height: 1.8;">
-      <strong>The interface is compromised. Trust nothing. Inspect everything.</strong><br>
-      <span style="color: #00ff66;">CORE MECHANIC:</span> Enter every final level answer directly into the browser's URL address bar.<br>
-      The system won't confirm when you're right. You must solve the puzzle and append your key to the route URL.
-    </p>
+  <div class="card-header-bar">
+    <div class="card-title" style="color: #00e5ff !important;"><i data-lucide="terminal"></i> MISSION BRIEF & RULES</div>
+    <div class="status-indicator success">ACCESS GRANTED</div>
   </div>
+  <p class="card-hint mt-12" style="font-size: 13px; line-height: 1.8;">
+    <strong>The interface is compromised. Trust nothing. Inspect everything.</strong><br>
+    <span style="color: #00ff66;">CORE MECHANIC:</span> Every final answer must be entered directly into the browser's address bar.<br>
+  </p>
+</div>
 
   <!-- STEP 1: PROGRAM EXECUTION -->
-  <div class="card level5-card mt-24" id="program-card">
-    <div class="card-header-bar">
-      <div class="card-title"><i data-lucide="terminal"></i> TRACE THE PROGRAM</div>
-      <div class="status-indicator" id="prog-status">AWAITING OUTPUT</div>
-    </div>
-    <p class="card-hint mt-12">Execute the program and determine its output.</p>
-    <div class="code-editor mt-16">
-      <pre><code><span class="code-var">runs</span> = <span class="code-num">175</span>
+<div class="card level5-card mt-24" id="program-card">
+  <div class="card-header-bar">
+    <div class="card-title"><i data-lucide="terminal"></i> TRACE THE PROGRAM</div>
+    <div class="status-indicator" id="prog-status">AWAITING OUTPUT</div>
+  </div>
+
+  <div class="code-editor mt-16">
+    <pre><code><span class="code-var">highest individual score</span> = <span class="code-num">***</span>
 <span class="code-var">fours</span> = <span class="code-num">13</span>
-<span class="code-var">sixes</span> = <span class="code-num">17</span>
+<span class="code-var">sixes</span> = <span class="code-num">Mr.360</span>
 <span class="code-var">balls</span> = <span class="code-num">66</span>
-<span class="code-var">six_runs</span> = <span class="code-var">sixes</span> * <span class="code-num">6</span>
-<span class="code-var">four_runs</span> = <span class="code-var">fours</span> * <span class="code-num">4</span>
+<span class="code-var">six_runs</span> = <span class="code-var">sixes</span> × <span class="code-num">6</span>
+<span class="code-var">four_runs</span> = <span class="code-var">fours</span> × <span class="code-num">4</span>
 <span class="code-var">running_runs</span> = <span class="code-var">runs</span> - (<span class="code-var">six_runs</span> + <span class="code-var">four_runs</span>)
-<span class="code-var">overs</span> = <span class="code-var">balls</span> // <span class="code-num">6</span>
-<span class="code-var">boundary_diff</span> = <span class="code-var">sixes</span> - <span class="code-var">fours</span>
-<span class="code-var">base</span> = (<span class="code-var">six_runs</span> - <span class="code-var">four_runs</span>) * <span class="code-num">2</span> + <span class="code-var">running_runs</span>
-<span class="code-keyword">if</span> <span class="code-var">runs</span> &gt;= <span class="code-num">150</span>:
+<span class="code-var">overs</span> = <span class="code-var">balls</span> ÷ <span class="code-num">6</span>
+<span class="code-var">base</span> = (<span class="code-var">six_runs</span> - <span class="code-var">four_runs</span>) × <span class="code-num">2</span> + <span class="code-var">running_runs</span>
+<span class="code-keyword">if</span> <span class="code-var">runs</span> ≥ <span class="code-num">150</span>:
     <span class="code-var">final_output</span> = <span class="code-var">base</span> - <span class="code-var">overs</span>
 <span class="code-keyword">else</span>:
-    <span class="code-var">final_output</span> = <span class="code-var">base</span> + <span class="code-var">boundary_diff</span>
+    <span class="code-var">final_output</span> = <span class="code-var">base</span> + (<span class="code-var">sixes</span> - <span class="code-var">fours</span>)
 <span class="code-keyword">print</span>(<span class="code-var">final_output</span>)</code></pre>
-    </div>
-    <div class="execution-terminal mt-20" id="exec-input-group">
-      <div class="field">
-        <label for="output-input" class="card-hint">Program output</label>
-        <input class="input level5-input text-center mt-8" id="output-input" placeholder="ENTER NUMERIC OUTPUT" autocomplete="off">
-      </div>
-      <button class="btn level5-btn mt-12" id="output-btn">
-        <i data-lucide="play"></i> RUN
-      </button>
-    </div>
   </div>
+  <div class="execution-terminal mt-20" id="exec-input-group">
+    <div class="field">
+      <label for="output-input" class="card-hint">Program output</label>
+      <input class="input level5-input text-center mt-8" id="output-input" placeholder="ENTER NUMERIC OUTPUT" autocomplete="off">
+    </div>
+    <button class="btn level5-btn mt-12" id="output-btn">
+      <i data-lucide="play"></i> RUN
+    </button>
+  </div>
+</div>
 
   <!-- STEP 2: BINARY PROTOCOL DECODE GATEWAY (UNLOCKED AFTER STEP 1) -->
   <div class="card level5-card mt-24" id="binary-card" style="display: none;">
@@ -76,11 +74,10 @@
     </div>
     <p class="card-hint mt-12 text-center">
       <span style="color: #f59e0b; font-weight: 700;">SYSTEM ALERT:</span> Raw program output has been flagged as a 3-bit binary sequence.
-      <br>Convert this base-2 binary value into its decimal equivalent (base-10) to bypass the secondary cipher block.
     </p>
     <div class="execution-terminal mt-16">
       <div class="field">
-        <input class="input level5-input text-center" id="binary-input" placeholder="ENTER DECIMAL VALUE" autocomplete="off">
+        <input class="input level5-input text-center" id="binary-input" placeholder="ENTER VALUE" autocomplete="off">
       </div>
       <button class="btn level5-btn mt-12" id="binary-btn">
         <i data-lucide="unlock"></i> OVERRIDE CIPHER GATE
@@ -95,9 +92,8 @@
       <div class="status-indicator success">MATRIX DECRYPTED</div>
     </div>
     <p class="card-hint mt-12 text-center">
-      <span style="color: #38bdf8; font-weight: 700;">MISSION INSTRUCTION:</span> The <strong>6 most expensive auction acquisitions in IPL history</strong> must pass through this neural branch matrix.
-      <br>Route each player through the condition tree to isolate target leaves and synthesize your final passcode.
-      <br><strong style="color: #f43f5e;">NO INPUT BLOCK ATTACHED — SUBMIT THE FINAL TARGET PASSCODE DIRECTLY IN THE URL ROUTE:</strong>
+      <span style="color: #38bdf8; font-weight: 700;">MISSION INSTRUCTION:</span> The <strong>6 most expensive auction acquisitions in IPL history</strong> 
+      <br><strong style="color: #f43f5e;">MUST pass through this neural branch matrix.</strong>
       <br><span style="font-family: monospace; color: #00ff66; display: inline-block; margin-top: 6px;">/level/1/&lt;target_key&gt;</span>
     </p>
 

@@ -21,8 +21,8 @@ STEP_ANSWERS = {
     (1, "output"): "110",
     (1, "binary"): "6",
     (3, "passcode"): "18_may_2016",
-    (4, "q1"): "6",
-    (4, "q2"): "37",
+    (4, "q1"): "0",
+    (4, "q2"): "11",
     (5, "stage1_override"): "cynergy_club",
 }
 

@@ -1,7 +1,69 @@
 {% extends "base.html" %}
 {% block title %}Level 0 — Stay Alert{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level1.css') }}">
+<style>
+  .orientation-container {
+    max-width: 620px;
+    margin: 40px auto 0;
+    text-align: center;
+  }
+  
+  .choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 24px;
+  }
+
+  .choice-btn {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    background: rgba(10, 15, 26, 0.7);
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 6px;
+    color: var(--text-white);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+
+  .choice-btn:hover {
+    border-color: #00e5ff;
+    background: rgba(0, 229, 255, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 229, 255, 0.15);
+  }
+
+  .choice-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: rgba(0, 229, 255, 0.15);
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    border-radius: 4px;
+    color: #00e5ff;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 520px) {
+    .choice-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
 {% endblock %}
 
 {% block content %}
@@ -10,28 +72,51 @@
   <h2>Hold your position, Analyst.</h2>
   <p>Command has paused the mission. Play will resume shortly.</p>
 </div>
+
 <div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
   <div class="state-icon">TERMINAL FROZEN</div>
   <h2>Your terminal has been frozen</h2>
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div style="max-width: 640px; margin: 40px auto 0;">
-  <div class="badge playing"><i data-lucide="shield-alert"></i> LEVEL 0 — STAY ALERT</div>
-  <h1 class="mt-16" style="font-size: 26px;">ORIENTATION PROTOCOL</h1>
-  <p class="mt-8">Before we begin, a routine check for all field analysts.</p>
+<div class="orientation-container">
+  <div class="badge playing" style="margin: 0 auto; display: inline-flex; align-items: center; gap: 6px;">
+    <i data-lucide="shield-alert"></i> LEVEL 00 // ANALYST VERIFICATION
+  </div>
 
-  <div class="card mt-24">
-    <div class="card-title">Quick Check</div>
-    <p style="color: var(--text-white); font-size: 16px; margin-bottom: 20px;">
-      Who is the Prime Minister of India?
+  <h1 class="mt-16" style="font-size: 26px; letter-spacing: 0.03em; color: var(--text-white);">
+    ANALYST READINESS CHECK
+  </h1>
+  <p class="mt-8" style="color: var(--text-secondary); font-size: 14px;">
+    Before entering the operation, prove you can identify what’s obvious — and what isn’t.
+  </p>
+
+  <div class="card mt-24" style="border: 1px solid rgba(0, 229, 255, 0.2); background: rgba(5, 10, 20, 0.85); backdrop-filter: blur(8px);">
+    <div class="card-title" style="text-align: center; color: #00e5ff; font-family: monospace; letter-spacing: 0.1em; font-size: 12px;">
+      [ INTAKE_QUERY: 0x00 ]
+    </div>
+    
+    <p style="color: var(--text-white); font-size: 17px; font-weight: 500; margin: 12px 0 20px; text-align: center;">
+      Who should become the next Prime Minister of India?
     </p>
 
-    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12px;">
-      <button class="btn btn-secondary" data-choice="a">A. Narendra Modi</button>
-      <button class="btn btn-secondary" data-choice="b">B. Thalapathy Vijay</button>
-      <button class="btn btn-secondary" data-choice="c">C. Virat Kohli</button>
-      <button class="btn btn-secondary" data-choice="d">D. Hrithik</button>
+    <div class="choice-grid">
+      <button class="choice-btn" data-choice="a">
+        <span class="choice-key">A</span>
+        <span>Narendra Modi</span>
+      </button>
+      <button class="choice-btn" data-choice="b">
+        <span class="choice-key">B</span>
+        <span>Thalapathy Vijay</span>
+      </button>
+      <button class="choice-btn" data-choice="c">
+        <span class="choice-key">C</span>
+        <span>Virat Kohli</span>
+      </button>
+      <button class="choice-btn" data-choice="d">
+        <span class="choice-key">D</span>
+        <span>Hrithik</span>
+      </button>
     </div>
   </div>
 </div>

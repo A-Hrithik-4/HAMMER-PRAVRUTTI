@@ -3,7 +3,7 @@
 const RESPONSES = {
   a: {
     type: "info",
-    title: "😮‍💨 Seriously",
+    title: "Seriously",
     body: "Give the man some rest — 3 terms in a row and you want a 4th?",
   },
   b: {
@@ -12,7 +12,7 @@ const RESPONSES = {
     body: `
       <div style="text-align: center;">
         <img src="/static/images/thalapathy.png" alt="Thalapathy Vijay" style="width: 100%; max-width: 280px; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
-        <p>Ohhhh Ohhhhhh ! Thalapathy Fan........but not the PM yet 😂</p>
+        <p>🔥🔥🔥🔥🔥🔥🔥🔥</p>
       </div>
     `,
   },
@@ -24,7 +24,7 @@ const RESPONSES = {
   d: {
     type: "success",
     title: "Correct Instinct",
-    body: "Yes. Obviously. Remember my name, Hrithik. 😂\n\nOkay, okay… I'm kidding. 😂\nBut remember the name.\n\nMore importantly — pay attention.\nThe answer was sitting in plain sight.\nSometimes the obvious-looking thing is just a distraction.\nAnd sometimes, the ordinary-looking thing is exactly what you're looking for.\n\nStay alert, Analyst.",
+    body: "Glad you remembered my name, Hrithik. 😂\n\nOkay, okay… I'm kidding. 😂\nBut — pay attention.\nSometimes the obvious-looking thing is just a distraction.\nAnd sometimes, the ordinary-looking thing is exactly what you're looking for.\n\nStay alert, Analyst.",
   },
 };
 
