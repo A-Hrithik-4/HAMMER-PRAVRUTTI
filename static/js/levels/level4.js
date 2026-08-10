@@ -48,12 +48,19 @@ async function verifyQ1() {
     const data = await res.json();
 
     if (data.ok) {
-      markVerified(input, btn);
-      unlockCipherCard("cipher-card-1");
-      showSuccessToast("Question 1 Verified. Generating frequency shift...");
-      runFrequencySelector(1, "+4", "SD-3OPHA");
-      return;
-    }
+  markVerified(input, btn);
+  unlockCipherCard("cipher-card-1");
+
+  if (window.IPL && typeof IPL.showToast === "function") {
+    IPL.showToast(
+      "Question 1 Verified. Generating frequency shift...",
+      "success"
+    );
+  }
+
+  runFrequencySelector(1, "+4", "SD-3OPHA");
+  return;
+}
 
     if (data.reason === "q1_penalty") {
       handlePenalty(input, btn, data.redirect || "/level/1");
@@ -98,12 +105,19 @@ async function verifyQ2() {
     const data = await res.json();
 
     if (data.ok) {
-      markVerified(input, btn);
-      unlockCipherCard("cipher-card-2");
-      showSuccessToast("Question 2 Verified. Generating frequency shift...");
-      runFrequencySelector(2, "-8", "BPI(15)I");
-      return;
-    }
+  markVerified(input, btn);
+  unlockCipherCard("cipher-card-2");
+
+  if (window.IPL && typeof IPL.showToast === "function") {
+    IPL.showToast(
+      "Question 2 Verified. Generating frequency shift...",
+      "success"
+    );
+  }
+
+  runFrequencySelector(2, "-8", "BPI(15)I");
+  return;
+}
 
     if (data.reason === "q2_penalty") {
       handlePenalty(input, btn, data.redirect || "/level/1");
