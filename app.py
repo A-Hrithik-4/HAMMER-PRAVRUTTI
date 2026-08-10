@@ -37,13 +37,7 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = "ipl-cyber-intel-secret-key-change-in-prod"
 
 ADMIN_PASSWORD = "auction2026"
-
 MAX_TEAM_NAME_LEN = 30
-
-
-# ===========================================================================
-# EVENT STATE
-# ===========================================================================
 
 EVENT_NOT_STARTED = "not_started"
 EVENT_RUNNING = "running"
@@ -51,9 +45,7 @@ EVENT_PAUSED = "paused"
 EVENT_ENDED = "ended"
 
 
-# ===========================================================================
-# SMALL HELPERS
-# ===========================================================================
+# HELPERS
 
 def get_event_state():
     conn = get_db()
@@ -65,14 +57,7 @@ def get_event_state():
 
 
 def event_elapsed_seconds(state):
-    """
-    Returns the number of seconds the event has actually been running.
-
-    Paused time is excluded.
-
-    When the event is paused, ended, or otherwise stopped, the timer is
-    frozen at the appropriate point.
-    """
+    """Return elapsed event time excluding paused time."""
 
     if not state or not state["event_start_time"]:
         return 0
@@ -80,17 +65,13 @@ def event_elapsed_seconds(state):
     start = datetime.fromisoformat(state["event_start_time"])
     total_paused = state["total_paused_seconds"] or 0
 
-    # If currently paused, freeze the timer at paused_at.
     if state["status"] == EVENT_PAUSED and state["paused_at"]:
         paused_at = datetime.fromisoformat(state["paused_at"])
         elapsed = (
             paused_at - start
         ).total_seconds() - total_paused
-
         return max(0, elapsed)
 
-    # If event has ended, use ended_at if the column exists.
-    # This keeps the timer frozen at the moment End Event was pressed.
     if state["status"] == EVENT_ENDED:
         try:
             ended_at = state["ended_at"]
@@ -102,11 +83,9 @@ def event_elapsed_seconds(state):
             elapsed = (
                 ended - start
             ).total_seconds() - total_paused
-
             return max(0, elapsed)
 
     now = datetime.utcnow()
-
     elapsed = (
         now - start
     ).total_seconds() - total_paused
@@ -135,10 +114,7 @@ def get_team_by_name(name):
 
 
 def require_team(f):
-    """
-    Route protection:
-    Ensures the player has a valid team session.
-    """
+    """Ensure the player has a valid team session."""
 
     @wraps(f)
     def wrapper(*args, **kwargs):
@@ -160,9 +136,7 @@ def require_team(f):
 
 
 def require_admin(f):
-    """
-    Route protection for the host/admin dashboard.
-    """
+    """Ensure the host/admin is authenticated."""
 
     @wraps(f)
     def wrapper(*args, **kwargs):
@@ -175,9 +149,7 @@ def require_admin(f):
 
 
 def team_public_dict(team, state=None):
-    """
-    Safe representation of a team for admin/live-monitoring APIs.
-    """
+    """Safe team representation for admin/live-monitoring APIs."""
 
     current_level = team["current_level"]
 
@@ -199,12 +171,7 @@ def team_public_dict(team, state=None):
 
 
 def update_team_level(team_id, level):
-    """
-    Safely update a team's level.
-
-    Level 0-7 = active game levels.
-    Level 8 = completed.
-    """
+    """Safely update a team's level."""
 
     level = int(level)
 
@@ -244,23 +211,37 @@ def update_team_level(team_id, level):
     return True
 
 
-# ===========================================================================
+def _route_for_level(level_num, team):
+    if team["status"] == "completed":
+        return url_for("victory")
+
+    return url_for(
+        "level_view",
+        level_num=level_num,
+    )
+
+
+def _gate_or_none(team, state):
+    if state["status"] == EVENT_NOT_STARTED:
+        return redirect(url_for("waiting"))
+
+    if team["status"] == "completed":
+        return redirect(url_for("victory"))
+
+    return None
+
+
 # REGISTRATION
-# ===========================================================================
 
 @app.route("/", methods=["GET", "POST"])
 def register():
-
     if request.method == "GET":
-
         team_id = session.get("team_id")
 
         if team_id:
-
             team = get_team_by_id(team_id)
 
             if team:
-
                 state = get_event_state()
 
                 if state["status"] == EVENT_NOT_STARTED:
@@ -269,15 +250,14 @@ def register():
                 return redirect(
                     _route_for_level(
                         team["current_level"],
-                        team
+                        team,
                     )
                 )
 
     if request.method == "POST":
-
         team_name = request.form.get(
             "team_name",
-            ""
+            "",
         ).strip()
 
         if not team_name:
@@ -298,12 +278,11 @@ def register():
         existing = get_team_by_name(team_name)
 
         if existing:
-
             if session.get("team_id") == existing["team_id"]:
                 return redirect(
                     _route_for_level(
                         existing["current_level"],
-                        existing
+                        existing,
                     )
                 )
 
@@ -318,7 +297,6 @@ def register():
         conn = get_db()
 
         try:
-
             conn.execute(
                 """
                 INSERT INTO teams
@@ -336,11 +314,9 @@ def register():
                     now_iso(),
                 ),
             )
-
             conn.commit()
 
         except Exception:
-
             conn.close()
 
             return render_template(
@@ -372,68 +348,43 @@ def register():
                 error="The event has already ended.",
             )
 
-        # Late registration -> Level 0
         return redirect(
             url_for(
                 "level_view",
-                level_num=0
+                level_num=0,
             )
         )
 
     return render_template(
         "register.html",
-        error=None
+        error=None,
     )
 
 
-def _route_for_level(level_num, team):
-
-    if team["status"] == "completed":
-        return url_for("victory")
-
-    return url_for(
-        "level_view",
-        level_num=level_num
-    )
-
-
-# ===========================================================================
 # WAITING ROOM
-# ===========================================================================
 
 @app.route("/waiting")
 @require_team
 def waiting():
-
     state = get_event_state()
 
     if state["status"] != EVENT_NOT_STARTED:
-
-        if state["status"] == EVENT_ENDED:
-            return redirect(
-                _route_for_level(
-                    g.team["current_level"],
-                    g.team
-                )
-            )
-
         return redirect(
             _route_for_level(
                 g.team["current_level"],
-                g.team
+                g.team,
             )
         )
 
     return render_template(
         "waiting.html",
-        team=g.team
+        team=g.team,
     )
 
 
 @app.route("/api/waiting-status")
 @require_team
 def waiting_status():
-
     state = get_event_state()
 
     return jsonify({
@@ -445,12 +396,8 @@ def waiting_status():
 @app.route("/api/team-status")
 @require_team
 def team_status():
-
     state = get_event_state()
-
-    team = get_team_by_id(
-        g.team["team_id"]
-    )
+    team = get_team_by_id(g.team["team_id"])
 
     return jsonify({
         "paused": state["status"] == EVENT_PAUSED,
@@ -459,39 +406,22 @@ def team_status():
         "current_level": team["current_level"] if team else 0,
         "completed": (
             team["status"] == "completed"
-            if team else False
+            if team
+            else False
         ),
     })
 
 
-# ===========================================================================
-# LEVEL ACCESS GUARD
-# ===========================================================================
-
-def _gate_or_none(team, state):
-
-    if state["status"] == EVENT_NOT_STARTED:
-        return redirect(url_for("waiting"))
-
-    if team["status"] == "completed":
-        return redirect(url_for("victory"))
-
-    return None
-
-
-# ===========================================================================
 # LEVEL 0
-# ===========================================================================
 
 @app.route("/level/0")
 @require_team
 def level0():
-
     state = get_event_state()
 
     gate = _gate_or_none(
         g.team,
-        state
+        state,
     )
 
     if gate:
@@ -510,40 +440,31 @@ def level0():
         return redirect(
             _route_for_level(
                 g.team["current_level"],
-                g.team
+                g.team,
             )
         )
 
     return render_template(
         "levels/level0.html",
         team=g.team,
-        paused=(
-            state["status"] == EVENT_PAUSED
-        ),
+        paused=state["status"] == EVENT_PAUSED,
         frozen=bool(g.team["frozen"]),
         ended=False,
     )
 
 
-@app.route(
-    "/level/0/begin",
-    methods=["POST"]
-)
+@app.route("/level/0/begin", methods=["POST"])
 @require_team
 def level0_begin():
-
     state = get_event_state()
 
     if (
         state["status"] != EVENT_RUNNING
         or g.team["frozen"]
     ):
-        return jsonify({
-            "ok": False
-        }), 403
+        return jsonify({"ok": False}), 403
 
     if g.team["current_level"] == 0:
-
         conn = get_db()
 
         conn.execute(
@@ -563,24 +484,21 @@ def level0_begin():
         "ok": True,
         "next": url_for(
             "level_view",
-            level_num=1
-        )
+            level_num=1,
+        ),
     })
 
 
-# ===========================================================================
 # LEVELS 1-6
-# ===========================================================================
 
 @app.route("/level/<int:level_num>")
 @require_team
 def level_view(level_num):
-
     state = get_event_state()
 
     gate = _gate_or_none(
         g.team,
-        state
+        state,
     )
 
     if gate:
@@ -592,57 +510,43 @@ def level_view(level_num):
         ), 404
 
     if level_num == 0:
-        return redirect(
-            url_for("level0")
-        )
+        return redirect(url_for("level0"))
 
     if level_num == TOTAL_LEVELS:
-        return redirect(
-            url_for("level7")
-        )
+        return redirect(url_for("level7"))
 
     if level_num > g.team["current_level"]:
         return redirect(
             _route_for_level(
                 g.team["current_level"],
-                g.team
+                g.team,
             )
         )
 
-    template = (
-        f"levels/level{level_num}.html"
-    )
+    template = f"levels/level{level_num}.html"
 
     return render_template(
         template,
         team=g.team,
-        paused=(
-            state["status"] == EVENT_PAUSED
-        ),
+        paused=state["status"] == EVENT_PAUSED,
         frozen=bool(g.team["frozen"]),
-        ended=(
-            state["status"] == EVENT_ENDED
-        ),
+        ended=state["status"] == EVENT_ENDED,
     )
 
 
-@app.route(
-    "/level/<int:level_num>/<path:answer>"
-)
+@app.route("/level/<int:level_num>/<path:answer>")
 @require_team
 def level_answer(level_num, answer):
-
     state = get_event_state()
 
     gate = _gate_or_none(
         g.team,
-        state
+        state,
     )
 
     if gate:
         return gate
 
-    # No submissions after the event ends.
     if state["status"] in (
         EVENT_PAUSED,
         EVENT_ENDED,
@@ -650,7 +554,7 @@ def level_answer(level_num, answer):
         return redirect(
             url_for(
                 "level_view",
-                level_num=g.team["current_level"]
+                level_num=g.team["current_level"],
             )
         )
 
@@ -658,7 +562,7 @@ def level_answer(level_num, answer):
         return redirect(
             url_for(
                 "level_view",
-                level_num=g.team["current_level"]
+                level_num=g.team["current_level"],
             )
         )
 
@@ -672,9 +576,8 @@ def level_answer(level_num, answer):
 
     if check_level_answer(
         level_num,
-        answer
+        answer,
     ):
-
         conn = get_db()
 
         conn.execute(
@@ -695,7 +598,7 @@ def level_answer(level_num, answer):
         return redirect(
             url_for(
                 "level_view",
-                level_num=level_num + 1
+                level_num=level_num + 1,
             )
         )
 
@@ -706,11 +609,10 @@ def level_answer(level_num, answer):
 
 @app.route(
     "/level/<int:level_num>/verify-step",
-    methods=["POST"]
+    methods=["POST"],
 )
 @require_team
 def verify_level_step(level_num):
-
     state = get_event_state()
 
     if state["status"] in (
@@ -719,19 +621,19 @@ def verify_level_step(level_num):
     ):
         return jsonify({
             "ok": False,
-            "reason": "event_not_running"
+            "reason": "event_not_running",
         }), 403
 
     if g.team["frozen"]:
         return jsonify({
             "ok": False,
-            "reason": "frozen"
+            "reason": "frozen",
         }), 403
 
     if level_num != g.team["current_level"]:
         return jsonify({
             "ok": False,
-            "reason": "wrong_level"
+            "reason": "wrong_level",
         }), 403
 
     data = request.get_json(
@@ -741,60 +643,58 @@ def verify_level_step(level_num):
     step_id = data.get("step_id")
     raw_answer = data.get(
         "answer",
-        ""
+        "",
     )
 
     if not step_id:
         return jsonify({
             "ok": False,
-            "reason": "missing_step_id"
+            "reason": "missing_step_id",
         }), 400
 
     correct = check_step_answer(
         level_num,
         step_id,
-        raw_answer
+        raw_answer,
     )
 
-    # Level 4 Q1 penalty.
+    # Level 4:
+    # A wrong answer to either Q1 or Q2 resets
+    # the team to Level 1 server-side.
     if (
         not correct
         and level_num == 4
-        and step_id == "q1"
+        and step_id in ("q1", "q2")
     ):
-
         set_team_level(
             g.team["team_id"],
-            1
+            1,
         )
 
         return jsonify({
             "ok": False,
-            "reason": "q1_penalty",
+            "reason": f"{step_id}_penalty",
             "redirect": url_for(
                 "level_view",
-                level_num=1
+                level_num=1,
             ),
         })
 
     return jsonify({
-        "ok": correct
+        "ok": correct,
     })
 
 
-# ===========================================================================
 # LEVEL 7 — CHAMPIONS ARCHIVE
-# ===========================================================================
 
 @app.route("/level/7")
 @require_team
 def level7():
-
     state = get_event_state()
 
     gate = _gate_or_none(
         g.team,
-        state
+        state,
     )
 
     if gate:
@@ -804,53 +704,43 @@ def level7():
         return redirect(
             _route_for_level(
                 g.team["current_level"],
-                g.team
+                g.team,
             )
         )
 
-    years = (
-        CHAMPIONS_ARCHIVE_DISPLAY_ORDER
-    )
+    years = CHAMPIONS_ARCHIVE_DISPLAY_ORDER
 
     return render_template(
         "levels/level7.html",
         team=g.team,
         years=years,
-        paused=(
-            state["status"] == EVENT_PAUSED
-        ),
+        paused=state["status"] == EVENT_PAUSED,
         frozen=bool(g.team["frozen"]),
-        ended=(
-            state["status"] == EVENT_ENDED
-        ),
+        ended=state["status"] == EVENT_ENDED,
     )
 
 
-@app.route(
-    "/level/7/verify",
-    methods=["POST"]
-)
+@app.route("/level/7/verify", methods=["POST"])
 @require_team
 def level7_verify():
-
     state = get_event_state()
 
     if state["status"] != EVENT_RUNNING:
         return jsonify({
             "ok": False,
-            "reason": "event_not_running"
+            "reason": "event_not_running",
         }), 403
 
     if g.team["frozen"]:
         return jsonify({
             "ok": False,
-            "reason": "frozen"
+            "reason": "frozen",
         }), 403
 
     if g.team["current_level"] != 7:
         return jsonify({
             "ok": False,
-            "reason": "wrong_level"
+            "reason": "wrong_level",
         }), 403
 
     submitted = request.get_json(
@@ -862,7 +752,6 @@ def level7_verify():
     )
 
     if success:
-
         conn = get_db()
 
         conn.execute(
@@ -884,107 +773,81 @@ def level7_verify():
 
         return jsonify({
             "ok": True,
-            "redirect": url_for(
-                "victory"
-            ),
+            "redirect": url_for("victory"),
         })
 
     return jsonify({
         "ok": False,
-        "reason": "incorrect"
+        "reason": "incorrect",
     })
 
 
-# ===========================================================================
 # VICTORY
-# ===========================================================================
 
 @app.route("/victory")
 @require_team
 def victory():
-
     if g.team["status"] != "completed":
         return redirect(
             _route_for_level(
                 g.team["current_level"],
-                g.team
+                g.team,
             )
         )
 
     return render_template(
         "victory.html",
-        team=g.team
+        team=g.team,
     )
 
 
-# ===========================================================================
 # ADMIN LOGIN
-# ===========================================================================
 
-@app.route(
-    "/admin/login",
-    methods=["GET", "POST"]
-)
+@app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
-
     error = None
 
     if request.method == "POST":
-
-        if (
-            request.form.get("password")
-            == ADMIN_PASSWORD
-        ):
-
+        if request.form.get("password") == ADMIN_PASSWORD:
             session["is_admin"] = True
 
             return redirect(
-                url_for(
-                    "admin_dashboard"
-                )
+                url_for("admin_dashboard")
             )
 
         error = "Incorrect password."
 
     return render_template(
         "admin_login.html",
-        error=error
+        error=error,
     )
 
 
 @app.route("/admin")
 @require_admin
 def admin_dashboard():
-
     state = get_event_state()
 
     return render_template(
         "admin.html",
-        state=state
+        state=state,
     )
 
 
 @app.route("/admin/logout")
 def admin_logout():
-
-    session.pop(
-        "is_admin",
-        None
-    )
+    session.pop("is_admin", None)
 
     return redirect(
         url_for("admin_login")
     )
 
 
-# ===========================================================================
 # ADMIN — LIVE MONITORING API
-# ===========================================================================
 
 @app.route("/admin/api/teams")
 @require_admin
 def admin_api_teams():
-
     conn = get_db()
 
     rows = conn.execute(
@@ -1000,10 +863,7 @@ def admin_api_teams():
     state = get_event_state()
 
     teams = [
-        team_public_dict(
-            team,
-            state
-        )
+        team_public_dict(team, state)
         for team in rows
     ]
 
@@ -1029,14 +889,9 @@ def admin_api_teams():
     )
 
     return jsonify({
-
         "event_status": state["status"],
-
-        "elapsed_seconds":
-            event_elapsed_seconds(state),
-
+        "elapsed_seconds": event_elapsed_seconds(state),
         "teams": teams,
-
         "stats": {
             "total": len(rows),
             "playing": playing_count,
@@ -1046,31 +901,23 @@ def admin_api_teams():
     })
 
 
-# ===========================================================================
 # ADMIN — START EVENT
-# ===========================================================================
 
-@app.route(
-    "/admin/start",
-    methods=["POST"]
-)
+@app.route("/admin/start", methods=["POST"])
 @require_admin
 def admin_start():
-
     state = get_event_state()
 
-    # Do not restart an already-running event.
     if state["status"] == EVENT_RUNNING:
         return jsonify({
             "ok": False,
-            "reason": "already_running"
+            "reason": "already_running",
         }), 400
 
-    # Do not start again after ending.
     if state["status"] == EVENT_ENDED:
         return jsonify({
             "ok": False,
-            "reason": "event_already_ended"
+            "reason": "event_already_ended",
         }), 400
 
     conn = get_db()
@@ -1088,7 +935,6 @@ def admin_start():
         (now_iso(),),
     )
 
-    # Teams still waiting become active.
     conn.execute(
         """
         UPDATE teams
@@ -1101,27 +947,21 @@ def admin_start():
     conn.close()
 
     return jsonify({
-        "ok": True
+        "ok": True,
     })
 
 
-# ===========================================================================
 # ADMIN — PAUSE EVENT
-# ===========================================================================
 
-@app.route(
-    "/admin/pause",
-    methods=["POST"]
-)
+@app.route("/admin/pause", methods=["POST"])
 @require_admin
 def admin_pause():
-
     state = get_event_state()
 
     if state["status"] != EVENT_RUNNING:
         return jsonify({
             "ok": False,
-            "reason": "event_not_running"
+            "reason": "event_not_running",
         }), 400
 
     conn = get_db()
@@ -1141,27 +981,21 @@ def admin_pause():
     conn.close()
 
     return jsonify({
-        "ok": True
+        "ok": True,
     })
 
 
-# ===========================================================================
 # ADMIN — RESUME EVENT
-# ===========================================================================
 
-@app.route(
-    "/admin/resume",
-    methods=["POST"]
-)
+@app.route("/admin/resume", methods=["POST"])
 @require_admin
 def admin_resume():
-
     state = get_event_state()
 
     if state["status"] != EVENT_PAUSED:
         return jsonify({
             "ok": False,
-            "reason": "event_not_paused"
+            "reason": "event_not_paused",
         }), 400
 
     conn = get_db()
@@ -1169,14 +1003,12 @@ def admin_resume():
     pause_duration = 0
 
     if state["paused_at"]:
-
         paused_at = datetime.fromisoformat(
             state["paused_at"]
         )
 
         pause_duration = (
-            datetime.utcnow()
-            - paused_at
+            datetime.utcnow() - paused_at
         ).total_seconds()
 
     new_total = (
@@ -1199,21 +1031,15 @@ def admin_resume():
     conn.close()
 
     return jsonify({
-        "ok": True
+        "ok": True,
     })
 
 
-# ===========================================================================
 # ADMIN — END EVENT
-# ===========================================================================
 
-@app.route(
-    "/admin/end",
-    methods=["POST"]
-)
+@app.route("/admin/end", methods=["POST"])
 @require_admin
 def admin_end():
-
     state = get_event_state()
 
     if state["status"] not in (
@@ -1222,18 +1048,13 @@ def admin_end():
     ):
         return jsonify({
             "ok": False,
-            "reason": "event_not_active"
+            "reason": "event_not_active",
         }), 400
 
     conn = get_db()
-
-    # If the event is currently running, store the exact end time.
     ended_at = now_iso()
 
-    # If the database already contains an ended_at column, this works.
-    # The fallback below handles databases created before that column existed.
     try:
-
         conn.execute(
             """
             UPDATE event_state
@@ -1246,7 +1067,6 @@ def admin_end():
         )
 
     except Exception:
-
         conn.execute(
             """
             UPDATE event_state
@@ -1259,31 +1079,20 @@ def admin_end():
     conn.close()
 
     return jsonify({
-        "ok": True
+        "ok": True,
     })
 
 
-# ===========================================================================
 # ADMIN — RESET ENTIRE EVENT
-# ===========================================================================
 
-@app.route(
-    "/admin/reset",
-    methods=["POST"]
-)
+@app.route("/admin/reset", methods=["POST"])
 @require_admin
 def admin_reset():
-
     conn = get_db()
 
-    # Remove every team.
-    conn.execute(
-        "DELETE FROM teams"
-    )
+    conn.execute("DELETE FROM teams")
 
-    # Reset event state.
     try:
-
         conn.execute(
             """
             UPDATE event_state
@@ -1298,7 +1107,6 @@ def admin_reset():
         )
 
     except Exception:
-
         conn.execute(
             """
             UPDATE event_state
@@ -1315,27 +1123,24 @@ def admin_reset():
     conn.close()
 
     return jsonify({
-        "ok": True
+        "ok": True,
     })
 
 
-# ===========================================================================
 # ADMIN — RESET INDIVIDUAL TEAM
-# ===========================================================================
 
 @app.route(
     "/admin/team/<int:team_id>/reset",
-    methods=["POST"]
+    methods=["POST"],
 )
 @require_admin
 def admin_reset_team(team_id):
-
     team = get_team_by_id(team_id)
 
     if not team:
         return jsonify({
             "ok": False,
-            "reason": "team_not_found"
+            "reason": "team_not_found",
         }), 404
 
     conn = get_db()
@@ -1345,15 +1150,12 @@ def admin_reset_team(team_id):
         UPDATE teams
         SET
             current_level = 0,
-            status = ?,
+            status = 'playing',
             frozen = 0,
             completion_time = NULL
         WHERE team_id = ?
         """,
-        (
-            "playing",
-            team_id,
-        ),
+        (team_id,),
     )
 
     conn.commit()
@@ -1366,23 +1168,20 @@ def admin_reset_team(team_id):
     })
 
 
-# ===========================================================================
 # ADMIN — FORCE TEAM TO LEVEL
-# ===========================================================================
 
 @app.route(
     "/admin/team/<int:team_id>/force-level",
-    methods=["POST"]
+    methods=["POST"],
 )
 @require_admin
 def admin_force_team_level(team_id):
-
     team = get_team_by_id(team_id)
 
     if not team:
         return jsonify({
             "ok": False,
-            "reason": "team_not_found"
+            "reason": "team_not_found",
         }), 404
 
     data = request.get_json(
@@ -1393,17 +1192,12 @@ def admin_force_team_level(team_id):
 
     try:
         level = int(raw_level)
-    except (
-        TypeError,
-        ValueError
-    ):
+    except (TypeError, ValueError):
         return jsonify({
             "ok": False,
-            "reason": "invalid_level"
+            "reason": "invalid_level",
         }), 400
 
-    # 0-7 = playable levels
-    # 8 = completed
     if level < 0 or level > TOTAL_LEVELS + 1:
         return jsonify({
             "ok": False,
@@ -1414,13 +1208,13 @@ def admin_force_team_level(team_id):
 
     success = update_team_level(
         team_id,
-        level
+        level,
     )
 
     if not success:
         return jsonify({
             "ok": False,
-            "reason": "update_failed"
+            "reason": "update_failed",
         }), 500
 
     return jsonify({
@@ -1430,23 +1224,20 @@ def admin_force_team_level(team_id):
     })
 
 
-# ===========================================================================
 # ADMIN — FREEZE TEAM
-# ===========================================================================
 
 @app.route(
     "/admin/team/<int:team_id>/freeze",
-    methods=["POST"]
+    methods=["POST"],
 )
 @require_admin
 def admin_freeze(team_id):
-
     team = get_team_by_id(team_id)
 
     if not team:
         return jsonify({
             "ok": False,
-            "reason": "team_not_found"
+            "reason": "team_not_found",
         }), 404
 
     conn = get_db()
@@ -1466,37 +1257,29 @@ def admin_freeze(team_id):
     conn.close()
 
     return jsonify({
-        "ok": True
+        "ok": True,
     })
 
 
-# ===========================================================================
 # ADMIN — UNFREEZE TEAM
-# ===========================================================================
 
 @app.route(
     "/admin/team/<int:team_id>/unfreeze",
-    methods=["POST"]
+    methods=["POST"],
 )
 @require_admin
 def admin_unfreeze(team_id):
-
     team = get_team_by_id(team_id)
 
     if not team:
         return jsonify({
             "ok": False,
-            "reason": "team_not_found"
+            "reason": "team_not_found",
         }), 404
 
-    # If they had already completed the event,
-    # keep them completed.
     if team["current_level"] > TOTAL_LEVELS:
-
         restored_status = "completed"
-
     else:
-
         restored_status = "playing"
 
     conn = get_db()
@@ -1519,27 +1302,24 @@ def admin_unfreeze(team_id):
     conn.close()
 
     return jsonify({
-        "ok": True
+        "ok": True,
     })
 
 
-# ===========================================================================
 # ADMIN — DELETE / REMOVE TEAM
-# ===========================================================================
 
 @app.route(
     "/admin/team/<int:team_id>/delete",
-    methods=["POST"]
+    methods=["POST"],
 )
 @require_admin
 def admin_delete_team(team_id):
-
     team = get_team_by_id(team_id)
 
     if not team:
         return jsonify({
             "ok": False,
-            "reason": "team_not_found"
+            "reason": "team_not_found",
         }), 404
 
     conn = get_db()
@@ -1552,31 +1332,23 @@ def admin_delete_team(team_id):
     conn.commit()
     conn.close()
 
-    # If the deleted team is the current admin browser's
-    # team session, there is no player session relationship
-    # to worry about because this is a host-only operation.
-
     return jsonify({
-        "ok": True
+        "ok": True,
     })
 
 
-# ===========================================================================
 # LEADERBOARD
-# ===========================================================================
 
 @app.route("/leaderboard")
 def leaderboard_page():
-
     return render_template(
         "leaderboard.html",
-        total_levels=TOTAL_LEVELS
+        total_levels=TOTAL_LEVELS,
     )
 
 
 @app.route("/api/leaderboard")
 def api_leaderboard():
-
     conn = get_db()
 
     rows = conn.execute(
@@ -1599,17 +1371,15 @@ def api_leaderboard():
         if team["status"] != "completed"
     ]
 
-    # Completed teams are ranked by completion time.
     finished.sort(
         key=lambda team:
-            team["completion_time"] or ""
+        team["completion_time"] or ""
     )
 
-    # Active teams are ranked by current level.
     playing.sort(
         key=lambda team:
-            team["current_level"],
-        reverse=True
+        team["current_level"],
+        reverse=True,
     )
 
     ranked = finished + playing
@@ -1618,40 +1388,30 @@ def api_leaderboard():
 
     for index, team in enumerate(
         ranked,
-        start=1
+        start=1,
     ):
-
         data.append({
             "rank": index,
             "team_name": team["team_name"],
             "current_level": min(
                 team["current_level"],
-                TOTAL_LEVELS
+                TOTAL_LEVELS,
             ),
             "status": team["status"],
             "completion_time": team["completion_time"],
         })
 
     return jsonify({
-
-        "event_status":
-            state["status"],
-
-        "elapsed_seconds":
-            event_elapsed_seconds(state),
-
-        "teams":
-            data,
+        "event_status": state["status"],
+        "elapsed_seconds": event_elapsed_seconds(state),
+        "teams": data,
     })
 
 
-# ===========================================================================
 # ERROR HANDLING
-# ===========================================================================
 
 @app.errorhandler(404)
 def not_found(e):
-
     return render_template(
         "levels/not_found.html"
     ), 404
@@ -1659,22 +1419,18 @@ def not_found(e):
 
 @app.errorhandler(500)
 def server_error(e):
-
     return render_template(
         "error.html"
     ), 500
 
 
-# ===========================================================================
 # START APPLICATION
-# ===========================================================================
 
 if __name__ == "__main__":
-
     init_db()
 
     app.run(
         debug=True,
         host="0.0.0.0",
-        port=5000
+        port=5000,
     )
