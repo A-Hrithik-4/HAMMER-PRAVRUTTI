@@ -658,12 +658,12 @@ def verify_level_step(level_num):
         raw_answer,
     )
 
-    # Level 4:
+    # Level 5:
     # A wrong answer to either Q1 or Q2 resets
     # the team to Level 1 server-side.
     if (
         not correct
-        and level_num == 4
+        and level_num == 5
         and step_id in ("q1", "q2")
     ):
         set_team_level(

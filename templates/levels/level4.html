@@ -1,91 +1,154 @@
 {% extends "base.html" %}
-{% block title %}Level 4 — Encrypted Tactical Intercept{% endblock %}
+
+{% block title %}Level 4 — The Website Lies{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level4.css') }}">
 {% endblock %}
 
+{% block header %}{% endblock %}
+
 {% block content %}
+<div class="scanline-overlay" aria-hidden="true"></div>
+<div class="matrix-bg" aria-hidden="true">
+  <div class="matrix-column col-fast">01101001 01101110 01110011 01110000 01100101 01100011 01110011</div>
+  <div class="matrix-column col-mid">0x41 0x52 0x52 0x41 0x59 0x20 0x4f 0x56 0x45 0x52 0x46 0x4c 0x4f 0x57</div>
+  <div class="matrix-column col-slow">SYSTEM_ROOT_ACCESS_GRANTED_PROCEED_WITH_CAUTION_0x99</div>
+  <div class="matrix-column col-fast">01000011 01011001 01001110 01000101 01010010 01000111 01010011</div>
+  <div class="matrix-column col-mid">0x52494748545f434c49434b5f544f5f425950415353</div>
+  <div class="matrix-column col-fast">10101010 11001100 11110000 00001111 01010101</div>
+  <div class="matrix-column col-slow">KERNEL_PANIC_0x00F1_MEMORY_CORRUPTED</div>
+  <div class="matrix-column col-fast">0xDEADBEEF 0xCAFEBABE 0x8840192A</div>
+  <div class="matrix-column col-mid">11010011 00101101 10101111 01010101 00001111</div>
+  <div class="matrix-column col-fast">0x53 0x45 0x43 0x55 0x52 0x49 0x54 0x59 0x5f 0x4f 0x56 0x52 0x44</div>
+  <div class="matrix-column col-slow">OVERFLOW_DETECTED_MEM_LOC_0x7FFF89</div>
+  <div class="matrix-column col-mid">01010011 01011001 01010011 01010100 01000101 01001101</div>
+  <div class="matrix-column col-fast">0x00FF11 0x223344 0x556677 0x8899AA</div>
+  <div class="matrix-column col-slow">DEBUG_TRACE_STACK_INIT_COMPLETE</div>
+  <div class="matrix-column col-fast">10010011 11001101 01010101 11110000</div>
+</div>
+
 <div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
   <div class="state-icon">EVENT PAUSED</div>
   <h2>Hold your position, Analyst.</h2>
 </div>
+
 <div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
   <div class="state-icon">TERMINAL FROZEN</div>
   <h2>Your terminal has been frozen</h2>
 </div>
 
-<div class="level4-wrapper">
-  <div class="badge playing text-center">
-    <i data-lucide="radio-tower"></i> LEVEL 4 — ENCRYPTED TACTICAL INTERCEPT
+<div id="ctx-sys-node">
+  <div class="sys-item" data-act="del"><i data-lucide="trash-2"></i> Delete IPL — Problem Solved</div>
+  <div class="sys-item" data-act="call"><i data-lucide="phone"></i> Call Jay Shah — Ask for a Hint</div>
+  <div class="sys-item" data-act="quit"><i data-lucide="flag"></i> Mummy <span class="big-emoji">😭😭</span> I wanna go home</div>
+  <div class="sys-item" data-act="exec"><i data-lucide="shield-check"></i> Break the System Loop</div>
+</div>
+
+<div id="stage-rotated" class="noise-stage entire-page-rotated">
+  <div class="hacker-alert-bar cyber-border-green mt-16">
+    <span class="blink-text">[SYSTEM_ERROR]</span> PROGRESSION LOCKED // AUTHORIZATION REQUIRED —
+    IDENTIFY &amp; ACTIVATE
+    <button type="button" data-sys-trg="0x01" class="st-trg" aria-label="System Node"> BUTTON</button>
+    TO OVERRIDE
   </div>
 
-  <!-- 2x2 GRID LAYOUT (2 TOP, 2 DOWN) -->
-  <div class="level4-grid mt-24">
-    
-    <!-- BLOCK 1 (TOP-LEFT): QUESTION 1 -->
-    <div class="card level4-card" id="q1-card">
-      <div class="intel-tag"><i data-lucide="shield-alert"></i> INTERCEPT Q-01</div>
-      <p class="question-text mt-12">
-            What is the maximum number of overseas players allowed in the playing XI of the Indian Team ?
-      </p>
-      <div class="field mt-16">
-        <input class="input level4-input text-center" id="q1-input" placeholder="ENTER NUMBER" autocomplete="off">
+  <div class="system-grid-noise mt-16">
+    <div class="noise-card cyber-border">
+      <div class="noise-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><i data-lucide="radio"></i> MORSE CODE BUS [SIGNAL_LOG]</span>
+        <button type="button" id="m-chart-btn" class="morse-chart-trigger">[MORSE_KEY_CHART]</button>
       </div>
-      <button class="btn level4-btn mt-16" id="q1-btn">
-        <i data-lucide="shield-check"></i> VERIFY ANSWER
-      </button>
-    </div>
-
-    <!-- BLOCK 2 (TOP-RIGHT): CIPHER 1 (LOCKED UNTIL Q1 VERIFIED) -->
-    <div class="card level4-card cipher-card locked-card" id="cipher-card-1">
-      <div class="lock-overlay" id="lock-overlay-1">
-        <i data-lucide="lock" class="lock-icon"></i>
-        <span>FREQUENCY #1 ENCRYPTED</span>
-      </div>
-
-      <div class="cipher-content">
-        <div class="card-title text-center">Cipher Frequency #1</div>
-        <div class="frequency-display mt-12" id="freq-display-1">+0</div>
-        
-        <div class="transmission-wrap mt-16" id="trans-wrap-1" style="display: none;">
-          <div class="transmission-label">INTERCEPTED TRANSMISSION</div>
-          <div class="transmission-block mt-8" id="trans-text-1">---</div>
-        </div>
+      <div class="noise-code" style="letter-spacing:1px;">
+        CHANNEL: FREQ_108.4MHZ | ENCODING: CW<br><br>
+        -.-. -.-- -. . .-. --. -.-- / -.-. .-.. ..- -...<br>
+        PAYLOAD: SIGNAL_TRANSMISSION_RECORDED
       </div>
     </div>
 
-    <!-- BLOCK 3 (BOTTOM-LEFT): QUESTION 2 -->
-    <div class="card level4-card" id="q2-card">
-      <div class="intel-tag"><i data-lucide="shield-alert"></i> INTERCEPT Q-02</div>
-      <p class="question-text mt-12">
-        MS Dhoni holds the all-time record for appearing in the most IPL finals as a player. How many finals did he appaer in ?
-      </p>
-      <div class="field mt-16">
-        <input class="input level4-input text-center" id="q2-input" placeholder="ENTER NUMBER" autocomplete="off">
-      </div>
-      <button class="btn level4-btn mt-16" id="q2-btn">
-        <i data-lucide="shield-check"></i> VERIFY ANSWER
-      </button>
-    </div>
-
-    <!-- BLOCK 4 (BOTTOM-RIGHT): CIPHER 2 (LOCKED UNTIL Q2 VERIFIED) -->
-    <div class="card level4-card cipher-card locked-card" id="cipher-card-2">
-      <div class="lock-overlay" id="lock-overlay-2">
-        <i data-lucide="lock" class="lock-icon"></i>
-        <span>FREQUENCY #2 ENCRYPTED</span>
-      </div>
-
-      <div class="cipher-content">
-        <div class="card-title text-center">Cipher Frequency #2</div>
-        <div class="frequency-display mt-12" id="freq-display-2">+0</div>
-        
-        <div class="transmission-wrap mt-16" id="trans-wrap-2" style="display: none;">
-          <div class="transmission-label">INTERCEPTED TRANSMISSION</div>
-          <div class="transmission-block mt-8" id="trans-text-2">---</div>
-        </div>
+    <div class="noise-card cyber-border">
+      <div class="noise-title"><i data-lucide="wifi-off"></i> ENCRYPTION DUMP [AES-256]</div>
+      <div class="noise-code">
+        4a 6f 68 6e 20 44 6f 65 20 4b 65 79 73 0a 41 42<br>
+        43 44 45 46 30 31 32 33 34 35 36 37 38 39 21 40<br>
+        23 24 25 5e 26 2a 28 29 5f 2b 7b 7d 7c 3a 22 3c<br>
+        00 11 22 33 44 55 66 77 88 99 aa bb cc dd ee ff
       </div>
     </div>
+  </div>
+
+  <div class="card terminal-noise-container mt-16 cyber-border-green">
+    <div class="card-title"><i data-lucide="terminal"></i> SYSTEM LOG STREAM — HOST: CYNERGY_TERM_05</div>
+    <div class="noise-log-stream">
+      [0.0012] BOOT: Initializing security subroutines...<br>
+      [0.0045] SECURITY: Protocol override flag detected.<br>
+      [0.0102] NET: Socket created on 127.0.0.1:8080<br>
+      [0.0189] AUTH: Validating security token integrity... FAILED.<br>
+      [0.0231] WARN: Unexpected memory access at location 0x0041F8<br>
+      [0.0410] LOG: Retrying authentication handshake (Attempt 1 of 5)...<br>
+      [0.0522] LOG: Retrying authentication handshake (Attempt 2 of 5)...<br>
+      [0.0681] ERROR: Communication timeout with central command.<br>
+      [0.0990] NOTICE: Interface renders corrupted. Secondary trigger armed.<br>
+      [0.1011] SYS: Kernel panic averted. Entering fallback diagnostic UI mode...
+    </div>
+  </div>
+
+  <div class="system-grid-noise mt-16">
+    <div class="noise-card cyber-border">
+      <div class="noise-title"><i data-lucide="cpu"></i> CORE TELEMETRY BUS [0x00A1]</div>
+      <div class="noise-code">
+        STATUS: SYSTEM_TRAPPED_IN_LOOP<br>
+        TRY_TRIGGER: [NEXT_EXEC_PTR] -&gt; DISPATCH_SIGNAL()<br>
+        HINT: STANDARD_NAVIGATION_TRAP_ACTIVE<br>
+        STACK_POINTER: 0x7FFF891A &nbsp; FLAGS: [DECOY_READY]
+      </div>
+    </div>
+
+    <div class="noise-card cyber-border">
+      <div class="noise-title"><i data-lucide="shield-alert"></i> CONTROL SUBROUTINE</div>
+      <div class="noise-code">
+        STATUS: PENDING_USER_INPUT<br>
+        SYSTEM_CHECK: READY<br>
+        NEXT EXECUTION POINTER: [LOCKED]<br>
+        STANDARD OVERRIDE PATH: [REJECTED]<br>
+        CONTEXT MENU BYPASS: TRUE
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="morse-chart-modal" onclick="if(event.target===this)this.style.display='none';" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:10000; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+  <div class="card cyber-border-green" style="background:#050f0a; border:1px solid #00ff66; padding:20px; max-width:480px; width:90%; max-height:80vh; overflow-y:auto; box-shadow:0 0 25px rgba(0,255,102,0.25); box-sizing:border-box;">
+    <div class="card-title" style="display:flex; justify-content:space-between; align-items:center; color:#00ff66; margin-bottom:16px; font-size:13px;">
+      <span><i data-lucide="binary"></i> MORSE CODE DICTIONARY (A-Z, 0-9)</span>
+      <button type="button" id="morse-close-btn" style="background:none; border:1px solid #00ff66; color:#00ff66; cursor:pointer; padding:2px 8px; font-size:11px; font-family:monospace;">[X] CLOSE</button>
+    </div>
+    <div style="color:#00e5ff; font-family:monospace; font-size:11px; margin-bottom:8px; font-weight:bold;">[LETTERS A - Z]</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(65px,1fr)); gap:6px; font-family:monospace; font-size:11px; color:#00ff66; margin-bottom:16px;">
+      <div>A &nbsp;.-</div><div>B &nbsp;-...</div><div>C &nbsp;-.-.</div><div>D &nbsp;-..</div><div>E &nbsp;.</div><div>F &nbsp;..-.</div><div>G &nbsp;--.</div><div>H &nbsp;....</div><div>I &nbsp;..</div><div>J &nbsp;.---</div><div>K &nbsp;-.-</div><div>L &nbsp;.-..</div><div>M &nbsp;--</div><div>N &nbsp;-.</div><div>O &nbsp;---</div><div>P &nbsp;.--.</div><div>Q &nbsp;--.-</div><div>R &nbsp;.-.</div><div>S &nbsp;...</div><div>T &nbsp;-</div><div>U &nbsp;..-</div><div>V &nbsp;...-</div><div>W &nbsp;.--</div><div>X &nbsp;-..-</div><div>Y &nbsp;-.--</div><div>Z &nbsp;--..</div>
+    </div>
+    <div style="color:#00e5ff; font-family:monospace; font-size:11px; margin-bottom:8px; font-weight:bold;">[NUMBERS 0 - 9]</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:6px; font-family:monospace; font-size:11px; color:#00ff66;">
+      <div>0 &nbsp;-----</div><div>1 &nbsp;.----</div><div>2 &nbsp;..---</div><div>3 &nbsp;...--</div><div>4 &nbsp;....-</div><div>5 &nbsp;.....</div><div>6 &nbsp;-....</div><div>7 &nbsp;--...</div><div>8 &nbsp;---..</div><div>9 &nbsp;----.</div>
+    </div>
+  </div>
+</div>
+
+<div id="stage-brief" style="display:none; max-width:640px; margin:20px auto 0; text-align:center;">
+  <div class="badge playing" style="margin:0 auto; display:inline-flex; align-items:center; justify-content:center;">
+    <i data-lucide="terminal"></i> LEVEL 5 — THE WEBSITE LIES
+  </div>
+  <div class="terminal mt-16" id="terminal-output"></div>
+  <div id="challenge-block" class="card mt-24" style="display:none; text-align:center;">
+    <div class="card-title" style="text-align:center;">Challenge</div>
+    <p style="color:var(--text-white); font-size:15px; line-height:1.8; text-align:center; margin:16px auto;">
+  40 overs. 240 deliveries. The cycle should have terminated.<br>
+  Instead, 12 more deliveries surfaced — Dubai, loop refused to end.<br>
+  252 deliveries and it looped again !
+  <strong style="color:#00ff66; display:block; margin-top:10px;">
+    The two rivals hold your key.
+  </strong>
+</p>
 
   </div>
 </div>

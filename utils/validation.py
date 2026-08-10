@@ -12,8 +12,8 @@ LEVEL_ROUTES = {
     1: "pat_cummins",
     2: "9_jofra_suresh_0",
     3: "15",
-    4: "wh1stle_tha7a",
-    5: "kxip_mi",
+    4: "kxip_mi",
+    5: "wh1stle_tha7a",
     6: "2014_2015_2008_2025",
 }
 
@@ -21,9 +21,8 @@ STEP_ANSWERS = {
     (1, "output"): "110",
     (1, "binary"): "6",
     (3, "passcode"): "18_may_2016",
-    (4, "q1"): "0",
-    (4, "q2"): "11",
-    (5, "stage1_override"): "cynergy_club",
+    (5, "q1"): "0",
+    (5, "q2"): "11"
 }
 
 CHAMPIONS_ARCHIVE = {

@@ -1,140 +1,261 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const ctxNode = document.getElementById("ctx-sys-node");
-  const stageRotated = document.getElementById("stage-rotated");
-  const stageBrief = document.getElementById("stage-brief");
-  const sysTrigger = document.querySelector('[data-sys-trg="0x01"]');
+/* Level 4 — Intercept Verification & Frequency Selector Logic */
 
-  const terminalOutput = document.getElementById("terminal-output");
-  const challengeBlock = document.getElementById("challenge-block");
+document.getElementById("q1-btn").addEventListener("click", verifyQ1);
 
-  const morseChartBtn = document.getElementById("m-chart-btn");
-  const morseChartModal = document.getElementById("morse-chart-modal");
-  const morseCloseBtn = document.getElementById("morse-close-btn");
-
-  if (morseChartBtn && morseChartModal) {
-    morseChartBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      morseChartModal.style.display = morseChartModal.style.display === "flex" ? "none" : "flex";
-    });
-  }
-
-  if (morseCloseBtn && morseChartModal) {
-    morseCloseBtn.addEventListener("click", () => {
-      morseChartModal.style.display = "none";
-    });
-  }
-
-  if (sysTrigger && ctxNode) {
-    sysTrigger.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-
-      // Show menu temporarily to measure dimensions
-      ctxNode.style.display = "flex";
-      ctxNode.classList.add("active");
-
-      const menuWidth = ctxNode.offsetWidth || 260;
-      const menuHeight = ctxNode.offsetHeight || 180;
-      const padding = 12;
-
-      let posX = e.clientX;
-      let posY = e.clientY;
-
-      // Handle viewport overflow bounds
-      if (posX + menuWidth > window.innerWidth - padding) {
-        posX = window.innerWidth - menuWidth - padding;
-      }
-      if (posX < padding) posX = padding;
-
-      if (posY + menuHeight > window.innerHeight - padding) {
-        posY = posY - menuHeight;
-      }
-      if (posY < padding) posY = padding;
-
-      ctxNode.style.left = `${posX}px`;
-      ctxNode.style.top = `${posY}px`;
-    });
-
-    sysTrigger.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      alert("OVERRIDE REJECTED\n\nAuthorization payload pending server verification.");
-    });
-  }
-
-  document.addEventListener("click", (e) => {
-    if (ctxNode && !ctxNode.contains(e.target)) {
-      ctxNode.classList.remove("active");
-      ctxNode.style.display = "";
-    }
-  });
-
-    if (ctxNode) {
-    const menuItems = ctxNode.querySelectorAll(".sys-item");
-    menuItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        const action = item.getAttribute("data-act");
-        ctxNode.classList.remove("active");
-        ctxNode.style.display = "";
-
-        switch (action) {
-          case "del":
-            alert("Action rejected by host protocol.");
-            stageRotated.classList.add("shake-btn");
-            setTimeout(() => stageRotated.classList.remove("shake-btn"), 400);
-            break;
-          case "call":
-            alert("Signal interrupted.");
-            break;
-          case "quit":
-            alert("Session lock active.");
-            break;
-          case "exec":
-            // Trigger the stage unlock and viewport restoration
-            unlockStage();
-            break;
-        }
-      });
-    });
-  }
-
-
-  window.unlockStage = function () {
-    if (!stageRotated || !stageBrief) return;
-    stageRotated.classList.add("glitching");
-    setTimeout(() => {
-      stageRotated.style.display = "none";
-      stageBrief.style.display = "block";
-      startTerminalSequence();
-    }, 500);
-  };
-
-  function startTerminalSequence() {
-    const lines = [
-      "> OVERRIDE_SIGNAL: RECEIVED",
-      "> ROTATION_MATRIX: DISBALANCED",
-      "> RESTORING_UPRIGHT_VIEWPORT...",
-      "> WELCOME ANALYST. PREPARE FOR TRAINING PROTOCOL."
-    ];
-    let lineIdx = 0;
-
-    function typeLine() {
-      if (lineIdx < lines.length) {
-        const p = document.createElement("p");
-        p.textContent = lines[lineIdx];
-        p.style.color = "#00ff66";
-        p.style.fontFamily = "monospace";
-        p.style.fontSize = "13px";
-        p.style.margin = "4px 0";
-        terminalOutput.appendChild(p);
-        lineIdx++;
-        setTimeout(typeLine, 350);
-      } else {
-        setTimeout(() => {
-          challengeBlock.style.display = "block";
-        }, 300);
-      }
-    }
-    typeLine();
+document.getElementById("q1-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    verifyQ1();
   }
 });
+
+document.getElementById("q2-btn").addEventListener("click", verifyQ2);
+
+document.getElementById("q2-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    verifyQ2();
+  }
+});
+
+async function verifyQ1() {
+  const input = document.getElementById("q1-input");
+  const btn = document.getElementById("q1-btn");
+
+  if (!input || !btn || input.disabled) return;
+
+  const val = input.value.trim();
+
+  if (!val) {
+    triggerError(input);
+    return;
+  }
+
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("/level/5/verify-step", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        step_id: "q1",
+        answer: val,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (data.ok) {
+  markVerified(input, btn);
+  unlockCipherCard("cipher-card-1");
+
+  if (window.IPL && typeof IPL.showToast === "function") {
+    IPL.showToast(
+      "Question 1 Verified. Generating frequency shift...",
+      "success"
+    );
+  }
+
+  runFrequencySelector(1, "+4", "SD-3OPHA");
+  return;
+}
+
+    if (data.reason === "q1_penalty") {
+      handlePenalty(input, btn, data.redirect || "/level/1");
+      return;
+    }
+
+    btn.disabled = false;
+    triggerError(input);
+  } catch (err) {
+    btn.disabled = false;
+    triggerError(input);
+  }
+}
+
+async function verifyQ2() {
+  const input = document.getElementById("q2-input");
+  const btn = document.getElementById("q2-btn");
+
+  if (!input || !btn || input.disabled) return;
+
+  const val = input.value.trim();
+
+  if (!val) {
+    triggerError(input);
+    return;
+  }
+
+  btn.disabled = true;
+
+  try {
+    const res = await fetch("/level/5/verify-step", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        step_id: "q2",
+        answer: val,
+      }),
+    });
+
+    const data = await res.json();
+
+    if (data.ok) {
+  markVerified(input, btn);
+  unlockCipherCard("cipher-card-2");
+
+  if (window.IPL && typeof IPL.showToast === "function") {
+    IPL.showToast(
+      "Question 2 Verified. Generating frequency shift...",
+      "success"
+    );
+  }
+
+  runFrequencySelector(2, "-8", "BPI(15)I");
+  return;
+}
+
+    if (data.reason === "q2_penalty") {
+      handlePenalty(input, btn, data.redirect || "/level/1");
+      return;
+    }
+
+    btn.disabled = false;
+    triggerError(input);
+  } catch (err) {
+    btn.disabled = false;
+    triggerError(input);
+  }
+}
+
+function markVerified(input, btn) {
+  input.disabled = true;
+  btn.disabled = true;
+
+  btn.innerHTML = `
+    <i data-lucide="check-circle"></i>
+    VERIFIED
+  `;
+
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+function unlockCipherCard(cardId) {
+  const card = document.getElementById(cardId);
+
+  if (!card) return;
+
+  card.classList.remove("locked-card");
+  card.classList.add("unlocked-card");
+}
+
+function handlePenalty(input, btn, redirectTo) {
+  input.disabled = true;
+
+  if (btn) {
+    btn.disabled = true;
+  }
+
+  if (window.IPL && typeof IPL.showPopup === "function") {
+    IPL.showPopup({
+      type: "error",
+      title: "INTERCEPT COMPROMISED",
+      body: "Incorrect answer. Your terminal has been flagged and reset to Level 1.",
+      autoDismissMs: 2200,
+    });
+  } else if (window.IPL && typeof IPL.showToast === "function") {
+    IPL.showToast(
+      "Incorrect answer. Terminal reset to Level 1.",
+      "error"
+    );
+  }
+
+  setTimeout(() => {
+    window.location.href = redirectTo;
+  }, 2200);
+}
+
+function runFrequencySelector(blockNum, finalFreq, transmissionWord) {
+  const display = document.getElementById(`freq-display-${blockNum}`);
+
+  if (!display) return;
+
+  const values = [
+    "+5",
+    "-2",
+    "+7",
+    "-3",
+    "+11",
+    "-8",
+    "+2",
+    "-5",
+    "-1",
+  ];
+
+  let step = 0;
+
+  display.classList.remove("locked");
+
+  const interval = setInterval(() => {
+    display.textContent = values[step % values.length];
+    step++;
+
+    if (step > 11) {
+      clearInterval(interval);
+
+      display.textContent = finalFreq;
+      display.classList.add("locked");
+
+      setTimeout(() => {
+        const transWrap = document.getElementById(`trans-wrap-${blockNum}`);
+        const transText = document.getElementById(`trans-text-${blockNum}`);
+
+        if (!transWrap || !transText) return;
+
+        transText.textContent = transmissionWord;
+        transWrap.style.display = "block";
+      }, 350);
+    }
+  }, 120);
+}
+
+function triggerError(input) {
+  if (!input) return;
+
+  input.classList.remove("error");
+
+  void input.offsetWidth;
+
+  input.classList.add("error");
+
+  if (window.IPL && typeof IPL.showToast === "function") {
+    IPL.showToast(
+      "Verification Failed: Incorrect Answer",
+      "error"
+    );
+  } else if (window.IPL && typeof IPL.showPopup === "function") {
+    IPL.showPopup({
+      type: "error",
+      title: "VERIFICATION FAILED",
+      body: "Incorrect answer. Access denied.",
+      autoDismissMs: 1500,
+    });
+  }
+
+  setTimeout(() => {
+    input.classList.remove("error");
+  }, 350);
+}
+
+if (
+  window.IPL &&
+  typeof IPL.startStatusPolling === "function"
+) {
+  IPL.startStatusPolling();
+}
