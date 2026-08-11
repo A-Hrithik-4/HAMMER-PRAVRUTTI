@@ -14,7 +14,7 @@ LEVEL_ROUTES = {
     3: "15",
     4: "kxip_mi",
     5: "wh1stle_tha7a",
-    6: "2014_2015_2008_2025",
+    6: "msd7vk1r45",
 }
 
 STEP_ANSWERS = {
@@ -22,7 +22,16 @@ STEP_ANSWERS = {
     (1, "binary"): "6",
     (3, "passcode"): "18_may_2016",
     (5, "q1"): "0",
-    (5, "q2"): "11"
+    (5, "q2"): "11",
+}
+
+# List of normalized valid defunct IPL teams for Level 6 Step Verification
+DEFUNCT_IPL_TEAMS = {
+    "deccan_chargers",
+    "pune_warriors_india",
+    "gujarat_lions",
+    "rising_pune_supergiant",
+    "kochi_tuskers"
 }
 
 CHAMPIONS_ARCHIVE = {
@@ -63,6 +72,9 @@ def check_level_answer(level: int, raw_answer: str) -> bool:
 
 
 def check_step_answer(level: int, step_id: str, raw_answer: str) -> bool:
+    if level == 6 and step_id == "defunct_team":
+        return normalize_answer(raw_answer) in DEFUNCT_IPL_TEAMS
+
     expected = STEP_ANSWERS.get((level, step_id))
     if expected is None:
         return False

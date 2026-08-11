@@ -1,0 +1,233 @@
+/* Level 6 — Circular Seating Terminal Styling */
+
+.transmission-container {
+  max-width: 1000px;
+  margin: 28px auto 0;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.terminal-card {
+  background: rgba(13, 17, 23, 0.92);
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f0f6fc;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 100px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  width: 10px;
+}
+.status-dot.green { background: #3fb950; box-shadow: 0 0 8px #3fb950; }
+.status-dot.blue { background: #00f0ff; box-shadow: 0 0 8px #00f0ff; }
+.status-dot.amber { background: #d29922; box-shadow: 0 0 8px #d29922; }
+
+.intro-text {
+  color: #8b949e;
+  font-size: 13.5px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+/* Operative Roster Grid */
+.roster-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.char-chip {
+  background: #161b22;
+  border: 1px solid #30363d;
+  color: #f0f6fc;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.char-chip.highlight {
+  border-color: #00f0ff;
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+.sequence-hint {
+  font-size: 12.5px;
+  color: #00f0ff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* DECRYPTED CLUES GRID (3 ROWS x 2 COLUMNS) */
+.clues-grid-3x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.clue-box {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 14px 18px;
+  transition: all 0.3s ease;
+  min-height: 100px;
+}
+
+.clue-box.unlocked {
+  border-color: #30363d;
+  color: #f0f6fc;
+}
+
+.clue-box.locked {
+  border-color: rgba(48, 54, 61, 0.4);
+  background: rgba(22, 27, 34, 0.4);
+  opacity: 0.6;
+}
+
+.clue-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #21262d;
+  color: #8b949e;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.clue-box.unlocked .clue-tag {
+  background: rgba(0, 240, 255, 0.15);
+  color: #00f0ff;
+}
+
+.clue-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.placeholder-text {
+  color: #6e7681;
+  font-style: italic;
+}
+
+/* PHASE 2: ALIGNED FRANCHISE GRID */
+.franchise-grid-aligned {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.franchise-block {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 16px;
+  transition: all 0.25s ease;
+}
+
+.franchise-block.full-span {
+  grid-column: span 2;
+}
+
+.franchise-block.solved {
+  border-color: #3fb950;
+  background: rgba(46, 160, 67, 0.1);
+}
+
+.block-label {
+  font-size: 11px;
+  color: #8b949e;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.block-input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.franchise-input {
+  flex: 1;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #f0f6fc;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  outline: none;
+}
+
+.franchise-input:focus {
+  border-color: #00f0ff;
+}
+
+.franchise-input:disabled {
+  opacity: 0.7;
+  border-color: #3fb950;
+  color: #3fb950;
+}
+
+.verify-btn {
+  background: #21262d;
+  border: 1px solid #30363d;
+  color: #f0f6fc;
+  padding: 8px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.verify-btn:hover:not(:disabled) {
+  border-color: #00f0ff;
+  color: #00f0ff;
+}
+
+.verify-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.block-status {
+  font-size: 11px;
+  color: #8b949e;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .clues-grid-3x2,
+  .franchise-grid-aligned {
+    grid-template-columns: 1fr;
+  }
+  .franchise-block.full-span {
+    grid-column: span 1;
+  }
+}
