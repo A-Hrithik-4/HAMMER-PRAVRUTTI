@@ -3,22 +3,23 @@
 document.addEventListener("DOMContentLoaded", () => {
   // Clue Texts
   const clueDatabase = {
-    1: "1. Suresh is directly opposite 1. Of the two people adjacent to Suresh, Mathew is counter-clockwise and David is clockwise.",
-    2: "2. David faces Rahul. Rahul's two immediate neighbours are 1 and 4, with 1 counter-clockwise and 4 clockwise.",
-    3: "3. Mathew faces Kumar. Moving counter-clockwise from Kumar, the first person is Vetri, while moving clockwise leads to 1.",
-    4: "4. Vetri and 5 occupy opposite positions. The person numbered 7 sits immediately counter-clockwise of Vetri.",
-    5: "5. 7 faces 4. Starting from 4 and moving clockwise, 5 is the first person encountered and Mathew is the second. Moving counter-clockwise, Rahul is the first and 1 is the second.",
-    6: "6. Starting from Mathew and moving counter-clockwise, 5 is the first person encountered."
+    1: "Suresh and 1 face each other, and David and Rahul face each other. Thus, the number of people sitting between the members of each pair is the same.",
+    2: "Mathew and Kumar face each other. The shorter distance from Kumar to 1 is equal to the shorter distance from Kumar to Vetri.",
+    3: "7 and 4 face each other. The shorter distance from 7 to Vetri is equal to the shorter distance from 4 to Rahul.",
+    4: "Mathew and 5 are neighbours. The shorter route from 5 to Rahul contains exactly one person between them.",
+    5: "Starting from David, 1 is the fourth person encountered in one direction, while 4 is the fourth person encountered in the opposite direction.",
+    6: "Among Suresh, 7 and Kumar, 7 lies exactly midway between Suresh and Kumar when travelling along the shorter arc."
   };
+
 
   // Secure SHA-256 hashes of the defunct teams (includes variations)
   const teamHashes = [
-    "2f6528431005f2a7b168ef2d204d46a791194ee70ba21c75c546d0fef58cd5a6", // deccan_chargers
-    "913b1abb09c2dd57e6a6e7b88e51944548fd39f8b971cc0c6b06d1801a3cb955", // kochi_tuskers
-    "6acc7748603ce96de26cea81d4c2f1d783a821d1db304204cb7da27da5803eb3", // pune_warriors_india
-    "0cddf4dfedac65b38a7c2e424ef2894576dfa1e646271a357ed92a7a40bfae49", // pune_warriors
-    "b094d7d505fd01f1bed79767ec72fc1e2655b43acbb86367b378ebe475264c5e", // gujarat_lions
-    "fa7f8c9d8c26370c46b68f197695fdb0901a3b48085fadf15880d209c4f3b31e", // rising_pune_supergiant
+    "2f6528431005f2a7b168ef2d204d46a791194ee70ba21c75c546d0fef58cd5a6",
+    "913b1abb09c2dd57e6a6e7b88e51944548fd39f8b971cc0c6b06d1801a3cb955", 
+    "6acc7748603ce96de26cea81d4c2f1d783a821d1db304204cb7da27da5803eb3", 
+    "0cddf4dfedac65b38a7c2e424ef2894576dfa1e646271a357ed92a7a40bfae49", 
+    "b094d7d505fd01f1bed79767ec72fc1e2655b43acbb86367b378ebe475264c5e",
+    "fa7f8c9d8c26370c46b68f197695fdb0901a3b48085fadf15880d209c4f3b31e", 
   ];
 
   let solvedTeams = new Set();

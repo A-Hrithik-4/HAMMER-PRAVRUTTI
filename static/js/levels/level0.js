@@ -4,7 +4,13 @@ const RESPONSES = {
   a: {
     type: "info",
     title: "Seriously",
-    body: "Give the man some rest — 3 terms in a row and you want a 4th?",
+    body: `
+      <div style="text-align: center;">
+        <img src="/static/images/pmmodi.webp" alt="PM Narendra Modi" style="width: 100%; max-width: 280px; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
+        <p>Namaskar Mitron</p>
+        <p>Give me some rest — 3 terms in a row and you want a 4th?</p>
+      </div>
+    `,
   },
   b: {
     type: "info",
@@ -19,7 +25,12 @@ const RESPONSES = {
   c: {
     type: "info",
     title: "Wrong Pitch",
-    body: "Prime Minister of India, not the United Kingdom.",
+    body: `
+      <div style="text-align: center;">
+        <img src="/static/images/kohli.jpg" alt="Virat Kohli" style="width: 100%; max-width: 280px; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
+        <p>Prime Minister of India, not the United Kingdom.</p>
+      </div>
+    `,
   },
   d: {
     type: "success",
@@ -27,6 +38,7 @@ const RESPONSES = {
     body: "Glad you remembered my name, Hrithik. 😂\n\nOkay, okay… I'm kidding. 😂\nBut — pay attention.\nSometimes the obvious-looking thing is just a distraction.\nAnd sometimes, the ordinary-looking thing is exactly what you're looking for.\n\nStay alert, Analyst.",
   },
 };
+
 
 document.querySelectorAll("[data-choice]").forEach((btn) => {
   btn.addEventListener("click", () => {

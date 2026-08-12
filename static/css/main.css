@@ -1,51 +1,87 @@
 /* ==========================================================================
    IPL CYBER INTELLIGENCE — MAIN.CSS
    Global variables, resets, layout standards, typography.
-   Never hardcode colors — always use the CSS variables below.
+   Specular Glassmorphism Engine x High-Density Inter Typography Stack.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+/* --------------------------------------------------------------------------
+   1. Google Font Imports (Apple-grade System Stack)
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
+/* --------------------------------------------------------------------------
+   2. Global Variables & Design Tokens
+   -------------------------------------------------------------------------- */
 :root {
-  /* Colors */
-  --bg: #0D1117;
-  --card: #161B22;
-  --border: #30363D;
-  --primary: #58A6FF;
-  --success: #3FB950;
-  --danger: #F85149;
-  --warning: #D29922;
-  --text-white: #F0F6FC;
-  --text-secondary: #8B949E;
+  /* Dark Canvas Palette */
+  --bg: #05080E;
+  --bg-secondary: #0B101D;
 
-  /* Derived / rgba helpers */
-  --primary-glow: rgba(88, 166, 255, 0.35);
-  --success-glow: rgba(63, 185, 80, 0.35);
-  --danger-glow: rgba(248, 81, 73, 0.35);
-  --overlay-bg: rgba(13, 17, 23, 0.86);
+  /* Specular Glass Surfaces */
+  --card: rgba(13, 20, 36, 0.58);
+  --card-hover: rgba(20, 31, 54, 0.70);
+  --overlay-bg: rgba(3, 6, 12, 0.88);
 
-  /* Fonts */
-  --font-heading: 'Orbitron', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-code: 'JetBrains Mono', monospace;
+  /* Precision Borders */
+  --border: rgba(255, 255, 255, 0.12);
+  --border-bright: rgba(255, 255, 255, 0.28);
+  --border-cyber: rgba(0, 240, 255, 0.45);
+
+  /* Tactical Neon Accents */
+  --primary: #00F0FF;          /* Electric Cyan */
+  --primary-alt: #0A84FF;      /* Deep Apple Blue */
+  --accent-purple: #7000FF;    /* Ambient Neon Purple */
+  --success: #00FF66;          /* Terminal Green */
+  --danger: #FF3B30;           /* Crimson Alert */
+  --warning: #FFCC00;          /* Tactical Amber */
+
+  /* Clean Typography Colors */
+  --text-white: #FFFFFF;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  /* Refraction & Specular Glows */
+  --primary-glow: rgba(0, 240, 255, 0.35);
+  --primary-glow-heavy: rgba(0, 240, 255, 0.75);
+  --accent-glow: rgba(112, 0, 255, 0.4);
+  --success-glow: rgba(0, 255, 102, 0.35);
+  --danger-glow: rgba(255, 59, 48, 0.35);
+  --warning-glow: rgba(255, 204, 0, 0.35);
+
+  /* Glassmorphism Refraction Engine */
+  --glass-blur: blur(24px) saturate(220%);
+  --glass-shadow: 
+    0 24px 60px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(0, 240, 255, 0.04);
+
+  /* Apple & Inter Typography Stack */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Radius */
-  --radius-card: 12px;
-  --radius-button: 8px;
-  --radius-input: 8px;
-  --radius-popup: 12px;
+  --radius-card: 20px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-popup: 24px;
 
   /* Layout */
-  --max-width: 1200px;
-  --page-padding: 32px;
+  --max-width: 1280px;
+  --page-padding: 36px;
   --card-gap: 24px;
   --section-gap: 40px;
 
   /* Motion */
-  --transition-fast: 0.2s ease;
+  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-shake: 250ms;
 }
 
+/* --------------------------------------------------------------------------
+   3. Resets & Core Typography Setup
+   -------------------------------------------------------------------------- */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -54,79 +90,139 @@
 
 html {
   min-width: 1280px;
+  scroll-behavior: smooth;
+  background-color: var(--bg);
 }
 
 body {
   background: var(--bg);
   color: var(--text-white);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   min-height: 100vh;
   position: relative;
   overflow-x: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
+/* Modern Typography Headers */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  letter-spacing: 0.02em;
   color: var(--text-white);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h1 { font-size: 28px; line-height: 1.2; font-weight: 700; }
+h2 { font-size: 22px; line-height: 1.3; font-weight: 600; }
+h3 { font-size: 18px; line-height: 1.4; font-weight: 600; }
+h4 { font-size: 15px; line-height: 1.4; font-weight: 600; }
+
+p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400;
 }
 
 code, pre, .mono {
   font-family: var(--font-code);
+  font-size: 13px;
+  letter-spacing: -0.01em;
 }
 
 a {
   color: var(--primary);
   text-decoration: none;
+  transition: all var(--transition-fast);
 }
 
-p {
-  color: var(--text-secondary);
+a:hover {
+  color: #FFFFFF;
+  text-shadow: 0 0 12px var(--primary-glow);
 }
 
-/* ---- Animated background layer (behind everything) --------------------- */
+/* --------------------------------------------------------------------------
+   4. Animated Ambient Canvas (Refraction Orbs & Grid)
+   -------------------------------------------------------------------------- */
 #animated-bg {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(88, 166, 255, 0.08), transparent 40%),
-    radial-gradient(circle at 85% 75%, rgba(63, 185, 80, 0.06), transparent 45%),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
+  overflow: hidden;
 }
 
 #animated-bg::before {
   content: "";
   position: absolute;
+  top: -15%;
+  left: 10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.18) 0%, rgba(10, 132, 255, 0.08) 50%, transparent 70%);
+  filter: blur(80px);
+  animation: orbFloat1 18s ease-in-out infinite alternate;
+}
+
+#animated-bg::after {
+  content: "";
+  position: absolute;
+  bottom: -10%;
+  right: 10%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(112, 0, 255, 0.16) 0%, rgba(0, 255, 102, 0.06) 50%, transparent 70%);
+  filter: blur(90px);
+  animation: orbFloat2 22s ease-in-out infinite alternate;
+}
+
+@keyframes orbFloat1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(80px, 60px) scale(1.15); }
+}
+
+@keyframes orbFloat2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-60px, -80px) scale(1.2); }
+}
+
+/* Dynamic Cyber Grid Overlay */
+.cyber-grid {
+  position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(88, 166, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(88, 166, 255, 0.04) 1px, transparent 1px);
-  background-size: 42px 42px;
-  opacity: 0.5;
+  z-index: -1;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 90%);
+  pointer-events: none;
 }
 
-/* ---- Page structure ----------------------------------------------------- */
-main {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: var(--page-padding);
-  min-height: calc(100vh - 140px);
-}
-
+/* --------------------------------------------------------------------------
+   5. Header & Footer
+   -------------------------------------------------------------------------- */
 header {
+  position: sticky;
+  top: 0;
+  z-index: 500;
   border-bottom: 1px solid var(--border);
-  background: rgba(22, 27, 34, 0.6);
-  backdrop-filter: blur(6px);
+  background: rgba(5, 8, 14, 0.65);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
 }
 
 header .header-inner {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 20px 32px;
+  padding: 16px 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -134,12 +230,13 @@ header .header-inner {
 
 header .brand {
   font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--text-white);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  letter-spacing: -0.01em;
 }
 
 header .brand .dot {
@@ -147,18 +244,36 @@ header .brand .dot {
   height: 8px;
   border-radius: 50%;
   background: var(--success);
-  box-shadow: 0 0 8px var(--success-glow);
+  box-shadow: 0 0 10px var(--success);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
 }
 
 footer {
   border-top: 1px solid var(--border);
-  padding: 20px 32px;
+  padding: 24px 36px;
   text-align: center;
   color: var(--text-secondary);
   font-size: 13px;
+  font-family: var(--font-code);
+  background: rgba(5, 8, 14, 0.5);
+  backdrop-filter: blur(16px);
 }
 
-/* ---- Sections ------------------------------------------------------------ */
+/* --------------------------------------------------------------------------
+   6. Page Structure & Cards
+   -------------------------------------------------------------------------- */
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--page-padding);
+  min-height: calc(100vh - 140px);
+}
+
 section + section {
   margin-top: var(--section-gap);
 }
@@ -168,7 +283,105 @@ section + section {
   gap: var(--card-gap);
 }
 
-/* ---- Scrollbar ------------------------------------------------------------ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  opacity: 0.7;
+}
+
+.card:hover {
+  background: var(--card-hover);
+  border-color: var(--border-bright);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 30px 70px rgba(0, 0, 0, 0.8),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 25px rgba(0, 240, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   7. Full-Screen Overlays (Paused / Frozen)
+   -------------------------------------------------------------------------- */
+.state-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  background: rgba(3, 6, 12, 0.88);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+}
+
+.state-overlay.active {
+  display: flex !important;
+  animation: fadeInOverlay var(--transition-smooth);
+}
+
+.state-overlay .state-icon {
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--warning);
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  border-radius: 99px;
+  background: rgba(255, 204, 0, 0.1);
+  box-shadow: 0 0 20px var(--warning-glow);
+  margin-bottom: 16px;
+}
+
+.state-overlay.frozen .state-icon {
+  color: var(--danger);
+  border-color: rgba(255, 59, 48, 0.3);
+  background: rgba(255, 59, 48, 0.1);
+  box-shadow: 0 0 20px var(--danger-glow);
+}
+
+.state-overlay h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+.state-overlay p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 420px;
+}
+
+@keyframes fadeInOverlay {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   8. Scrollbars & Text Selection
+   -------------------------------------------------------------------------- */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -177,28 +390,287 @@ section + section {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+  border: 2px solid var(--bg);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
 }
 
-/* ---- Text selection -------------------------------------------------------- */
 ::selection {
   background: var(--primary);
-  color: var(--bg);
+  color: #000000;
 }
 
-/* ---- Utility ---------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   9. Global Utility Classes
+   -------------------------------------------------------------------------- */
 .text-secondary { color: var(--text-secondary); }
 .text-primary { color: var(--primary); }
 .text-success { color: var(--success); }
 .text-danger { color: var(--danger); }
 .text-warning { color: var(--warning); }
 .text-center { text-align: center; }
+
 .mt-8 { margin-top: 8px; }
 .mt-16 { margin-top: 16px; }
 .mt-24 { margin-top: 24px; }
 .mt-32 { margin-top: 32px; }
+
 .hidden { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   Auth / Single-Card Page Centering Layouts
+   -------------------------------------------------------------------------- */
+.auth-container {
+  max-width: 540px;
+  margin: 8vh auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.auth-header h1 {
+  font-size: 26px;
+  letter-spacing: 0.02em;
+}
+
+.auth-card {
+  padding: 36px 32px;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-code);
+  margin-top: 4px;
+}
+/* Full-Width Infinite Running Gradient Bar */
+.loading-bar-fill.pulse-fill,
+.pulse-fill {
+  width: 100% !important;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg, 
+    #00f0ff 0%, 
+    hsl(135, 100%, 62%) 25%, 
+    #ffffff 50%, 
+    #47ff81 75%, 
+    #00f0ff 100%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: laserSweep 1.5s linear infinite !important;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.6);
+}
+
+@keyframes laserSweep {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ==========================================================================
+   Cyber Terminal Leaderboard — High-Visibility Display Version
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@700;800;900&display=swap');
+
+:root {
+  --cyan-bright: #06b6d4;
+  --emerald-bright: #10b981;
+  --bg-card: #080d18;
+  --border-cyan: rgba(6, 182, 212, 0.25);
+  --border-emerald: rgba(16, 185, 129, 0.4);
+}
+
+.lb-container {
+  max-width: 1150px; /* Slightly wider to support enlarged fonts */
+  margin: 40px auto;
+  padding: 0 24px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Header Section */
+.lb-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.lb-header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 38px; /* Bumped title size */
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #ffffff;
+  margin: 0 0 14px 0;
+}
+
+.badge-trophy {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 22px;
+  border-radius: 20px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid var(--border-cyan);
+  color: #67e8f9;
+  font-size: 14px; /* Bumped trophy badge size */
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+/* Outer Card Container */
+.lb-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-cyan);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+}
+
+/* Scaled Grid Definition: Rank | Team | Level | Status | Qual */
+.lb-grid {
+  display: grid;
+  grid-template-columns: 110px 1fr 140px 190px 180px; /* Adjusting for bigger badges */
+  gap: 0 16px;
+  align-items: center;
+  padding: 22px 32px; /* Extra room for large fonts */
+}
+
+/* Table Header (Enlarged for Projection) */
+.lb-head {
+  background: rgba(15, 23, 42, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 15px; /* Bumped from 11px */
+  font-weight: 800;
+  color: #94a3b8; /* Increased contrast */
+  letter-spacing: 2px;
+}
+
+.lb-head .col-rank,
+.lb-head .col-level,
+.lb-head .col-status {
+  text-align: center;
+}
+
+.lb-head .col-qual {
+  text-align: right;
+}
+
+/* Table Body Rows */
+.lb-row {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 18px; /* Bumped body baseline text size */
+  color: #f8fafc;
+  position: relative;
+  transition: background 0.15s ease;
+}
+
+.lb-row:last-child {
+  border-bottom: none;
+}
+
+.lb-row:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* Column Text Sizes */
+.lb-row .col-rank {
+  font-weight: 800;
+  font-size: 20px; /* Bumped rank size */
+  color: #38bdf8;
+  text-align: center;
+}
+
+.lb-row .col-team {
+  font-weight: 800;
+  font-size: 20px; /* Bumped team name size */
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-row .col-level {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 18px; /* Bumped level size */
+}
+
+.lb-row .col-level strong {
+  color: #f8fafc;
+  font-size: 20px; /* Bumped active level size */
+}
+
+.lb-row .col-status {
+  text-align: center;
+}
+
+.lb-row .col-qual {
+  text-align: right;
+}
+
+/* Qualified Row Accent */
+.lb-row.row-qualified {
+  background: rgba(16, 185, 129, 0.035);
+}
+
+.lb-row.row-qualified::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--emerald-bright);
+  box-shadow: 0 0 12px var(--emerald-bright);
+}
+
+/* Scaled-Up Status Badges */
+.badge-status {
+  display: inline-block;
+  padding: 8px 16px; /* Roomier padding */
+  border-radius: 6px;
+  font-size: 13px; /* Bumped badge text size */
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.badge-status.completed {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid var(--border-emerald);
+  color: #34d399;
+}
+
+.badge-status.playing {
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid var(--border-cyan);
+  color: #38bdf8;
+}
+
+/* Scaled-Up Qualification Badge */
+.badge-qual {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px; /* Roomier padding */
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid var(--emerald-bright);
+  color: var(--emerald-bright);
+  font-size: 13px; /* Bumped badge text size */
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.badge-pending {
+  color: #475569;
+  font-weight: 700;
+  font-size: 16px;
+}

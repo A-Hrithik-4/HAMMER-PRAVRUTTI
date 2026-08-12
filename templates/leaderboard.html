@@ -1,61 +1,38 @@
 {% extends "base.html" %}
-{% block title %}Live Leaderboard{% endblock %}
+{% block title %}Leaderboard{% endblock %}
 
 {% block header_right %}
-<div id="lb-timer" class="mono" style="font-size: 20px; color: var(--primary);">
-  00:00:00
-</div>
+<div id="lb-timer" class="lb-timer-display mono">00:00:00</div>
 {% endblock %}
 
 {% block content %}
-<div class="text-center">
-  <h1 style="font-size: 28px;">MISSION LEADERBOARD</h1>
-  <p class="mt-8">Live standings — auto-refreshing</p>
-
-  <div class="badge playing mt-16" style="display:inline-flex;">
-    <i data-lucide="trophy"></i>
-    TOP 8 TEAMS QUALIFY
+<div class="lb-container" id="lb-container" data-total-levels="{{ total_levels }}" data-qual-limit="8">
+  
+  <div class="lb-header">
+    <h1>LEADERBOARD</h1>
+    <div class="badge-trophy">
+      <i data-lucide="trophy"></i> TOP 8 QUALIFY
+    </div>
   </div>
-</div>
 
-<div class="card mt-32">
-  <table style="width:100%; border-collapse: collapse;">
-    <thead>
-      <tr style="text-align:left; color:var(--text-secondary); font-size:13px;">
-        <th style="padding:10px 14px; border-bottom:1px solid var(--border);">
-          Rank
-        </th>
-        <th style="padding:10px 14px; border-bottom:1px solid var(--border);">
-          Team
-        </th>
-        <th style="padding:10px 14px; border-bottom:1px solid var(--border);">
-          Level
-        </th>
-        <th style="padding:10px 14px; border-bottom:1px solid var(--border);">
-          Status
-        </th>
-        <th style="padding:10px 14px; border-bottom:1px solid var(--border);">
-          Qualification
-        </th>
-      </tr>
-    </thead>
+  <!-- Leaderboard Grid Container -->
+  <div class="lb-card">
+    <!-- Header Row -->
+    <div class="lb-grid lb-head">
+      <div class="col-rank">RANK</div>
+      <div class="col-team">TEAM</div>
+      <div class="col-level">LEVEL</div>
+      <div class="col-status">STATUS</div>
+      <div class="col-qual">QUALIFICATION</div>
+    </div>
 
-    <tbody id="lb-tbody"></tbody>
-  </table>
-</div>
+    <!-- Dynamic Body Rows -->
+    <div id="lb-tbody" class="lb-body"></div>
+  </div>
 
-<div class="text-center mt-16">
-  <p class="text-secondary" style="font-size:12px;">
-    Qualification is determined by server-side ranking.
-  </p>
 </div>
 {% endblock %}
 
 {% block extra_js %}
-<script>
-  window.TOTAL_LEVELS = { total_levels };
-  window.QUALIFICATION_LIMIT = 8;
-</script>
-
 <script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
 {% endblock %}

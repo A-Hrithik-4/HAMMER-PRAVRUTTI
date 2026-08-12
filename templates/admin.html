@@ -21,7 +21,7 @@
       <i data-lucide="activity"></i> —
     </div>
 
-    <h1 class="mt-8" style="font-size:24px;">
+    <h1 class="mt-8">
       EVENT CONTROL CENTER
     </h1>
 
@@ -31,13 +31,11 @@
   </div>
 
   <div class="admin-timer">
-    <div class="text-secondary" style="font-size:11px; letter-spacing:.08em;">
+    <div class="timer-label">
       EVENT TIME
     </div>
 
-    <div id="event-timer"
-         class="mono"
-         style="font-size:24px; color:var(--primary);">
+    <div id="event-timer" class="timer-value">
       00:00:00
     </div>
   </div>
@@ -51,7 +49,7 @@
 <div class="admin-stats mt-24">
 
   <div class="card admin-stat-card">
-    <div class="stat-icon">
+    <div class="stat-icon cyan">
       <i data-lucide="users"></i>
     </div>
     <div>
@@ -61,7 +59,7 @@
   </div>
 
   <div class="card admin-stat-card">
-    <div class="stat-icon">
+    <div class="stat-icon green">
       <i data-lucide="radio"></i>
     </div>
     <div>
@@ -71,7 +69,7 @@
   </div>
 
   <div class="card admin-stat-card">
-    <div class="stat-icon">
+    <div class="stat-icon red">
       <i data-lucide="snowflake"></i>
     </div>
     <div>
@@ -81,7 +79,7 @@
   </div>
 
   <div class="card admin-stat-card">
-    <div class="stat-icon">
+    <div class="stat-icon yellow">
       <i data-lucide="trophy"></i>
     </div>
     <div>
@@ -105,8 +103,7 @@
       EVENT CONTROLS
     </div>
 
-    <div class="status-indicator"
-         id="control-status">
+    <div class="status-indicator" id="control-status">
       STANDBY
     </div>
   </div>
@@ -157,7 +154,7 @@
     </div>
 
     <div class="status-indicator success">
-      LIVE
+      <span class="live-dot"></span> LIVE
     </div>
 
   </div>
@@ -183,9 +180,9 @@
 
   </div>
 
-  <p class="text-secondary mt-16"
+  <p class="text-secondary mt-16 text-center"
      id="no-teams-msg"
-     style="display:none;">
+     style="display:none; padding: 24px 0;">
     No teams registered yet.
   </p>
 
@@ -197,125 +194,267 @@
 {% block extra_css %}
 
 <style>
+/* --------------------------------------------------------------------------
+   Admin Dashboard Custom CSS
+   -------------------------------------------------------------------------- */
 
+/* Header & Timer */
 .admin-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-  flex-wrap:wrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+}
+
+.admin-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .admin-timer {
-  text-align:right;
+  text-align: right;
+  background: rgba(5, 10, 20, 0.6);
+  border: 1px solid var(--border);
+  padding: 12px 20px;
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
 }
 
+.timer-label {
+  font-size: 11px;
+  font-family: var(--font-code);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+
+.timer-value {
+  font-family: var(--font-code);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary);
+  text-shadow: 0 0 12px var(--primary-glow);
+  margin-top: 2px;
+}
+
+/* Header Bar Inside Cards */
+.card-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.card-header-bar .card-title {
+  margin-bottom: 0;
+}
+
+/* Status Indicators */
+.status-indicator {
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-indicator.success {
+  background: rgba(0, 255, 102, 0.1);
+  border-color: rgba(0, 255, 102, 0.3);
+  color: var(--success);
+  box-shadow: 0 0 12px var(--success-glow);
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--success);
+  box-shadow: 0 0 8px var(--success);
+  animation: pulseDot 1.5s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* Stats Grid & Cards */
 .admin-stats {
-  display:grid;
-  grid-template-columns:repeat(4, 1fr);
-  gap:16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
 .admin-stat-card {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  padding:18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-bright);
 }
 
 .stat-icon {
-  width:40px;
-  height:40px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:1px solid rgba(0,229,255,.25);
-  border-radius:6px;
-  color:#00e5ff;
-  background:rgba(0,229,255,.05);
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.stat-icon.cyan {
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: var(--primary);
+  background: rgba(0, 240, 255, 0.08);
+  box-shadow: 0 0 16px var(--primary-glow);
+}
+
+.stat-icon.green {
+  border: 1px solid rgba(0, 255, 102, 0.3);
+  color: var(--success);
+  background: rgba(0, 255, 102, 0.08);
+  box-shadow: 0 0 16px var(--success-glow);
+}
+
+.stat-icon.red {
+  border: 1px solid rgba(255, 59, 48, 0.3);
+  color: var(--danger);
+  background: rgba(255, 59, 48, 0.08);
+  box-shadow: 0 0 16px var(--danger-glow);
+}
+
+.stat-icon.yellow {
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  color: var(--warning);
+  background: rgba(255, 204, 0, 0.08);
+  box-shadow: 0 0 16px var(--warning-glow);
 }
 
 .stat-label {
-  font-size:10px;
-  letter-spacing:.08em;
-  color:var(--text-secondary);
+  font-size: 11px;
+  font-family: var(--font-code);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
 }
 
 .stat-value {
-  margin-top:4px;
-  font-size:22px;
-  font-weight:700;
-  color:var(--text-white);
+  margin-top: 2px;
+  font-size: 24px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: var(--text-white);
 }
 
+/* Event Control Grid */
 .admin-controls {
-  display:grid;
-  grid-template-columns:repeat(5, 1fr);
-  gap:12px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
 }
 
+/* Live Monitoring Table */
 .table-wrapper {
-  width:100%;
-  overflow-x:auto;
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(5, 10, 20, 0.4);
 }
 
 .admin-team-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:850px;
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
 }
 
 .admin-team-table th {
-  padding:10px 12px;
-  text-align:left;
-  font-size:10px;
-  letter-spacing:.08em;
-  color:var(--text-secondary);
-  border-bottom:1px solid var(--border);
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-family: var(--font-code);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
 }
 
 .admin-team-table td {
-  padding:12px;
-  border-bottom:1px solid var(--border);
-  vertical-align:middle;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 14px;
+  color: var(--text-white);
 }
 
+.admin-team-table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.admin-team-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.admin-team-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Actions Column Inside Table */
 .team-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .team-action-btn {
-  height:32px;
-  padding:0 10px;
-  font-size:11px;
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12px;
 }
 
-@media (max-width:900px) {
-
+/* Responsive Media Queries */
+@media (max-width: 900px) {
   .admin-stats {
-    grid-template-columns:repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .admin-controls {
-    grid-template-columns:repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
-
 }
 
-@media (max-width:520px) {
-
+@media (max-width: 520px) {
   .admin-stats {
-    grid-template-columns:1fr;
+    grid-template-columns: 1fr;
   }
 
   .admin-controls {
-    grid-template-columns:1fr;
+    grid-template-columns: 1fr;
   }
-
 }
-
 </style>
 
 {% endblock %}

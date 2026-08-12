@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Archive Restored — Franchise Granted{% endblock %}
+{% block title %}Clearance Granted — {{ team.team_name }}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/victory.css') }}">
@@ -11,46 +11,49 @@
 <div class="victory-container">
   <div class="victory-card">
     
-    <!-- Gold Status Badge -->
+    <!-- Status Pill -->
     <div class="auction-badge">
-      <i data-lucide="trophy"></i> IPL MEGA AUCTION QUALIFIED
+      <span class="pulse-dot"></span>
+      VERIFIED // ACCESS GRANTED
     </div>
 
-    <!-- Title & Team Name -->
-    <h1 class="victory-heading">CONGRATULATIONS</h1>
+    <!-- Main Headings -->
+    <h1 class="victory-heading">CLEARANCE GRANTED</h1>
     <h2 class="team-title">{{ team.team_name }}</h2>
 
-    <p class="victory-description">
-      You have successfully bypassed all security protocols, restored the corrupted archive, and officially secured your position at the executive table.
-    </p>
-
-    <!-- Executive Mission Summary Card -->
+    <!-- Executive Summary Card -->
     <div class="summary-card">
-      <div class="summary-header">OFFICIAL CREDENTIALS</div>
-      <div class="summary-divider"></div>
-
       <div class="summary-row">
-        <span class="summary-label">ARCHIVE STATUS</span>
-        <span class="summary-value success-text">RESTORED & VERIFIED</span>
+        <span class="summary-label">SYSTEM STATUS</span>
+        <span class="summary-value success-text">RESTORED & SECURED</span>
       </div>
 
       <div class="summary-row">
-        <span class="summary-label">CLEARANCE LEVEL</span>
+        <span class="summary-label">TIER ACCESS</span>
         <span class="summary-value gold-text">FRANCHISE OWNER</span>
       </div>
 
       {% if team.completion_time %}
       <div class="summary-row">
-        <span class="summary-label">COMPLETED AT</span>
-        <span class="summary-value white-text">{{ team.completion_time }}</span>
+        <span class="summary-label">TIMESTAMP</span>
+        <span class="summary-value white-text">
+          {% if team.completion_time.strftime %}
+            {{ team.completion_time.strftime('%d/%m/%Y • %H:%M:%S IST') }}
+          {% else %}
+            {# Handles string input: splits YYYY-MM-DD to DD/MM/YYYY #}
+            {% set parts = team.completion_time[:10].split('-') %}
+            {{ parts[2] }}/{{ parts[1] }}/{{ parts[0] }} • {{ team.completion_time[11:19] }} IST
+          {% endif %}
+        </span>
       </div>
       {% endif %}
+
     </div>
 
-    <!-- Action Button -->
+    <!-- Primary Action Button -->
     <div class="action-wrapper">
       <a href="{{ url_for('leaderboard_page') }}" class="btn-auction-primary">
-        <i data-lucide="award"></i> VIEW LEADERBOARD
+        <span>VIEW LEADERBOARD</span>
       </a>
     </div>
 

@@ -1,23 +1,38 @@
 /* ==========================================================================
-   Level 4 — Encrypted Tactical Intercept (2x2 Grid Theme)
+   Level 5 — Encrypted Tactical Intercept (2x2 Grid Theme)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+  --bg-dark: #030708;
+  --card-bg: rgba(8, 13, 15, 0.85);
+  --card-border: #162421;
+  --primary-emerald: #10b981;
+  --primary-glow: rgba(16, 185, 129, 0.25);
+  --accent-amber: #f59e0b;
+  --accent-cyan: #38bdf8;
+  --accent-rose: #f43f5e;
+  --text-main: #e2e8f0;
+  --text-muted: #64748b;
+  --font-mono: 'JetBrains Mono', monospace;
+}
 
 body, 
 html {
-  background: #030708 !important;
-  color: #e2e8f0 !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  background: var(--bg-dark) !important;
+  color: var(--text-main) !important;
+  font-family: var(--font-mono) !important;
   min-height: 100vh;
   margin: 0;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Page Container */
 .level4-wrapper {
   max-width: 960px;
-  margin: 40px auto 0;
+  margin: 40px auto 50px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -28,10 +43,10 @@ html {
 .level4-wrapper::before {
   content: "";
   position: absolute;
-  top: -40px;
-  width: 500px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+  top: -60px;
+  width: 600px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -43,16 +58,18 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(6, 78, 59, 0.2) !important;
-  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  background: rgba(6, 78, 59, 0.25) !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
   color: #34d399 !important;
   padding: 6px 16px;
   border-radius: 9999px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+  margin-bottom: 24px;
 }
 
 /* 2x2 Grid Layout */
@@ -75,17 +92,20 @@ html {
 .card.level4-card {
   position: relative;
   width: 100%;
-  background: #080d0f !important;
-  border: 1px solid #162421 !important;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
   border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 
-              0 0 0 1px rgba(16, 185, 129, 0.05) !important;
+  padding: 26px 24px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9), 
+              0 0 0 1px rgba(16, 185, 129, 0.08) !important;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
   overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card.level4-card::after {
@@ -96,7 +116,7 @@ html {
   right: 15%;
   height: 1px;
   background: linear-gradient(90deg, transparent, #10b981, transparent);
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 .intel-tag {
@@ -106,19 +126,20 @@ html {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  color: #f43f5e;
+  color: var(--accent-rose);
+  text-transform: uppercase;
 }
 
 .question-text {
-  color: #e2e8f0;
+  color: var(--text-main);
   font-size: 13px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .card-title {
   color: #f8fafc;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
@@ -126,22 +147,24 @@ html {
 /* Inputs & Buttons */
 .input.level4-input {
   width: 100%;
-  background: #030708 !important;
+  background: #020506 !important;
   border: 1px solid #1e293b !important;
   color: #34d399 !important;
   font-family: inherit;
   font-size: 13px;
+  font-weight: 600;
   letter-spacing: 2px;
-  padding: 10px 14px;
+  padding: 11px 14px;
   border-radius: 6px;
   outline: none;
   box-sizing: border-box;
   transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .input.level4-input:focus {
   border-color: #10b981 !important;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
   color: #6ee7b7 !important;
 }
 
@@ -154,7 +177,7 @@ html {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  padding: 10px;
+  padding: 12px;
   border-radius: 6px;
   cursor: pointer;
   display: flex;
@@ -162,58 +185,68 @@ html {
   justify-content: center;
   gap: 8px;
   transition: all 0.2s ease;
+  text-transform: uppercase;
 }
 
 .btn.level4-btn:hover:not(:disabled) {
   background: #10b981 !important;
   color: #022c22 !important;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+.btn.level4-btn:active:not(:disabled) {
+  transform: translateY(0);
 }
 
 .btn.level4-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
   border-color: #334155 !important;
   color: #64748b !important;
+  background: #090d16 !important;
 }
 
 /* Cipher Displays */
 .frequency-display {
   font-size: 28px;
   font-weight: 700;
-  color: #f59e0b;
+  color: var(--accent-amber);
   text-align: center;
-  padding: 12px;
+  padding: 14px;
   border: 1px solid #1e293b;
   border-radius: 8px;
-  background: #030708;
+  background: #020506;
   letter-spacing: 2px;
   transition: all 0.3s ease;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .frequency-display.locked {
   color: #34d399;
   border-color: #10b981;
-  box-shadow: 0 0 16px rgba(16, 185, 129, 0.2);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.25), inset 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .transmission-label {
   font-size: 10px;
-  color: #64748b;
+  color: var(--text-muted);
   letter-spacing: 1.5px;
   text-align: center;
+  text-transform: uppercase;
 }
 
 .transmission-block {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 4px;
-  color: #38bdf8;
-  background: #030708;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--accent-cyan);
+  background: #020506;
+  border: 1px solid rgba(56, 189, 248, 0.35);
   border-radius: 8px;
-  padding: 12px;
+  padding: 14px;
   text-align: center;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 0 12px rgba(56, 189, 248, 0.15);
   animation: fadeIn 0.4s ease-out;
 }
 
@@ -251,28 +284,33 @@ html {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: rgba(3, 7, 8, 0.45);
-  color: #f43f5e;
+  background: rgba(3, 7, 8, 0.6);
+  backdrop-filter: blur(4px);
+  color: var(--accent-rose);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-  transition: opacity 0.3s ease, visibility 0.3s;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .lock-icon {
   width: 26px;
   height: 26px;
-  color: #f43f5e;
+  color: var(--accent-rose);
+  filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.4));
 }
 
 .cipher-card.unlocked-card .lock-overlay {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 /* Error Shake */
 .input.error {
-  border-color: #f43f5e !important;
+  border-color: var(--accent-rose) !important;
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2) !important;
   animation: micro-shake 0.25s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 

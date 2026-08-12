@@ -1,115 +1,153 @@
 /* ==========================================================================
-   COMPONENTS.CSS
-   Buttons, inputs, cards, popups, toasts, loading overlay, pause/frozen
-   overlays. One reusable definition per component — reused everywhere.
+   IPL CYBER INTELLIGENCE — COMPONENTS.CSS
+   Buttons, inputs, cards, popups, toasts, loading overlay, state overlays.
+   Specular Glassmorphism Engine x System Inter Typography.
    ========================================================================== */
 
-/* ---------------------------- Buttons ------------------------------------ */
+/* --------------------------------------------------------------------------
+   1. Buttons
+   -------------------------------------------------------------------------- */
 .btn {
   height: 48px;
-  padding: 16px 24px;
+  padding: 0 24px;
   border-radius: var(--radius-button);
   border: 1px solid transparent;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
-              background var(--transition-fast), border-color var(--transition-fast);
+  transition: all var(--transition-fast);
   background: none;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
 }
 
 .btn:hover {
-  transform: scale(1.02);
+  transform: translateY(-2px);
 }
 
 .btn:active {
-  transform: scale(0.99);
+  transform: translateY(0) scale(0.98);
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
-  transform: none;
+  transform: none !important;
+  box-shadow: none !important;
 }
 
+/* Primary Cyan Action Button */
 .btn-primary {
   background: var(--primary);
-  color: #04101f;
+  color: #030712;
   border-color: var(--primary);
-}
-.btn-primary:hover {
-  box-shadow: 0 0 18px var(--primary-glow);
+  font-weight: 700;
+  box-shadow: 0 4px 20px var(--primary-glow);
 }
 
+.btn-primary:hover {
+  background: #33f3ff;
+  border-color: #33f3ff;
+  box-shadow: 0 6px 28px var(--primary-glow-heavy);
+}
+
+/* Secondary Glassmorphic Button */
 .btn-secondary {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-white);
   border-color: var(--border);
-}
-.btn-secondary:hover {
-  border-color: var(--primary);
-  box-shadow: 0 0 14px var(--primary-glow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-bright);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.1);
+}
+
+/* Danger Crimson Action Button */
 .btn-danger {
   background: var(--danger);
-  color: #2a0805;
+  color: #FFFFFF;
   border-color: var(--danger);
+  font-weight: 700;
+  box-shadow: 0 4px 20px var(--danger-glow);
 }
+
 .btn-danger:hover {
-  box-shadow: 0 0 18px var(--danger-glow);
+  background: #ff5247;
+  border-color: #ff5247;
+  box-shadow: 0 6px 28px var(--danger-glow);
 }
 
-.btn-block { width: 100%; }
+.btn-block { 
+  width: 100%; 
+}
 
-/* ---------------------------- Inputs -------------------------------------- */
+/* --------------------------------------------------------------------------
+   2. Inputs & Form Fields
+   -------------------------------------------------------------------------- */
 .field {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
 }
 
 .field label {
-  font-size: 13px;
+  font-size: 12px;
   color: var(--text-secondary);
+  font-family: var(--font-code);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .input {
   height: 48px;
   padding: 0 16px;
-  background: var(--bg);
+  background: rgba(5, 10, 20, 0.6);
   border: 1px solid var(--border);
   border-radius: var(--radius-input);
   color: var(--text-white);
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   outline: none;
-  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all var(--transition-fast);
   width: 100%;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
 }
 
 .input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-glow);
+  background: rgba(10, 18, 36, 0.85);
+  box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.2), 0 0 20px var(--primary-glow);
 }
 
 .input.error {
   border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.2);
   animation: shake var(--transition-shake) ease;
 }
 
 .error-message {
   color: var(--danger);
-  font-size: 13px;
-  margin-top: -2px;
+  font-size: 12px;
+  font-family: var(--font-code);
+  margin-top: 2px;
 }
 
 @keyframes shake {
@@ -120,25 +158,37 @@
   80% { transform: translateX(4px); }
 }
 
-/* ---------------------------- Cards ---------------------------------------- */
+/* --------------------------------------------------------------------------
+   3. Cards
+   -------------------------------------------------------------------------- */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  padding: 24px;
-  backdrop-filter: blur(4px);
+  padding: 28px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: all var(--transition-smooth);
+  position: relative;
 }
 
 .card-title {
-  font-family: var(--font-heading);
-  font-size: 15px;
+  font-family: var(--font-code);
+  font-size: 13px;
+  font-weight: 700;
   color: var(--primary);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-/* ---------------------------- Popups ---------------------------------------- */
+/* --------------------------------------------------------------------------
+   4. Popups & Dialogs
+   -------------------------------------------------------------------------- */
 #popup-container {
   position: fixed;
   inset: 0;
@@ -155,53 +205,84 @@
 .popup-backdrop {
   position: absolute;
   inset: 0;
-  background: var(--overlay-bg);
-  backdrop-filter: blur(6px);
+  background: rgba(3, 6, 12, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   animation: fadeIn var(--transition-fast);
 }
 
 .popup {
   position: relative;
   z-index: 2;
-  max-width: 460px;
+  max-width: 480px;
   width: 90%;
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: rgba(13, 20, 36, 0.85);
+  border: 1px solid var(--border-bright);
   border-radius: var(--radius-popup);
-  padding: 28px;
-  animation: fadeIn var(--transition-fast);
+  padding: 32px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  animation: popupSlideIn var(--transition-smooth);
+}
+
+@keyframes popupSlideIn {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.popup-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 22px;
+  font-weight: 500;
+  cursor: pointer;
+  line-height: 1;
+  transition: color var(--transition-fast);
+  z-index: 10;
+}
+
+.popup-close-btn:hover {
+  color: var(--text-white);
 }
 
 .popup-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+  font-size: 20px;
 }
 
-.popup.success .popup-icon { background: var(--success-glow); color: var(--success); }
-.popup.error .popup-icon { background: var(--danger-glow); color: var(--danger); }
-.popup.warning .popup-icon { background: rgba(210, 153, 34, 0.25); color: var(--warning); }
-.popup.info .popup-icon { background: var(--primary-glow); color: var(--primary); }
+.popup.success .popup-icon { background: rgba(0, 255, 102, 0.12); color: var(--success); border: 1px solid rgba(0, 255, 102, 0.3); }
+.popup.error .popup-icon { background: rgba(255, 59, 48, 0.12); color: var(--danger); border: 1px solid rgba(255, 59, 48, 0.3); }
+.popup.warning .popup-icon { background: rgba(255, 204, 0, 0.12); color: var(--warning); border: 1px solid rgba(255, 204, 0, 0.3); }
+.popup.info .popup-icon { background: rgba(0, 240, 255, 0.12); color: var(--primary); border: 1px solid rgba(0, 240, 255, 0.3); }
 
 .popup-title {
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-white);
   margin-bottom: 10px;
 }
 
 .popup-body {
   color: var(--text-secondary);
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.6;
   white-space: pre-line;
 }
 
 .popup-actions {
-  margin-top: 20px;
+  margin-top: 24px;
   display: flex;
   justify-content: flex-end;
   gap: 12px;
@@ -219,60 +300,77 @@
 
 .fade-out { animation: fadeOut var(--transition-fast); }
 
-/* ---------------------------- Toasts ---------------------------------------- */
+/* --------------------------------------------------------------------------
+   5. Toast Notifications
+   -------------------------------------------------------------------------- */
 #toast-container {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 28px;
+  right: 28px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   z-index: 950;
 }
 
 .toast {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--primary);
-  border-radius: 8px;
-  padding: 12px 16px;
+  background: rgba(13, 20, 36, 0.9);
+  border: 1px solid var(--border-bright);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 14px 18px;
   font-size: 13px;
   color: var(--text-white);
-  min-width: 220px;
-  animation: fadeIn var(--transition-fast);
+  min-width: 260px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  animation: toastIn var(--transition-fast);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 .toast.success { border-left-color: var(--success); }
 .toast.error { border-left-color: var(--danger); }
 .toast.warning { border-left-color: var(--warning); }
 
-/* ---------------------------- Loading overlay -------------------------------- */
+/* --------------------------------------------------------------------------
+   6. Global Loading Overlay
+   -------------------------------------------------------------------------- */
 #loading-overlay {
   position: fixed;
   inset: 0;
-  background: var(--bg);
+  background: rgba(3, 6, 12, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   z-index: 999;
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 20px;
 }
 
 #loading-overlay.active { display: flex; }
 
 .loading-label {
   font-family: var(--font-code);
-  font-size: 13px;
-  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
   color: var(--primary);
+  text-transform: uppercase;
 }
 
 .loading-bar {
-  width: 260px;
+  width: 280px;
   height: 6px;
-  border-radius: 4px;
-  background: var(--border);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   overflow: hidden;
 }
 
@@ -280,50 +378,64 @@
   height: 100%;
   width: 0%;
   background: var(--primary);
-  box-shadow: 0 0 10px var(--primary-glow);
-  transition: width 0.8s ease;
+  box-shadow: 0 0 14px var(--primary-glow-heavy);
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 99px;
 }
 
-/* ---------------------------- Pause / Frozen full-screen overlays ------------ */
+/* --------------------------------------------------------------------------
+   7. Pause & Frozen Full-Screen Overlays
+   -------------------------------------------------------------------------- */
 .state-overlay {
   position: fixed;
   inset: 0;
-  background: var(--overlay-bg);
-  backdrop-filter: blur(8px);
+  background: rgba(3, 6, 12, 0.88);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
   z-index: 800;
   display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 10px;
+  gap: 12px;
   pointer-events: all;
+  padding: 32px;
 }
 
 .state-overlay.active { display: flex; }
 
 .state-overlay .state-icon {
-  font-family: var(--font-heading);
-  font-size: 13px;
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.15em;
   color: var(--warning);
-  border: 1px solid var(--warning);
-  padding: 6px 14px;
-  border-radius: 20px;
+  border: 1px solid rgba(255, 204, 0, 0.35);
+  background: rgba(255, 204, 0, 0.1);
+  box-shadow: 0 0 20px var(--warning-glow);
+  padding: 6px 16px;
+  border-radius: 99px;
   margin-bottom: 8px;
 }
 
 .state-overlay.frozen .state-icon {
-  color: var(--primary);
-  border-color: var(--primary);
+  color: var(--danger);
+  border-color: rgba(255, 59, 48, 0.35);
+  background: rgba(255, 59, 48, 0.1);
+  box-shadow: 0 0 20px var(--danger-glow);
 }
 
 .state-overlay h2 {
-  font-size: 22px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-white);
 }
 
 .state-overlay p {
-  max-width: 420px;
+  max-width: 440px;
+  font-size: 15px;
+  color: var(--text-secondary);
 }
 
 .pulse-fill {
@@ -338,74 +450,71 @@
   z-index: 5;
 }
 
-/* ---------------------------- Status badges ---------------------------------- */
+/* --------------------------------------------------------------------------
+   8. Status Badges
+   -------------------------------------------------------------------------- */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-family: var(--font-code);
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
 }
 
 .badge.registered { color: var(--text-secondary); }
-.badge.playing { color: var(--primary); border-color: var(--primary); }
-.badge.completed { color: var(--success); border-color: var(--success); }
-.badge.frozen { color: var(--danger); border-color: var(--danger); }
+.badge.playing { color: var(--primary); border-color: rgba(0, 240, 255, 0.35); background: rgba(0, 240, 255, 0.08); box-shadow: 0 0 12px var(--primary-glow); }
+.badge.completed { color: var(--success); border-color: rgba(0, 255, 102, 0.35); background: rgba(0, 255, 102, 0.08); box-shadow: 0 0 12px var(--success-glow); }
+.badge.frozen { color: var(--danger); border-color: rgba(255, 59, 48, 0.35); background: rgba(255, 59, 48, 0.08); box-shadow: 0 0 12px var(--danger-glow); }
 
-/* ---------------------------- Answer terminal (shared across levels) ---------- */
+/* --------------------------------------------------------------------------
+   9. Terminal & Code Inputs
+   -------------------------------------------------------------------------- */
 .answer-terminal {
   display: flex;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 12px;
+  margin-top: 18px;
+  width: 100%;
 }
 
 .terminal-cursor {
   animation: blink 1s steps(2) infinite;
+  color: var(--primary);
+  font-weight: 700;
 }
 
 @keyframes blink {
   50% { opacity: 0; }
 }
 
-/* ---------------------------- Progress bar ------------------------------------ */
+/* --------------------------------------------------------------------------
+   10. Progress Bars & Trackers
+   -------------------------------------------------------------------------- */
 @keyframes pulseWidth {
   0%, 100% { width: 20%; }
   50% { width: 80%; }
 }
+
 .progress-track {
   height: 8px;
-  border-radius: 8px;
-  background: var(--border);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.05);
   overflow: hidden;
+  width: 100%;
 }
+
 .progress-fill {
   height: 100%;
-  background: var(--primary);
-  transition: width 0.3s ease;
-}
-
-/* Add inside the Popups block in components.css */
-
-.popup-close-btn {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  font-size: 24px;
-  font-weight: 600;
-  cursor: pointer;
-  line-height: 1;
-  transition: color var(--transition-fast);
-  z-index: 10;
-}
-
-.popup-close-btn:hover {
-  color: var(--text-white);
+  background: linear-gradient(90deg, var(--primary), var(--primary-alt));
+  box-shadow: 0 0 12px var(--primary-glow);
+  transition: width 0.4s ease;
+  border-radius: 99px;
 }

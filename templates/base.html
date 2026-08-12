@@ -3,22 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}IPL Cyber Intelligence{% endblock %}</title>
+  <title>{% block title %}IPL Cyber Intelligence Terminal{% endblock %}</title>
 
+  <!-- Global Stylesheets -->
   <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
   {% block extra_css %}{% endblock %}
 
+  <!-- Icon Library -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
 </head>
 <body>
+  <!-- Ambient Optics & Mesh Grid Layer -->
   <div id="animated-bg"></div>
 
   {% block header %}
   <header>
     <div class="header-inner">
-      <div class="brand"><span class="dot"></span>IPL CYBER INTELLIGENCE</div>
-      {% block header_right %}{% endblock %}
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="brand-text">IPL // INTELLIGENCE FORENSICS</span>
+        <span class="badge playing text-mono" style="margin-left: 8px; font-size: 10px; padding: 2px 8px;">SECURE NODE</span>
+      </div>
+
+      <!-- Telemetry Status Indicators -->
+      <div class="header-telemetry" style="display: flex; align-items: center; gap: 20px; font-family: var(--font-code); font-size: 12px; color: var(--text-secondary);">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="shield-check" style="width: 14px; height: 14px; color: var(--success);"></i>
+          <span>ENCRYPTION: <strong style="color: var(--text-white);">256-BIT SHA</strong></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <i data-lucide="wifi" style="width: 14px; height: 14px; color: var(--primary);"></i>
+          <span>NETWORK: <strong style="color: var(--primary);">ONLINE</strong></span>
+        </div>
+        {% block header_right %}{% endblock %}
+      </div>
     </div>
   </header>
   {% endblock %}
@@ -28,14 +47,31 @@
   </main>
 
   <footer>
-    CLASSIFIED // IPL CYBER INTELLIGENCE NETWORK // ACCESS LOGGED
+    <div style="max-width: var(--max-width); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <i data-lucide="lock" style="width: 14px; height: 14px; color: var(--danger);"></i>
+        <span>CLASSIFIED // IPL CYBER INTELLIGENCE NETWORK // PROTOCOL v4.09</span>
+      </div>
+      <div>
+        <span>ALL TRANSACTIONS & ACCESS LOGGED // DISCRETION ADVISED</span>
+      </div>
+    </div>
   </footer>
 
+  <!-- Modal / Overlay Holders -->
   <div id="popup-container"></div>
   <div id="toast-container"></div>
   <div id="loading-overlay"></div>
 
+  <!-- Global & Page Scripts -->
   <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  </script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

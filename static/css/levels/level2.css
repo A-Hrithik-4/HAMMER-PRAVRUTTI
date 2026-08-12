@@ -49,22 +49,26 @@ h1, h2, h3, h4, h5, h6, p, label, span {
   top: 0;
   right: 0;
   width: 310px;
-  background: #000000 !important;
-  border: 1px solid #111111;
-  padding: 12px;
-  border-radius: 6px;
+  background: #050505 !important;
+  border: 1px solid #1a1a1a;
+  padding: 14px 16px;
+  border-radius: 8px;
   font-family: var(--font-code, monospace);
   font-size: 11px;
   line-height: 1.6;
   user-select: text !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
 }
 
 .diag-header {
-  color: #444444;
-  border-bottom: 1px solid #111111;
-  padding-bottom: 4px;
-  margin-bottom: 8px;
+  color: #555555;
+  border-bottom: 1px dashed #1e1e1e;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* --- Camouflaged Pitch-Black Hidden Binary & Matrix Elements ------------- */
@@ -74,12 +78,14 @@ h1, h2, h3, h4, h5, h6, p, label, span {
   background-color: #000000 !important;
   border: none !important;
   user-select: text !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 /* --- Only 2nd Binary Value Faintly Visible Normally -------------------- */
 .visible-ascii-val {
   color: #334155 !important;
   font-weight: 600;
+  font-family: var(--font-code, monospace);
 }
 
 /* --- Custom Selection Illuminations (Triggered via Ctrl + A) ------------- */
@@ -87,16 +93,18 @@ h1, h2, h3, h4, h5, h6, p, label, span {
 .hidden-ascii-val *::selection {
   background-color: #020617 !important;
   color: #00ff66 !important; /* Standout Neon Green */
+  text-shadow: 0 0 8px rgba(0, 255, 102, 0.6);
 }
 
 .visible-ascii-val::selection {
   background-color: #020617 !important;
   color: #00e5ff !important; /* Standout Cyan */
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
 }
 
 /* --- Terminal Component -------------------------------------------------- */
 .engine-terminal {
-  background: #050505 !important;
+  background: #040404 !important;
   border: 1px solid #1e1e1e !important;
   border-radius: 8px;
   padding: 18px 22px;
@@ -105,27 +113,30 @@ h1, h2, h3, h4, h5, h6, p, label, span {
   min-height: 90px;
   line-height: 1.8;
   max-width: 620px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 255, 102, 0.03);
 }
 
 .engine-hint {
-  padding: 10px 14px;
+  padding: 12px 16px;
   border: 1px dashed #262626 !important;
   border-radius: 6px;
   font-size: 12px;
-  color: #666666 !important;
+  color: #777777 !important;
   font-family: var(--font-code, monospace);
-  background: #000000 !important;
+  background: #020202 !important;
   max-width: 620px;
+  line-height: 1.6;
 }
 
 kbd {
-  background: #1e1e1e !important;
-  border: 1px solid #333333 !important;
+  background: #121212 !important;
+  border: 1px solid #2a2a2a !important;
   border-radius: 4px;
-  padding: 2px 6px;
+  padding: 2px 7px;
   font-family: var(--font-code, monospace);
   font-size: 11px;
-  color: #ffffff !important;
+  color: #e2e8f0 !important;
+  box-shadow: 0 2px 0 #000;
 }
 
 /* --- Quiz Grid ----------------------------------------------------------- */
@@ -139,29 +150,37 @@ kbd {
 
 .quiz-card {
   background: #050505;
-  border: 1px solid #1e1e1e;
+  border: 1px solid #1a1a1a;
   border-radius: 8px;
-  padding: 16px;
+  padding: 18px 20px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.quiz-card:hover {
+  border-color: #2a2a2a;
+  transform: translateY(-2px);
 }
 
 .q-num {
   font-family: var(--font-code, monospace);
-  font-size: 12px;
+  font-size: 11px;
   color: #3b82f6;
   font-weight: 700;
   display: block;
   margin-bottom: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .q-text {
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #e2e8f0;
 }
 
 /* --- Bottom ASCII Table Section (Seamless & Borderless) ------------------ */
 .bottom-ascii-section {
-  padding-top: 10px;
+  padding-top: 20px;
   padding-bottom: 30px;
   user-select: text !important;
 }
@@ -175,15 +194,34 @@ kbd {
 
 .ascii-title {
   font-size: 11px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   font-weight: 700;
   text-align: center;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .ascii-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
+  gap: 8px;
   font-size: 11px;
   text-align: center;
+}
+
+/* Responsive Overrides */
+@media (max-width: 860px) {
+  .top-right-diagnostics {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  
+  .quiz-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ascii-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

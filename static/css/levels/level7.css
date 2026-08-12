@@ -2,6 +2,19 @@
    Level 7 — Champions Archive (Final Level)
    ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap');
+
+:root {
+  --font-heading: 'Orbitron', sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+  --cyan-bright: #00f3ff;
+  --cyan-glow: rgba(0, 243, 255, 0.4);
+  --alert-red: #ff4a6e;
+  --alert-border: rgba(248, 81, 73, 0.6);
+  --btn-blue: #3b82f6;
+  --btn-blue-hover: #2563eb;
+}
+
 /* 1. Completely Hide Top Header Bar */
 header {
   display: none !important;
@@ -13,30 +26,34 @@ html {
   background: 
     linear-gradient(
       180deg, 
-      rgba(2, 6, 8, 0.60) 0%, 
+      rgba(2, 6, 8, 0.65) 0%, 
       rgba(6, 182, 212, 0.08) 50%, 
-      rgba(2, 6, 8, 0.70) 100%
+      rgba(2, 6, 8, 0.75) 100%
     ),
     radial-gradient(
       circle at center,
       rgba(0, 243, 255, 0.12) 0%,
-      rgba(2, 6, 8, 0.60) 85%
+      rgba(2, 6, 8, 0.70) 85%
     ),
     url('../../images/bg7.jpeg') center/cover no-repeat fixed !important;
   color: #ffffff !important;
   min-height: 100vh;
   margin: 0;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* CRT Scanlines Overlay */
 body::before {
   content: "";
   position: fixed;
-  top: 0; left: 0; width: 100vw; height: 100vh;
+  top: 0; 
+  left: 0; 
+  width: 100vw; 
+  height: 100vh;
   background: linear-gradient(
     rgba(18, 16, 16, 0) 50%, 
-    rgba(0, 0, 0, 0.25) 50%
+    rgba(0, 0, 0, 0.28) 50%
   );
   background-size: 100% 3px;
   pointer-events: none;
@@ -47,6 +64,8 @@ body::before {
 /* 3. Main Centered Layout & High-Contrast Typography */
 main {
   padding-top: 30px !important;
+  position: relative;
+  z-index: 1;
 }
 
 .level7-container {
@@ -56,17 +75,20 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 0 16px;
+  box-sizing: border-box;
 }
 
 .level7-title {
   color: #ffffff !important;
-  font-family: var(--font-heading, 'Orbitron', sans-serif) !important;
+  font-family: var(--font-heading) !important;
   font-size: 28px !important;
   font-weight: 800 !important;
   letter-spacing: 3px !important;
   margin-top: 18px !important;
+  text-transform: uppercase;
   text-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 
-               0 0 35px rgba(0, 243, 255, 0.4) !important;
+               0 0 35px var(--cyan-glow) !important;
 }
 
 .level7-desc {
@@ -87,6 +109,7 @@ main .card,
   border: none !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   padding: 0 !important;
   width: 100%;
 }
@@ -96,7 +119,6 @@ main .card,
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 20px 18px;
-  /* Increased top margin to clear the central image details */
   margin-top: 210px;
   width: 100%;
 }
@@ -106,6 +128,7 @@ main .card,
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
 }
 
 /* Subtle Vertical Staggering */
@@ -128,12 +151,12 @@ main .card,
 .archive-box input {
   width: 100%;
   height: 46px;
-  background: rgba(8, 20, 32, 0.35) !important;
+  background: rgba(8, 20, 32, 0.4) !important;
   border: 1px solid rgba(0, 243, 255, 0.35) !important;
   border-radius: 8px;
-  color: #00f3ff !important;
+  color: var(--cyan-bright) !important;
   padding: 0 8px;
-  font-family: var(--font-code, 'JetBrains Mono', monospace);
+  font-family: var(--font-code);
   font-size: 16px;
   font-weight: 800;
   text-transform: uppercase;
@@ -144,32 +167,35 @@ main .card,
   box-shadow: inset 0 0 12px rgba(0, 243, 255, 0.08),
               0 6px 20px rgba(0, 0, 0, 0.6);
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
 }
 
 .archive-box input::placeholder {
-  color: #00f3ff;
+  color: var(--cyan-bright);
   opacity: 0.75;
   font-weight: 700;
   letter-spacing: 1.5px;
-  text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+  text-shadow: 0 0 8px var(--cyan-glow);
 }
 
 .archive-box input:hover {
-  background: rgba(8, 20, 32, 0.55) !important;
-  border-color: #00f3ff !important;
-  box-shadow: 0 0 20px rgba(0, 243, 255, 0.35) !important;
+  background: rgba(8, 20, 32, 0.6) !important;
+  border-color: var(--cyan-bright) !important;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.35),
+              inset 0 0 12px rgba(0, 243, 255, 0.12) !important;
 }
 
 .archive-box input:focus {
-  background: rgba(8, 20, 32, 0.8) !important;
-  border-color: #00f3ff !important;
-  box-shadow: 0 0 25px rgba(0, 243, 255, 0.6) !important;
+  background: rgba(8, 20, 32, 0.85) !important;
+  border-color: var(--cyan-bright) !important;
+  box-shadow: 0 0 25px rgba(0, 243, 255, 0.6),
+              inset 0 0 15px rgba(0, 243, 255, 0.2) !important;
   transform: scale(1.04);
 }
 
 /* 6. Alert Banner */
 .archive-alert {
-  border: 1px solid rgba(248, 81, 73, 0.6);
+  border: 1px solid var(--alert-border);
   background: rgba(180, 20, 20, 0.22);
   border-radius: 10px;
   padding: 16px 24px;
@@ -178,15 +204,20 @@ main .card,
   text-align: center;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 0 20px rgba(248, 81, 73, 0.2);
+  box-shadow: 0 0 20px rgba(248, 81, 73, 0.25);
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
 }
 
 .archive-alert .alert-title {
-  color: #ff4a6e !important;
-  font-family: var(--font-heading, 'Orbitron', sans-serif);
+  color: var(--alert-red) !important;
+  font-family: var(--font-heading);
   font-size: 15px;
+  font-weight: 700;
   letter-spacing: 1.5px;
   display: block;
+  text-transform: uppercase;
 }
 
 .archive-alert .alert-message {
@@ -194,6 +225,7 @@ main .card,
   font-size: 13.5px !important;
   margin-top: 6px !important;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8) !important;
+  line-height: 1.5;
 }
 
 .archive-alert.active {
@@ -212,24 +244,38 @@ main .card,
   display: flex;
   justify-content: center;
   width: 100%;
+  margin-top: 24px;
 }
 
 .btn-wrapper .btn-primary {
   max-width: 360px;
   width: 100%;
   height: 48px;
-  background: #3b82f6 !important;
+  background: var(--btn-blue) !important;
   color: #ffffff !important;
   border: 1px solid #60a5fa !important;
   border-radius: 8px;
+  font-family: var(--font-code);
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
   box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .btn-wrapper .btn-primary:hover {
-  background: #2563eb !important;
-  box-shadow: 0 0 28px rgba(59, 130, 246, 0.6) !important;
+  background: var(--btn-blue-hover) !important;
+  box-shadow: 0 0 28px rgba(59, 130, 246, 0.65) !important;
+  transform: translateY(-1px);
+}
+
+.btn-wrapper .btn-primary:active {
+  transform: translateY(0);
 }
 
 /* 8. Responsive Adjustments */
@@ -248,5 +294,8 @@ main .card,
   }
   .archive-grid .archive-box {
     transform: none !important;
+  }
+  .level7-title {
+    font-size: 22px !important;
   }
 }

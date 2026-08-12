@@ -4,58 +4,103 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level1.css') }}">
 <style>
+  /* --------------------------------------------------------------------------
+     Level 0 Orientation Container & Option Buttons
+     -------------------------------------------------------------------------- */
   .orientation-container {
-    max-width: 620px;
+    max-width: 640px;
     margin: 40px auto 0;
     text-align: center;
   }
-  
+
+  .level0-card {
+    background: rgba(13, 20, 36, 0.85);
+    border: 1px solid var(--border-bright);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-card);
+    padding: 32px 28px;
+  }
+
+  .intake-title {
+    font-family: var(--font-code);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .query-text {
+    color: var(--text-white);
+    font-size: 18px;
+    font-weight: 600;
+    margin: 14px 0 24px;
+    line-height: 1.5;
+  }
+
   .choice-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
-    margin-top: 24px;
   }
 
   .choice-btn {
     display: flex;
     align-items: center;
     justify-content: flex-start;
-    gap: 12px;
-    padding: 14px 18px;
+    gap: 14px;
+    padding: 16px 20px;
+    font-family: var(--font-body);
     font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    background: rgba(10, 15, 26, 0.7);
-    border: 1px solid rgba(0, 229, 255, 0.25);
-    border-radius: 6px;
+    font-weight: 600;
     color: var(--text-white);
+    background: rgba(5, 10, 20, 0.6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
     cursor: pointer;
-    transition: all 0.2s ease;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all var(--transition-fast);
     text-align: left;
+    position: relative;
+    overflow: hidden;
   }
 
   .choice-btn:hover {
-    border-color: #00e5ff;
-    background: rgba(0, 229, 255, 0.08);
+    border-color: var(--primary);
+    background: rgba(0, 240, 255, 0.08);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 229, 255, 0.15);
+    box-shadow: 0 4px 20px var(--primary-glow);
+  }
+
+  .choice-btn:active {
+    transform: translateY(0) scale(0.98);
   }
 
   .choice-key {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
-    background: rgba(0, 229, 255, 0.15);
-    border: 1px solid rgba(0, 229, 255, 0.4);
-    border-radius: 4px;
-    color: #00e5ff;
-    font-family: monospace;
-    font-weight: bold;
+    width: 28px;
+    height: 28px;
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    border-radius: 6px;
+    color: var(--primary);
+    font-family: var(--font-code);
+    font-weight: 700;
     font-size: 12px;
     flex-shrink: 0;
+    transition: all var(--transition-fast);
+  }
+
+  .choice-btn:hover .choice-key {
+    background: var(--primary);
+    color: #030712;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow);
   }
 
   @media (max-width: 520px) {
@@ -80,23 +125,23 @@
 </div>
 
 <div class="orientation-container">
-  <div class="badge playing" style="margin: 0 auto; display: inline-flex; align-items: center; gap: 6px;">
+  <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
     <i data-lucide="shield-alert"></i> LEVEL 00 // ANALYST VERIFICATION
   </div>
 
-  <h1 class="mt-16" style="font-size: 26px; letter-spacing: 0.03em; color: var(--text-white);">
+  <h1 class="mt-16" style="font-size: 26px; letter-spacing: 0.02em;">
     ANALYST READINESS CHECK
   </h1>
-  <p class="mt-8" style="color: var(--text-secondary); font-size: 14px;">
+  <p class="mt-8 text-secondary" style="font-size: 14px;">
     Before entering the operation, prove you can identify what’s obvious — and what isn’t.
   </p>
 
-  <div class="card mt-24" style="border: 1px solid rgba(0, 229, 255, 0.2); background: rgba(5, 10, 20, 0.85); backdrop-filter: blur(8px);">
-    <div class="card-title" style="text-align: center; color: #00e5ff; font-family: monospace; letter-spacing: 0.1em; font-size: 12px;">
+  <div class="level0-card mt-24">
+    <div class="intake-title">
       [ INTAKE_QUERY: 0x00 ]
     </div>
     
-    <p style="color: var(--text-white); font-size: 17px; font-weight: 500; margin: 12px 0 20px; text-align: center;">
+    <p class="query-text">
       Who should become the next Prime Minister of India?
     </p>
 

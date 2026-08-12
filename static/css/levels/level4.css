@@ -1,3 +1,8 @@
+/* ==========================================================================
+   Level Global Overlay & Cyberpunk Utility Styling
+   ========================================================================== */
+
+/* --- CRT & Scanline Overlays -------------------------------------------- */
 .scanline-overlay {
   position: fixed;
   top: 0;
@@ -6,74 +11,14 @@
   height: 100vh;
   pointer-events: none;
   z-index: 2;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.28) 50%), 
+    linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
   background-size: 100% 3px, 6px 100%;
-  opacity: 0.8;
-}
-.morse-chart-trigger {
-  background: none;
-  border: none;
-  outline: none;
-  color: #00e5ff;
-  font-family: monospace;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-  transition: opacity 0.2s ease, text-shadow 0.2s ease;
+  opacity: 0.75;
 }
 
-.morse-chart-trigger:hover {
-  opacity: 0.8;
-  text-shadow: 0 0 8px #00e5ff;
-}
-/* =========================================================
-   MORSE CODE CHART — LARGE / READABLE
-========================================================= */
-
-#morse-chart-modal > .card {
-  max-width: 700px !important;
-  width: 92% !important;
-  max-height: 88vh !important;
-  padding: 28px !important;
-}
-
-/* Chart heading */
-#morse-chart-modal .card-title {
-  font-size: 16px !important;
-  margin-bottom: 22px !important;
-}
-
-/* Section headings */
-#morse-chart-modal .card-title + div,
-#morse-chart-modal .card > div[style*="font-weight:bold"] {
-  font-size: 14px !important;
-}
-
-/* Morse letter/number entries */
-#morse-chart-modal .card > div[style*="grid-template-columns"] {
-  font-size: 14px !important;
-  line-height: 1.8 !important;
-}
-
-/* A-Z grid */
-#morse-chart-modal .card > div[style*="minmax(65px"] {
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 10px 18px !important;
-}
-
-/* 0-9 grid */
-#morse-chart-modal .card > div[style*="minmax(80px"] {
-  grid-template-columns: repeat(5, 1fr) !important;
-  gap: 10px 18px !important;
-}
-
-/* Close button */
-#morse-close-btn {
-  font-size: 13px !important;
-  padding: 5px 12px !important;
-}
+/* --- Matrix Animation Background --------------------------------------- */
 .matrix-bg {
   position: fixed;
   top: 0;
@@ -89,18 +34,22 @@
 }
 
 .matrix-column {
-  font-family: monospace;
+  font-family: var(--font-code, monospace);
   font-size: 11px;
   color: #00ff66;
   writing-mode: vertical-rl;
   text-orientation: upright;
   white-space: nowrap;
   animation: matrixScroll linear infinite;
-  text-shadow: 0 0 8px #00ff66;
+  text-shadow: 0 0 8px rgba(0, 255, 102, 0.6);
 }
 
 .col-fast { animation-duration: 4.5s; }
-.col-mid { animation-duration: 7s; color: #00e5ff; text-shadow: 0 0 8px #00e5ff; }
+.col-mid { 
+  animation-duration: 7s; 
+  color: #00e5ff; 
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.6); 
+}
 .col-slow { animation-duration: 11s; }
 
 .matrix-column:nth-child(2n) { animation-delay: -1s; }
@@ -112,6 +61,73 @@
   100% { transform: translateY(100vh); }
 }
 
+/* --- Morse Code Triggers & Readable Modal Overrides ------------------- */
+.morse-chart-trigger {
+  background: none;
+  border: none;
+  outline: none;
+  color: #00e5ff;
+  font-family: var(--font-code, monospace);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease, text-shadow 0.2s ease;
+}
+
+.morse-chart-trigger:hover {
+  opacity: 0.85;
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.7);
+}
+
+#morse-chart-modal > .card {
+  max-width: 700px !important;
+  width: 92% !important;
+  max-height: 88vh !important;
+  padding: 28px !important;
+  background: rgba(8, 13, 20, 0.95) !important;
+  border: 1px solid rgba(0, 229, 255, 0.3) !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+}
+
+#morse-chart-modal .card-title {
+  font-size: 16px !important;
+  margin-bottom: 22px !important;
+  color: #00e5ff !important;
+  letter-spacing: 0.1em;
+}
+
+#morse-chart-modal .card-title + div,
+#morse-chart-modal .card > div[style*="font-weight:bold"] {
+  font-size: 14px !important;
+  color: #f8fafc !important;
+}
+
+#morse-chart-modal .card > div[style*="grid-template-columns"] {
+  font-size: 14px !important;
+  line-height: 1.8 !important;
+  font-family: var(--font-code, monospace);
+}
+
+#morse-chart-modal .card > div[style*="minmax(65px"] {
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 10px 18px !important;
+}
+
+#morse-chart-modal .card > div[style*="minmax(80px"] {
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 10px 18px !important;
+}
+
+#morse-close-btn {
+  font-size: 12px !important;
+  padding: 6px 14px !important;
+  border-radius: 4px;
+}
+
+/* --- Layout Transformation & Noise Stage ------------------------------ */
 .entire-page-rotated {
   transform: rotate(180deg);
   -webkit-transform: rotate(180deg);
@@ -131,21 +147,21 @@
 }
 
 .hacker-alert-bar {
-  background: rgba(255, 0, 85, 0.15);
+  background: rgba(255, 0, 85, 0.12);
   border: 1px solid #ff0055;
   color: #ff0055;
-  font-family: monospace;
+  font-family: var(--font-code, monospace);
   font-size: 11px;
-  padding: 8px 12px;
-  border-radius: 4px;
+  padding: 10px 14px;
+  border-radius: 6px;
   text-align: center;
-  letter-spacing: 0.05em;
-  box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.2);
 }
 
 .blink-text {
   animation: blinkAnim 1s infinite;
-  font-weight: bold;
+  font-weight: 700;
 }
 
 @keyframes blinkAnim {
@@ -154,30 +170,31 @@
 }
 
 .cyber-border {
-  border: 1px dashed rgba(0, 229, 255, 0.3) !important;
-  box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.05);
+  border: 1px dashed rgba(0, 229, 255, 0.35) !important;
+  box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.05);
 }
 
 .cyber-border-green {
   border: 1px solid rgba(0, 255, 102, 0.4) !important;
-  box-shadow: 0 0 15px rgba(0, 255, 102, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 102, 0.12);
 }
 
 .system-grid-noise {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .noise-card {
   background: rgba(10, 15, 26, 0.85);
-  padding: 14px;
+  padding: 16px;
   border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .noise-title {
-  font-family: var(--font-heading);
+  font-family: var(--font-heading, sans-serif);
   font-size: 11px;
   color: #00e5ff;
   letter-spacing: 0.1em;
@@ -185,22 +202,25 @@
   align-items: center;
   gap: 6px;
   margin-bottom: 8px;
+  text-transform: uppercase;
 }
 
 .noise-code {
-  font-family: monospace;
+  font-family: var(--font-code, monospace);
   font-size: 11px;
-  color: var(--text-secondary);
+  color: var(--text-secondary, #94a3b8);
   line-height: 1.5;
 }
 
 .terminal-noise-container {
   background: rgba(5, 10, 20, 0.95);
-  opacity: 0.9;
+  border-radius: 6px;
+  opacity: 0.92;
+  padding: 14px;
 }
 
 .noise-log-stream {
-  font-family: monospace;
+  font-family: var(--font-code, monospace);
   font-size: 12px;
   color: #00ffaa;
   line-height: 1.6;
@@ -209,6 +229,7 @@
   text-shadow: 0 0 4px rgba(0, 255, 170, 0.4);
 }
 
+/* Clear Button Reset Utility */
 .st-trg,
 .st-trg:hover,
 .st-trg:focus,
@@ -229,6 +250,7 @@
   -webkit-appearance: none !important;
 }
 
+/* --- Context Menu Override --------------------------------------------- */
 #ctx-sys-node {
   position: fixed;
   background: rgba(10, 15, 26, 0.95);
@@ -240,7 +262,8 @@
   gap: 4px;
   z-index: 9999;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 #ctx-sys-node.active {
@@ -250,14 +273,14 @@
 #ctx-sys-node .sys-item {
   padding: 10px 14px;
   font-size: 13px;
-  color: var(--text-white);
+  color: var(--text-white, #ffffff);
   border-radius: 4px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 8px;
   transition: all 0.15s ease;
-  font-family: monospace;
+  font-family: var(--font-code, monospace);
 }
 
 #ctx-sys-node .sys-item:hover {
@@ -265,6 +288,7 @@
   color: #00e5ff;
 }
 
+/* --- Micro Animations ---------------------------------------------------- */
 .shake-btn {
   animation: shakeBtn 0.3s ease-in-out;
 }
@@ -283,4 +307,10 @@
   0% { opacity: 1; transform: rotate(180deg) scale(1); filter: blur(0); }
   50% { opacity: 0.5; transform: rotate(180deg) scale(1.02) skewX(5deg); filter: blur(4px); }
   100% { opacity: 0; transform: rotate(180deg) scale(0.95); filter: blur(10px); }
+}
+
+@media (max-width: 600px) {
+  .system-grid-noise {
+    grid-template-columns: 1fr;
+  }
 }

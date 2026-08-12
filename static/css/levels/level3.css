@@ -2,22 +2,36 @@
    Level 3 — Side-by-Side Tactical Matrix Theme
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,800;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+  --bg-dark: #030708;
+  --card-bg: rgba(8, 13, 15, 0.85);
+  --card-border: #162421;
+  --primary-emerald: #10b981;
+  --primary-glow: rgba(16, 185, 129, 0.25);
+  --accent-cyan: #38bdf8;
+  --accent-rose: #f43f5e;
+  --text-main: #e2e8f0;
+  --text-muted: #64748b;
+  --font-mono: 'JetBrains Mono', monospace;
+}
 
 /* --- Base & Background -------------------------------------------------- */
 body, 
 html {
-  background: #030708 !important;
-  color: #e2e8f0 !important;
-  font-family: 'JetBrains Mono', monospace !important;
+  background: var(--bg-dark) !important;
+  color: var(--text-main) !important;
+  font-family: var(--font-mono) !important;
   min-height: 100vh;
   margin: 0;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .level3-wrapper {
-  max-width: 900px;
-  margin: 50px auto 0;
+  max-width: 920px;
+  margin: 40px auto 50px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -28,10 +42,10 @@ html {
 .level3-wrapper::before {
   content: "";
   position: absolute;
-  top: -40px;
-  width: 500px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+  top: -60px;
+  width: 600px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -59,33 +73,37 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(6, 78, 59, 0.2) !important;
-  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  background: rgba(6, 78, 59, 0.25) !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
   color: #34d399 !important;
-  padding: 5px 14px;
+  padding: 6px 16px;
   border-radius: 9999px;
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 20px;
-  backdrop-filter: blur(8px);
+  margin-bottom: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
 }
 
 /* --- Card Base Styling -------------------------------------------------- */
 .card.level3-card {
   position: relative;
   width: 100%;
-  background: #080d0f !important;
-  border: 1px solid #162421 !important;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
   border-radius: 12px;
   padding: 32px 28px;
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), 
-              0 0 0 1px rgba(16, 185, 129, 0.05) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.9), 
+              0 0 0 1px rgba(16, 185, 129, 0.08) !important;
   display: flex;
   flex-direction: column;
   align-items: center;
   box-sizing: border-box;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card.level3-card::after {
@@ -96,23 +114,23 @@ html {
   right: 20%;
   height: 1px;
   background: linear-gradient(90deg, transparent, #10b981, transparent);
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 /* --- Titles & Hints ------------------------------------------------------ */
 .card-title {
   color: #f8fafc !important;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
   margin-bottom: 12px;
 }
 
 .card-hint {
-  color: #64748b !important;
+  color: #94a3b8 !important;
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.65;
   margin-bottom: 24px;
   text-align: center;
 }
@@ -120,15 +138,17 @@ html {
 .source-hint {
   display: inline-flex;
   align-items: center;
-  margin-top: 10px;
-  color: #38bdf8 !important;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--accent-cyan) !important;
   font-weight: 600;
   font-size: 11px;
   letter-spacing: 1px;
-  background: rgba(56, 189, 248, 0.06);
-  padding: 3px 10px;
+  background: rgba(56, 189, 248, 0.08);
+  padding: 4px 12px;
   border-radius: 4px;
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.1);
 }
 
 /* --- Terminal Form Inputs & Buttons ------------------------------------- */
@@ -138,27 +158,29 @@ html {
 
 .input.level3-input {
   width: 100%;
-  background: #030708 !important;
+  background: #020506 !important;
   border: 1px solid #1e293b !important;
   color: #34d399 !important;
   font-family: inherit;
   font-size: 13px;
+  font-weight: 600;
   letter-spacing: 2px;
   padding: 12px 16px;
   border-radius: 6px;
   outline: none;
   box-sizing: border-box;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .input.level3-input:focus {
   border-color: #10b981 !important;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
   color: #6ee7b7 !important;
 }
 
 .input.level3-input::placeholder {
-  color: #334155 !important;
+  color: #475569 !important;
   letter-spacing: 1px;
   font-size: 11px;
 }
@@ -169,10 +191,10 @@ html {
   border: 1px solid #10b981 !important;
   color: #34d399 !important;
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   letter-spacing: 1.5px;
-  padding: 12px;
+  padding: 13px;
   border-radius: 6px;
   cursor: pointer;
   display: flex;
@@ -181,12 +203,18 @@ html {
   gap: 8px;
   transition: all 0.2s ease;
   margin-top: 16px;
+  text-transform: uppercase;
 }
 
 .btn.level3-btn:hover {
   background: #10b981 !important;
   color: #022c22 !important;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+.btn.level3-btn:active {
+  transform: translateY(0);
 }
 
 /* --- Encrypted & Blurred Dossier Logic --------------------------------- */
@@ -206,7 +234,7 @@ html {
   filter: blur(14px) grayscale(80%);
   user-select: none;
   pointer-events: none;
-  opacity: 0.3;
+  opacity: 0.25;
 }
 
 /* Unlocked State */
@@ -228,28 +256,32 @@ html {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: rgba(3, 7, 8, 0.5);
-  color: #f43f5e;
-  font-size: 12px;
+  background: rgba(3, 7, 8, 0.6);
+  backdrop-filter: blur(4px);
+  color: var(--accent-rose);
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
-  transition: opacity 0.4s ease, visibility 0.4s;
+  text-transform: uppercase;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
 .lock-icon {
   width: 32px;
   height: 32px;
-  color: #f43f5e;
+  color: var(--accent-rose);
+  filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.4));
 }
 
 .dossier-card.unlocked-card .lock-overlay {
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
 }
 
 /* --- Dossier Text & Content Styling ----------------------------------- */
 .dossier-name {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   color: #f8fafc !important;
   letter-spacing: -0.5px;
@@ -257,12 +289,13 @@ html {
 }
 
 .dossier-stat {
-  color: #38bdf8 !important;
-  font-size: 15px;
+  color: var(--accent-cyan) !important;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .text-secondary {
-  color: #64748b !important;
+  color: var(--text-muted) !important;
   font-size: 12px;
 }
 
@@ -279,17 +312,20 @@ html {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .question-body {
   color: #e2e8f0 !important;
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.6;
+  margin-top: 6px;
 }
 
 /* Shake Animation on Wrong Passcode */
 .input.error {
-  border-color: #f43f5e !important;
+  border-color: var(--accent-rose) !important;
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.2) !important;
   animation: micro-shake 0.25s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 

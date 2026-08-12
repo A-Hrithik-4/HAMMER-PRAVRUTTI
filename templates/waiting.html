@@ -2,15 +2,24 @@
 {% block title %}Waiting Room — IPL Cyber Intelligence{% endblock %}
 
 {% block content %}
-<div style="max-width: 520px; margin: 80px auto 0;" class="text-center">
-  <div class="badge playing mt-8"><i data-lucide="radio"></i> STANDBY</div>
-  <h1 class="mt-16" style="font-size: 26px;">TEAM {{ team.team_name }} REGISTERED</h1>
-  <p class="mt-8">Awaiting mission authorization from Command. Do not close this window.</p>
+<div class="auth-container">
+  <div class="badge playing" style="margin: 0 auto;">
+    <i data-lucide="radio"></i> STANDBY
+  </div>
 
-  <div class="card mt-32">
-    <div class="card-title">System Status</div>
-    <p id="status-text">Waiting for host to start the event…</p>
-    <div class="loading-bar mt-16" style="margin: 16px auto 0;">
+  <div class="auth-header text-center">
+    <h1>TEAM {{ team.team_name }} REGISTERED</h1>
+    <p class="subtitle mt-8">Awaiting mission authorization from Command. Do not close this window.</p>
+  </div>
+
+  <div class="card auth-card text-center">
+    <div class="card-title" style="justify-content: center;">
+      <i data-lucide="activity"></i> SYSTEM STATUS
+    </div>
+    
+    <p id="status-text" class="mt-8">Waiting for host to start the event…</p>
+    
+    <div class="loading-bar mt-24" style="width: 100%;">
       <div class="loading-bar-fill pulse-fill"></div>
     </div>
   </div>

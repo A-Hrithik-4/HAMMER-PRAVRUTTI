@@ -1,172 +1,76 @@
-/*
- * leaderboard.js
- *
- * Live leaderboard.
- *
- * Ranking is determined entirely by the Flask backend.
- * Only the first 8 ranked teams qualify.
- */
+document.addEventListener('DOMContentLoaded', () => {
+  const container = document.getElementById('lb-container');
+  
+  const TOTAL_LEVELS = parseInt(container?.dataset?.totalLevels, 10) || 7; 
+  const QUALIFICATION_LIMIT = parseInt(container?.dataset?.qualLimit, 10) || 8;
 
-const lbBody = document.getElementById("lb-tbody");
-const lbTimer = document.getElementById("lb-timer");
+  function renderLeaderboard(teams) {
+    const tbody = document.getElementById('lb-tbody');
+    if (!tbody) return;
+    
+    tbody.innerHTML = '';
 
-const QUALIFICATION_LIMIT = window.QUALIFICATION_LIMIT || 8;
-
-function formatTime(totalSeconds) {
-  const s = Math.floor(totalSeconds % 60);
-  const m = Math.floor((totalSeconds / 60) % 60);
-  const h = Math.floor(totalSeconds / 3600);
-
-  return [h, m, s]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
-}
-
-function statusClass(status) {
-  if (status === "completed") return "completed";
-  if (status === "frozen") return "frozen";
-  return "playing";
-}
-
-function levelLabel(level) {
-  return level >= window.TOTAL_LEVELS && level > 0
-    ? "Finished"
-    : `Level ${level}`;
-}
-
-function qualificationLabel(rank) {
-  if (rank <= QUALIFICATION_LIMIT) {
-    return `
-      <span class="badge completed">
-        <i data-lucide="check-circle"></i>
-        QUALIFIED
-      </span>
-    `;
-  }
-
-  return `
-    <span class="badge frozen">
-      NOT QUALIFIED
-    </span>
-  `;
-}
-
-function rankClass(rank) {
-  if (rank === 1) return "color: #ffd700;";
-  if (rank === 2) return "color: #c0c0c0;";
-  if (rank === 3) return "color: #cd7f32;";
-  if (rank <= QUALIFICATION_LIMIT) return "color: var(--primary);";
-
-  return "color: var(--text-secondary);";
-}
-
-async function refreshLeaderboard() {
-  try {
-    const res = await fetch("/api/leaderboard");
-
-    if (!res.ok) return;
-
-    const data = await res.json();
-
-    lbTimer.textContent = formatTime(data.elapsed_seconds);
-
-    lbBody.innerHTML = data.teams.map((team) => {
-      const qualified = team.rank <= QUALIFICATION_LIMIT;
-
-      return `
-        <tr
-          style="
-            background:${qualified
-              ? "rgba(0,255,102,0.025)"
-              : "transparent"};
-          "
-        >
-
-          <td
-            style="
-              padding:12px 14px;
-              border-bottom:1px solid var(--border);
-              font-family:var(--font-code);
-              font-weight:700;
-              ${rankClass(team.rank)}
-            "
-          >
-            #${team.rank}
-          </td>
-
-          <td
-            style="
-              padding:12px 14px;
-              border-bottom:1px solid var(--border);
-              color:var(--text-white);
-              font-weight:600;
-            "
-          >
-            ${team.team_name}
-          </td>
-
-          <td
-            style="
-              padding:12px 14px;
-              border-bottom:1px solid var(--border);
-            "
-          >
-            <div
-              class="progress-track"
-              style="width:140px;"
-            >
-              <div
-                class="progress-fill"
-                style="
-                  width:${Math.min(
-                    100,
-                    (team.current_level / window.TOTAL_LEVELS) * 100
-                  )}%;
-                "
-              ></div>
-            </div>
-
-            <span
-              class="text-secondary"
-              style="font-size:12px;"
-            >
-              ${levelLabel(team.current_level)}
-            </span>
-          </td>
-
-          <td
-            style="
-              padding:12px 14px;
-              border-bottom:1px solid var(--border);
-            "
-          >
-            <span class="badge ${statusClass(team.status)}">
-              ${team.status}
-            </span>
-          </td>
-
-          <td
-            style="
-              padding:12px 14px;
-              border-bottom:1px solid var(--border);
-            "
-          >
-            ${qualificationLabel(team.rank)}
-          </td>
-
-        </tr>
-      `;
-    }).join("");
-
-    if (window.lucide) {
-      window.lucide.createIcons();
+    if (!teams || teams.length === 0) {
+      tbody.innerHTML = `
+        <div style="text-align: center; color: #475569; padding: 32px; font-size: 12px;">
+          NO TEAMS REGISTERED YET
+        </div>`;
+      return;
     }
 
-  } catch (err) {
-    // Keep the existing leaderboard visible if polling fails.
+    teams.forEach((team, index) => {
+      const rank = index + 1;
+      const isTop8 = rank <= QUALIFICATION_LIMIT;
+
+      // Extract level value handling both numeric values and string indicators like "Finished"
+      const isFinishedString = typeof team.current_level === 'string' && team.current_level.toLowerCase() === 'finished';
+      const currentLevel = parseInt(team.current_level, 10) || (isFinishedString ? TOTAL_LEVELS : 0);
+      
+      // Explicitly check for completion flags sent by backend or level condition
+      const hasCompletedAll = 
+        team.status === 'COMPLETED' || 
+        team.is_completed === true || 
+        isFinishedString || 
+        currentLevel >= TOTAL_LEVELS;
+
+      const isQualified = isTop8 && hasCompletedAll;
+
+      const row = document.createElement('div');
+      row.className = `lb-grid lb-row ${isQualified ? 'row-qualified' : ''}`;
+
+      row.innerHTML = `
+        <div class="col-rank">${rank}</div>
+        <div class="col-team">${team.team_name || team.name}</div>
+        <div class="col-level"><strong>${Math.min(currentLevel, TOTAL_LEVELS)}</strong> / ${TOTAL_LEVELS}</div>
+        <div class="col-status">
+          <span class="badge-status ${hasCompletedAll ? 'completed' : 'playing'}">
+            ${hasCompletedAll ? 'COMPLETED' : 'IN PROGRESS'}
+          </span>
+        </div>
+        <div class="col-qual">
+          ${
+            isQualified
+              ? `<span class="badge-qual"><i data-lucide="check-circle-2" style="width: 12px; height: 12px;"></i> QUALIFIED</span>`
+              : `<span class="badge-pending">—</span>`
+          }
+        </div>
+      `;
+
+      tbody.appendChild(row);
+    });
+
+    if (window.lucide) {
+      lucide.createIcons();
+    }
   }
-}
 
-refreshLeaderboard();
+  function fetchLeaderboard() {
+    fetch('/api/leaderboard')
+      .then(res => res.json())
+      .then(data => renderLeaderboard(data.teams || data))
+      .catch(err => console.error('Leaderboard fetch error:', err));
+  }
 
-setInterval(refreshLeaderboard, 2000);
+  fetchLeaderboard();
+  setInterval(fetchLeaderboard, 3000);
+});
