@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}SECURE CHANNEL // AUTHENTICATION REQUIRED{% endblock %}
+{% block content %}
+<div class="event-access-page">
+  <div class="scanline-overlay" aria-hidden="true"></div>
+  <div class="event-access-container">
+    <!-- HEADER -->
+    <div class="access-badge">
+      <i data-lucide="lock"></i>
+      CYNERGY NETWORK ACCESS
+    </div>
+    <div class="access-status">
+      <span class="status-dot"></span>
+      SECURE CHANNEL DETECTED
+    </div>
+    <h1>RESTRICTED EVENT TERMINAL</h1>
+    <p class="access-subtitle">
+      AUTHENTICATION REQUIRED BEFORE ESTABLISHING EVENT SESSION
+    </p>
+    <!-- MAIN ACCESS CARD -->
+    <div class="access-card">
+      <div class="access-card-header">
+        <span>[ CHANNEL_AUTH_GATE ]</span>
+        <span>LEVEL_0_LOCK</span>
+      </div>
+      <div class="access-divider"></div>
+      <div class="terminal-message">
+        <span class="terminal-prefix">&gt;</span>
+        ENCRYPTED EVENT CHANNEL DETECTED
+      </div>
+      <div class="terminal-message">
+        <span class="terminal-prefix">&gt;</span>
+        CLEARANCE KEY REQUIRED
+      </div>
+      {% if error %}
+      <div class="access-error">
+        <i data-lucide="shield-alert"></i>
+        <span>{{ error }}</span>
+      </div>
+      {% endif %}
+      <form
+        action="{{ url_for('event_access') }}"
+        method="POST"
+        class="access-form"
+      >
+        <label for="access_code">
+          ENTER EVENT CLEARANCE CODE
+        </label>
+        <div class="input-wrapper">
+          <span class="input-prefix">&gt;</span>
+          <input
+            id="access_code"
+            type="password"
+            name="access_code"
+            placeholder="ENTER CLEARANCE KEY"
+            autocomplete="off"
+            required
+            autofocus
+          />
+        </div>
+        <button type="submit" class="access-button">
+          <i data-lucide="unlock"></i>
+          AUTHENTICATE SESSION
+        </button>
+      </form>
+      <div class="access-footer">
+        <span>SECURITY PROTOCOL: ACTIVE</span>
+        <span>ENCRYPTION: AES-256</span>
+      </div>
+    </div>
+    <div class="access-warning">
+      <i data-lucide="triangle-alert"></i>
+      AUTHORIZED PARTICIPANTS ONLY
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  if (typeof lucide !== "undefined") {
+    lucide.createIcons();
+  }
+</script>
+{% endblock %}

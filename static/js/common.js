@@ -184,3 +184,82 @@ const IPL = (() => {
 document.addEventListener("DOMContentLoaded", () => {
   if (window.lucide) window.lucide.createIcons();
 });
+
+/* --------------------------------------------------------------------------
+   ANTI-INSPECTION & DEVTOOLS GUARD
+   Protects all levels from inspection except Level 3 (where inspection is required).
+   -------------------------------------------------------------------------- */
+(function initAntiInspection() {
+  const currentPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+
+  // Exemption: Level 3 requires inspecting HTML source code to find the passcode
+  if (currentPath === "/level/3" || currentPath.startsWith("/level/3/")) {
+    return;
+  }
+
+  // Prevent Right-Click Context Menu
+  document.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+    return false;
+  }, false);
+
+  // Block DevTools & Source Inspection Keyboard Shortcuts
+  document.addEventListener("keydown", (e) => {
+    const isMac = navigator.platform.toUpperCase().indexOf("MAC") >= 0;
+    const ctrlOrCmd = isMac ? e.metaKey : e.ctrlKey;
+    const altOrOpt = e.altKey;
+    const shift = e.shiftKey;
+    const key = e.key ? e.key.toLowerCase() : "";
+    const code = e.keyCode || e.which;
+
+    // F12 Key
+    if (key === "f12" || code === 123) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+
+    // Ctrl+Shift+I / Cmd+Option+I (Inspect Element / DevTools)
+    if ((ctrlOrCmd && shift && key === "i") || (ctrlOrCmd && altOrOpt && key === "i") || (ctrlOrCmd && shift && code === 73)) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+
+    // Ctrl+Shift+J / Cmd+Option+J (Console Terminal)
+    if ((ctrlOrCmd && shift && key === "j") || (ctrlOrCmd && altOrOpt && key === "j") || (ctrlOrCmd && shift && code === 74)) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+
+    // Ctrl+Shift+C / Cmd+Option+C (Inspect Element Selector)
+    if ((ctrlOrCmd && shift && key === "c") || (ctrlOrCmd && altOrOpt && key === "c") || (ctrlOrCmd && shift && code === 67)) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+
+    // Ctrl+U / Cmd+Option+U (View Page Source)
+    if ((ctrlOrCmd && key === "u") || (ctrlOrCmd && altOrOpt && key === "u") || (ctrlOrCmd && code === 85)) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+
+    // Ctrl+S / Cmd+S (Save Page HTML)
+    if ((ctrlOrCmd && key === "s") || (ctrlOrCmd && code === 83)) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }
+  }, true);
+
+  // Periodically clear console logs on protected pages
+  setInterval(() => {
+    if (window.console && typeof window.console.clear === "function") {
+      try { window.console.clear(); } catch(err) {}
+    }
+  }, 2000);
+})();
+

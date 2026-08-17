@@ -17,9 +17,10 @@ document.getElementById("verify-btn").addEventListener("click", async () => {
   if (data.ok) {
     window.location.href = data.redirect;
   } else {
-    document.getElementById("archive-alert").classList.add("active");
-    inputs.forEach((el) => { el.value = ""; });
-    IPL.showToast("Archive reset. All fields cleared.", "error");
+    IPL.showToast("Data integrity check failed. Resetting clearance to Level 1...", "error", 2000);
+    setTimeout(() => {
+      window.location.href = data.redirect || "/level/1";
+    }, 600);
   }
 });
 

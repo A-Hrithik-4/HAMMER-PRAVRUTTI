@@ -8,6 +8,8 @@ Assume players can Inspect Element / View Source / open DevTools.
 => The frontend (HTML/CSS/JS) only renders and animates.
 """
 
+import os
+import hmac
 from datetime import datetime
 from functools import wraps
 
@@ -34,15 +36,109 @@ from utils.validation import (
 
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = "ipl-cyber-intel-secret-key-change-in-prod"
-
-ADMIN_PASSWORD = "auction2026"
+# =========================================================
+# SESSION / SECURITY CONFIGURATION
+# =========================================================
+# SECRET_KEY should be stored in Render Environment Variables.
+# The fallback is only for local development.
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY",
+    "local-development-secret-key"
+)
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = os.environ.get(
+    "RENDER",
+    ""
+).lower() == "true"
+# =========================================================
+# EVENT ACCESS GATE
+# =========================================================
+# This password MUST be configured in Render.
+#
+# Render:
+# EVENT_ACCESS_PASSWORD = your-secret-code
+#
+# The fallback is only useful when running locally.
+EVENT_ACCESS_PASSWORD = os.environ.get(
+    "EVENT_ACCESS_PASSWORD",
+    "access_hrithik_4"
+)
+# =========================================================
+# ADMIN
+# =========================================================
+ADMIN_PASSWORD = os.environ.get(
+    "ADMIN_PASSWORD",
+    "admin_hrithik_4"
+)
 MAX_TEAM_NAME_LEN = 30
 
 EVENT_NOT_STARTED = "not_started"
 EVENT_RUNNING = "running"
 EVENT_PAUSED = "paused"
 EVENT_ENDED = "ended"
+
+# =========================================================
+# GLOBAL EVENT ACCESS GATE
+# =========================================================
+@app.before_request
+def require_event_access():
+    """
+    Prevent anyone without the event clearance code from
+    accessing the escape room.
+    Only the access page and static assets are public.
+    Once the correct code is entered, Flask stores a session
+    flag and the visitor can access the event normally.
+    """
+    allowed_endpoints = {
+        "event_access",
+        "static",
+    }
+    # Flask may not have resolved the endpoint yet.
+    if request.endpoint is None:
+        return None
+    # Allow the authentication page and static files.
+    if request.endpoint in allowed_endpoints:
+        return None
+    # Already authenticated for this browser session.
+    if session.get("event_access_granted"):
+        return None
+    # Everyone else gets redirected to the access gate.
+    return redirect(url_for("event_access"))
+# =========================================================
+# EVENT ACCESS ROUTE
+# =========================================================
+@app.route(
+    "/access",
+    methods=["GET", "POST"]
+)
+def event_access():
+    # Already authenticated.
+    if session.get("event_access_granted"):
+        return redirect(url_for("register"))
+    error = None
+    if request.method == "POST":
+        entered_code = request.form.get(
+            "access_code",
+            ""
+        ).strip()
+        # Constant-time comparison.
+        if hmac.compare_digest(
+            entered_code,
+            EVENT_ACCESS_PASSWORD
+        ):
+            session["event_access_granted"] = True
+            return redirect(
+                url_for("register")
+            )
+        error = (
+            "ACCESS DENIED: "
+            "Invalid Event Clearance Key."
+        )
+    return render_template(
+        "event_access.html",
+        error=error,
+    )
 
 
 # HELPERS
@@ -776,9 +872,18 @@ def level7_verify():
             "redirect": url_for("victory"),
         })
 
+    set_team_level(
+        g.team["team_id"],
+        1,
+    )
+
     return jsonify({
         "ok": False,
         "reason": "incorrect",
+        "redirect": url_for(
+            "level_view",
+            level_num=1,
+        ),
     })
 
 
