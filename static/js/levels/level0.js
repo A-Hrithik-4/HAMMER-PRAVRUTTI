@@ -35,7 +35,7 @@ const RESPONSES = {
   d: {
     type: "success",
     title: "Correct Instinct",
-    body: "Glad you remembered my name, Hrithik. 😂\n\nOkay, okay… I'm kidding. 😂\nBut — pay attention.\nSometimes the obvious-looking thing is just a distraction.\nAnd sometimes, the ordinary-looking thing is exactly what you're looking for.\n\nStay alert, Analyst.",
+    body: "Glad you remembered my name, Hrithik. 😂😂\n\nPay attention.\nSometimes the obvious-looking thing is just a distraction.\nAnd sometimes, the ordinary-looking thing is exactly what you're looking for.\n\nStay alert.",
   },
 };
 

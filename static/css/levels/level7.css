@@ -35,7 +35,7 @@ html {
       rgba(0, 243, 255, 0.12) 0%,
       rgba(2, 6, 8, 0.70) 85%
     ),
-    url('../../images/bg7.jpeg') center/cover no-repeat fixed !important;
+    url('../../images/bg.jpeg') center/cover no-repeat fixed !important;
   color: #ffffff !important;
   min-height: 100vh;
   margin: 0;

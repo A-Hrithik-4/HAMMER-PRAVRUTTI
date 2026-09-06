@@ -25,13 +25,14 @@ document.addEventListener('DOMContentLoaded', () => {
       // Extract level value handling both numeric values and string indicators like "Finished"
       const isFinishedString = typeof team.current_level === 'string' && team.current_level.toLowerCase() === 'finished';
       const currentLevel = parseInt(team.current_level, 10) || (isFinishedString ? TOTAL_LEVELS : 0);
+      const teamStatus = String(team.status || '').toLowerCase();
       
       // Explicitly check for completion flags sent by backend or level condition
       const hasCompletedAll = 
-        team.status === 'COMPLETED' || 
+        teamStatus === 'completed' || 
         team.is_completed === true || 
         isFinishedString || 
-        currentLevel >= TOTAL_LEVELS;
+        currentLevel > TOTAL_LEVELS;
 
       const isQualified = isTop8 && hasCompletedAll;
 
