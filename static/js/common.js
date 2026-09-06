@@ -192,8 +192,8 @@ document.addEventListener("DOMContentLoaded", () => {
 (function initAntiInspection() {
   const currentPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();
 
-  // Exemption: Level 4 requires context menu inspection / right-click system override
-  if (currentPath === "/level/4" || currentPath.startsWith("/level/4/")) {
+  // Exemption: Level 3 requires inspecting HTML source code to find the passcode
+  if (currentPath === "/level/3" || currentPath.startsWith("/level/3/")) {
     return;
   }
 
