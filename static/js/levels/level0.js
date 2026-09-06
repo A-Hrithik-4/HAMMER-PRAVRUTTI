@@ -39,11 +39,35 @@ const RESPONSES = {
   },
 };
 
+let tvkAudio = null;
+
+function playTVKAudio() {
+  if (!tvkAudio) {
+    tvkAudio = new Audio("/static/audio/apdi_podu.mp3");
+  }
+  tvkAudio.currentTime = 0;
+  tvkAudio.play().catch((err) => {
+    console.log("Audio play deferred or prevented by browser policy:", err);
+  });
+}
+
+function stopTVKAudio() {
+  if (tvkAudio) {
+    tvkAudio.pause();
+    tvkAudio.currentTime = 0;
+  }
+}
 
 document.querySelectorAll("[data-choice]").forEach((btn) => {
   btn.addEventListener("click", () => {
     const choice = btn.dataset.choice;
     const r = RESPONSES[choice];
+
+    if (choice === "b") {
+      playTVKAudio();
+    } else {
+      stopTVKAudio();
+    }
 
     if (choice === "d") {
       IPL.showPopup({
@@ -62,10 +86,26 @@ document.querySelectorAll("[data-choice]").forEach((btn) => {
         showCloseBtn: true,
       });
     }
+
+    // Attach listeners to stop audio when popup closes
+    setTimeout(() => {
+      const closeX = document.getElementById("popup-close-x");
+      if (closeX) closeX.addEventListener("click", stopTVKAudio);
+
+      const backdrop = document.querySelector(".popup-backdrop");
+      if (backdrop) backdrop.addEventListener("click", stopTVKAudio);
+    }, 50);
   });
 });
 
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    stopTVKAudio();
+  }
+});
+
 async function handleBeginMission() {
+  stopTVKAudio();
   await IPL.showLoading("AUTHENTICATING...", 800);
 
   try {
