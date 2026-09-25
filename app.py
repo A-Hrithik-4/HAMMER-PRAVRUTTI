@@ -62,7 +62,7 @@ app.config["SESSION_COOKIE_SECURE"] = os.environ.get(
 # The fallback is only useful when running locally.
 EVENT_ACCESS_PASSWORD = os.environ.get(
     "EVENT_ACCESS_PASSWORD",
-    "hammer_access_2712"
+    "monisha_2644_h"
 )
 # =========================================================
 # ADMIN
