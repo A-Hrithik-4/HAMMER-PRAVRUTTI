@@ -62,14 +62,14 @@ app.config["SESSION_COOKIE_SECURE"] = os.environ.get(
 # The fallback is only useful when running locally.
 EVENT_ACCESS_PASSWORD = os.environ.get(
     "EVENT_ACCESS_PASSWORD",
-    "access_hammer_1804"
+    "hammer_access_2712"
 )
 # =========================================================
 # ADMIN
 # =========================================================
 ADMIN_PASSWORD = os.environ.get(
     "ADMIN_PASSWORD",
-    "2712_admin_hammer"
+    "admin_monisha_1804"
 )
 MAX_TEAM_NAME_LEN = 30
 
