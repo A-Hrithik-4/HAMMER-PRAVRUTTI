@@ -3,23 +3,22 @@
 const RESPONSES = {
   a: {
     type: "info",
-    title: "Namaskar Mitron",
+    title: "Seriously",
     body: `
       <div style="text-align: center;">
-        <img class="meme-image-placeholder" src="" alt="PM Narendra Modi Image Placeholder">
-        <p style="margin-top: 10px; font-weight: 600; color: #fff;">Namaskar Mitron!</p>
-        <p style="color: #94a3b8; font-size: 13px;">Give me some rest — 3 terms in a row and you already want a 4th?</p>
+        <img src="/static/images/pmmodi.webp" alt="PM Narendra Modi" style="width: 100%; max-width: 280px; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
+        <p style="font-weight: 600; color: #fff; margin-bottom: 4px;">Namaskar Mitron</p>
+        <p style="color: #94a3b8; font-size: 13px;">Give me some rest — 3 terms in a row and you want a 4th?</p>
       </div>
     `,
   },
   b: {
     type: "info",
-    title: "TVK Protocol!",
+    title: "TVK!",
     body: `
       <div style="text-align: center;">
-        <img class="meme-image-placeholder" src="" alt="Thalapathy Vijay Image Placeholder">
-        <p style="margin-top: 10px; font-weight: 600; color: #fff;">Nanba... Wait for 2026 assembly elections first!</p>
-        <p style="color: #facc15; font-size: 18px;">🔥🔥🔥🔥🔥🔥🔥🔥</p>
+        <img src="/static/images/thalapathy.png" alt="Thalapathy Vijay" style="width: 100%; max-width: 280px; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
+        <p style="color: #facc15; font-size: 20px;">🔥🔥🔥🔥🔥🔥🔥🔥</p>
       </div>
     `,
   },
@@ -28,24 +27,44 @@ const RESPONSES = {
     title: "Wrong Pitch",
     body: `
       <div style="text-align: center;">
-        <img class="meme-image-placeholder" src="" alt="Virat Kohli Image Placeholder">
-        <p style="margin-top: 10px; font-weight: 600; color: #fff;">Ben Stokes!</p>
-        <p style="color: #94a3b8; font-size: 13px;">Prime Minister of India, not King of the London tube station!</p>
+        <img src="/static/images/kohli.jpg" alt="Virat Kohli" style="width: 100%; max-width: 280px; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
+        <p style="color: #94a3b8; font-size: 13px;">Prime Minister of India, not the United Kingdom.</p>
       </div>
     `,
   },
   d: {
-    type: "warning",
-    title: "Nice Try",
+    type: "info",
+    title: "Correct Instinct",
     body: `
-      <div style="text-align: center;">
-        <img class="meme-image-placeholder" src="" alt="Hrithik Meme Placeholder">
-        <p style="margin-top: 10px; font-weight: 600; color: #fff;">Appreciate the love, but no.</p>
-        <p style="color: #94a3b8; font-size: 13px;">Listen closely to the mentor's speech. The answer isn't in clicking buttons.</p>
+      <div style="text-align: left; padding: 4px 8px; line-height: 1.6; color: #cbd5e1; font-size: 14px;">
+        <p style="font-weight: 600; color: #fff; margin-bottom: 10px;">Glad you remembered my name, Hrithik. 😂😂</p>
+        <p style="margin-bottom: 8px;">Pay attention.</p>
+        <p style="margin-bottom: 8px;">Sometimes the obvious-looking thing is just a distraction.</p>
+        <p style="margin-bottom: 8px;">And sometimes, the ordinary-looking thing is exactly what you're looking for.</p>
+        <p style="color: #00ff66; font-weight: 700; margin-top: 10px;">Stay alert.</p>
       </div>
     `,
   },
 };
+
+let tvkAudio = null;
+
+function playTVKAudio() {
+  if (!tvkAudio) {
+    tvkAudio = new Audio("/static/audio/apdi_podu.mp3");
+  }
+  tvkAudio.currentTime = 0;
+  tvkAudio.play().catch((err) => {
+    console.log("Audio play deferred or prevented by browser policy:", err);
+  });
+}
+
+function stopTVKAudio() {
+  if (tvkAudio) {
+    tvkAudio.pause();
+    tvkAudio.currentTime = 0;
+  }
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   // Option buttons interaction
@@ -53,6 +72,13 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const choice = btn.dataset.choice;
       const r = RESPONSES[choice];
+
+      if (choice === "b") {
+        playTVKAudio();
+      } else {
+        stopTVKAudio();
+      }
+
       if (r && typeof IPL !== "undefined" && IPL.showPopup) {
         IPL.showPopup({
           type: r.type,
@@ -61,7 +87,22 @@ document.addEventListener("DOMContentLoaded", () => {
           showCloseBtn: true,
         });
       }
+
+      // Stop audio if popup is closed
+      setTimeout(() => {
+        const closeX = document.getElementById("popup-close-x");
+        if (closeX) closeX.addEventListener("click", stopTVKAudio);
+
+        const backdrop = document.querySelector(".popup-backdrop");
+        if (backdrop) backdrop.addEventListener("click", stopTVKAudio);
+      }, 50);
     });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      stopTVKAudio();
+    }
   });
 
   // Keyboard shortcut listener:
@@ -71,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function triggerCSKUnlock() {
     if (unlocked) return;
     unlocked = true;
+    stopTVKAudio();
 
     if (typeof IPL !== "undefined" && IPL.showLoading) {
       await IPL.showLoading("COMMON SENSE PROTOCOL VERIFIED... REDIRECTING", 800);
