@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Final Boss — Mainframe Core Override{% endblock %}
+{% block title %}Final Boss — The Final Cipher{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/boss.css') }}">
@@ -20,42 +20,87 @@
 
 <div class="boss-container">
   <div class="badge danger" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="skull"></i> FINAL BOSS // MAINFRAME OVERRIDE
+    <i data-lucide="skull"></i> FINAL BOSS // THE CENTRAL MAINFRAME
   </div>
 
   <div class="card boss-card mt-24">
-    <div class="boss-header-tag">[ SYSTEM_CORE_LEVEL: FINAL_BOSS ]</div>
+    <div class="boss-header-bar">
+      <span class="boss-badge">[ CLASSIFIED ACCESS: FINAL ENCOUNTER ]</span>
+      <span class="boss-risk-tag"><i data-lucide="alert-octagon"></i> RISK: MAXIMUM</span>
+    </div>
+
     <h1 class="boss-title mt-16">CENTRAL MAINFRAME ENCOUNTER</h1>
-    <p class="boss-description mt-8">
-      The final defense perimeter before total system clearance. Awaiting Final Boss scenario parameters from Command.
+    <p class="boss-desc mt-8">
+      To break the encryption of the central franchise mainframe, you must enter all 4 critical security credentials simultaneously. The system will verify the batch payload as a single transaction.
     </p>
 
-    <!-- Boss Arena Workspace -->
-    <div class="boss-arena mt-24">
-      <div class="boss-status-box">
-        <div class="boss-status-header">
-          <span><i data-lucide="alert-octagon"></i> SECURITY ANOMALY ACTIVE</span>
-          <span class="boss-hp-tag">CORE DEFENSE: 100%</span>
+    <!-- 4 Boss Questions Form -->
+    <form id="boss-batch-form" class="boss-form mt-24" onsubmit="event.preventDefault();">
+      <div class="boss-questions-list">
+        <!-- Question 1 -->
+        <div class="boss-q-card">
+          <div class="boss-q-header">
+            <span class="q-num">CREDENTIAL 01</span>
+            <span class="q-source">IPL ARCHIVE 2011</span>
+          </div>
+          <p class="boss-q-statement mt-8">
+            Which player scored a century and took a three-wicket haul in the same IPL match in 2011?
+          </p>
+          <div class="field mt-12">
+            <input type="text" id="boss-q1" class="input" placeholder="Enter player's name..." autocomplete="off" required>
+          </div>
         </div>
-        <p class="boss-status-msg mt-8">&gt; ACCESS THREAT LEVEL: MAXIMUM</p>
-        <p class="boss-status-msg">&gt; FINAL BOSS PUZZLE DATA PENDING DEPLOYMENT.</p>
+
+        <!-- Question 2 -->
+        <div class="boss-q-card">
+          <div class="boss-q-header">
+            <span class="q-num">CREDENTIAL 02</span>
+            <span class="q-source">TACTICAL RULES // 2023</span>
+          </div>
+          <p class="boss-q-statement mt-8">
+            Who was the first Impact Player to step onto the field in IPL history?
+          </p>
+          <div class="field mt-12">
+            <input type="text" id="boss-q2" class="input" placeholder="Enter player's name..." autocomplete="off" required>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="boss-q-card">
+          <div class="boss-q-header">
+            <span class="q-num">CREDENTIAL 03</span>
+            <span class="q-source">IPL FINALS ARCHIVE</span>
+          </div>
+          <p class="boss-q-statement mt-8">
+            Which player won Player of the Match awards in IPL finals for two different franchises?
+          </p>
+          <div class="field mt-12">
+            <input type="text" id="boss-q3" class="input" placeholder="Enter player's name..." autocomplete="off" required>
+          </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="boss-q-card">
+          <div class="boss-q-header">
+            <span class="q-num">CREDENTIAL 04</span>
+            <span class="q-source">FINAL OVER METRICS</span>
+          </div>
+          <p class="boss-q-statement mt-8">
+            How many runs did KKR need at the start of Rinku Singh's famous final over in 2023?
+          </p>
+          <div class="field mt-12">
+            <input type="text" id="boss-q4" class="input" placeholder="Enter number of runs..." autocomplete="off" required>
+          </div>
+        </div>
       </div>
 
-      <!-- Boss Verification / Submission Area -->
-      <div class="boss-submission mt-24">
-        <form id="boss-form" class="boss-form" onsubmit="event.preventDefault();">
-          <div class="field">
-            <label for="boss-answer-input">ENTER FINAL BOSS OVERRIDE CODE</label>
-            <div class="input-group">
-              <input type="text" id="boss-answer-input" class="input" placeholder="Enter override code..." autocomplete="off">
-              <button type="submit" id="boss-submit-btn" class="btn btn-danger">
-                <i data-lucide="zap"></i> OVERRIDE SYSTEM
-              </button>
-            </div>
-          </div>
-        </form>
+      <!-- Single Batch Verify Button -->
+      <div class="boss-submit-bar mt-24">
+        <button type="submit" id="boss-verify-btn" class="btn btn-danger btn-block">
+          <i data-lucide="zap"></i> VERIFY BATCH CREDENTIALS
+        </button>
       </div>
-    </div>
+    </form>
   </div>
 </div>
 {% endblock %}

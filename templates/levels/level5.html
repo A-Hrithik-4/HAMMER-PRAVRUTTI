@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level 5 — Quantum Cryptanalysis{% endblock %}
+{% block title %}Level 5 — The Shifting Grid{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level5.css') }}">
@@ -18,39 +18,78 @@
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level-container">
+<div class="level5-container">
   <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="shield-check"></i> LEVEL 05 // QUANTUM CRYPTANALYSIS
+    <i data-lucide="grid"></i> LEVEL 05 // THE SHIFTING GRID
   </div>
 
-  <div class="card level-card mt-24">
-    <div class="level-header-tag">[ CHALLENGE_MODULE: 0x05 ]</div>
-    <h2 class="level-title mt-16">LEVEL 5 CHALLENGE</h2>
-    <p class="level-description mt-8">
-      Awaiting challenge details from Command.
+  <!-- Four Target Sequence Questions -->
+  <div class="card questions-card mt-20">
+    <div class="card-tag">[ SEQUENCE TARGET PROTOCOL // MEMORY LOCK ]</div>
+    <h3 class="questions-title mt-12">DECODE THE 4-STAGE TARGET SEQUENCE</h3>
+    <p class="questions-desc mt-6">
+      Solve the 4 queries in exact order to determine the required sequence. Then locate and select the 4 blocks on the matrix in that exact sequence.
     </p>
 
-    <!-- Challenge Workspace -->
-    <div class="challenge-workspace mt-24">
-      <div class="intel-box">
-        <p class="intel-text">&gt; SECURE CHANNEL ESTABLISHED.</p>
-        <p class="intel-text">&gt; CHALLENGE DATA PENDING INGESTION.</p>
+    <div class="questions-grid mt-16">
+      <div class="q-box">
+        <span class="q-step">STAGE 1</span>
+        <p class="q-text">Runs KKR needed at the start of Rinku Singh's final over (2023)</p>
       </div>
 
-      <!-- Submission / Input Placeholder -->
-      <div class="submission-box mt-24">
-        <form id="level-submit-form" class="submit-form" onsubmit="event.preventDefault();">
-          <div class="field">
-            <label for="answer-input">ENTER CLEARANCE / ANSWER</label>
-            <div class="input-group">
-              <input type="text" id="answer-input" class="input" placeholder="Enter answer..." autocomplete="off">
-              <button type="submit" id="submit-btn" class="btn btn-primary">
-                <i data-lucide="check"></i> SUBMIT
-              </button>
-            </div>
-          </div>
-        </form>
+      <div class="q-box">
+        <span class="q-step">STAGE 2</span>
+        <p class="q-text">Deepak Chahar's dot balls in his four-over spell vs KKR (2019)</p>
       </div>
+
+      <div class="q-box">
+        <span class="q-step">STAGE 3</span>
+        <p class="q-text">Extras conceded by KKR in the inaugural 2008 innings</p>
+      </div>
+
+      <div class="q-box">
+        <span class="q-step">STAGE 4</span>
+        <p class="q-text">AB de Villiers' total career IPL Player of the Match awards</p>
+      </div>
+    </div>
+
+    <!-- Active Selection Tray & Progress -->
+    <div class="selection-status-bar mt-20">
+      <div class="selected-tokens-wrap">
+        <span class="token-label">SELECTED SEQUENCE:</span>
+        <div class="token-slots" id="token-slots">
+          <span class="token-slot empty" id="slot-0">—</span>
+          <span class="token-slot empty" id="slot-1">—</span>
+          <span class="token-slot empty" id="slot-2">—</span>
+          <span class="token-slot empty" id="slot-3">—</span>
+        </div>
+      </div>
+
+      <div class="sequence-actions">
+        <button type="button" id="btn-reset-selection" class="btn btn-secondary">
+          <i data-lucide="rotate-ccw"></i> CLEAR
+        </button>
+        <button type="button" id="btn-check-sequence" class="btn btn-primary" disabled>
+          <i data-lucide="shield-check"></i> CHECK SEQUENCE
+        </button>
+      </div>
+    </div>
+
+    <!-- Verification Progress Bar -->
+    <div class="progress-bar-container mt-16">
+      <div class="progress-bar-fill" id="verification-progress" style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <!-- 50-Block Grid Arena -->
+  <div class="card grid-arena-card mt-24">
+    <div class="grid-arena-header">
+      <span class="card-tag">[ TELEMETRY MEMORY MATRIX // 50 CELLS ]</span>
+      <span class="matrix-instruction">Click cells to reveal values & select in order</span>
+    </div>
+
+    <div class="blocks-grid mt-20" id="blocks-grid">
+      <!-- 50 Blocks Generated Dynamically in JS with fixed seed -->
     </div>
   </div>
 </div>

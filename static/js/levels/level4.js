@@ -1,140 +1,51 @@
+/* Level 4 — The Distortion Protocol JavaScript Logic */
+
 document.addEventListener("DOMContentLoaded", () => {
-  const ctxNode = document.getElementById("ctx-sys-node");
-  const stageRotated = document.getElementById("stage-rotated");
-  const stageBrief = document.getElementById("stage-brief");
-  const sysTrigger = document.querySelector('[data-sys-trg="0x01"]');
+  const openModalBtn = document.getElementById("btn-open-braille-chart");
+  const closeModalBtn = document.getElementById("btn-close-braille-modal");
+  const modal = document.getElementById("braille-modal");
 
-  const terminalOutput = document.getElementById("terminal-output");
-  const challengeBlock = document.getElementById("challenge-block");
+  const form = document.getElementById("l4-nav-form");
+  const passkeyInput = document.getElementById("l4-passkey-input");
 
-  const morseChartBtn = document.getElementById("m-chart-btn");
-  const morseChartModal = document.getElementById("morse-chart-modal");
-  const morseCloseBtn = document.getElementById("morse-close-btn");
-
-  if (morseChartBtn && morseChartModal) {
-    morseChartBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      morseChartModal.style.display = morseChartModal.style.display === "flex" ? "none" : "flex";
+  // Modal open/close handlers
+  if (openModalBtn && modal) {
+    openModalBtn.addEventListener("click", () => {
+      modal.style.display = "flex";
     });
   }
 
-  if (morseCloseBtn && morseChartModal) {
-    morseCloseBtn.addEventListener("click", () => {
-      morseChartModal.style.display = "none";
+  if (closeModalBtn && modal) {
+    closeModalBtn.addEventListener("click", () => {
+      modal.style.display = "none";
     });
   }
 
-  if (sysTrigger && ctxNode) {
-    sysTrigger.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-
-      // Show menu temporarily to measure dimensions
-      ctxNode.style.display = "flex";
-      ctxNode.classList.add("active");
-
-      const menuWidth = ctxNode.offsetWidth || 260;
-      const menuHeight = ctxNode.offsetHeight || 180;
-      const padding = 12;
-
-      let posX = e.clientX;
-      let posY = e.clientY;
-
-      // Handle viewport overflow bounds
-      if (posX + menuWidth > window.innerWidth - padding) {
-        posX = window.innerWidth - menuWidth - padding;
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
       }
-      if (posX < padding) posX = padding;
-
-      if (posY + menuHeight > window.innerHeight - padding) {
-        posY = posY - menuHeight;
-      }
-      if (posY < padding) posY = padding;
-
-      ctxNode.style.left = `${posX}px`;
-      ctxNode.style.top = `${posY}px`;
-    });
-
-    sysTrigger.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      alert("OVERRIDE REJECTED\n\nAuthorization payload pending server verification.");
     });
   }
 
-  document.addEventListener("click", (e) => {
-    if (ctxNode && !ctxNode.contains(e.target)) {
-      ctxNode.classList.remove("active");
-      ctxNode.style.display = "";
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal && modal.style.display === "flex") {
+      modal.style.display = "none";
     }
   });
 
-    if (ctxNode) {
-    const menuItems = ctxNode.querySelectorAll(".sys-item");
-    menuItems.forEach((item) => {
-      item.addEventListener("click", () => {
-        const action = item.getAttribute("data-act");
-        ctxNode.classList.remove("active");
-        ctxNode.style.display = "";
-
-        switch (action) {
-          case "del":
-            alert("Action rejected by host protocol.");
-            stageRotated.classList.add("shake-btn");
-            setTimeout(() => stageRotated.classList.remove("shake-btn"), 400);
-            break;
-          case "call":
-            alert("Signal interrupted.");
-            break;
-          case "quit":
-            alert("Session lock active.");
-            break;
-          case "exec":
-            // Trigger the stage unlock and viewport restoration
-            unlockStage();
-            break;
-        }
-      });
+  // Passkey submission to URL /level/4/<passkey>
+  if (form && passkeyInput) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = passkeyInput.value.trim();
+      if (!val) return;
+      window.location.href = `/level/4/${encodeURIComponent(val)}`;
     });
   }
 
-
-  window.unlockStage = function () {
-    if (!stageRotated || !stageBrief) return;
-    stageRotated.classList.add("glitching");
-    setTimeout(() => {
-      stageRotated.style.display = "none";
-      stageBrief.style.display = "block";
-      startTerminalSequence();
-    }, 500);
-  };
-
-  function startTerminalSequence() {
-    const lines = [
-      "> OVERRIDE_SIGNAL: RECEIVED",
-      "> ROTATION_MATRIX: DISBALANCED",
-      "> RESTORING_UPRIGHT_VIEWPORT...",
-      "> WELCOME ANALYST. PREPARE FOR TRAINING PROTOCOL."
-    ];
-    let lineIdx = 0;
-
-    function typeLine() {
-      if (lineIdx < lines.length) {
-        const p = document.createElement("p");
-        p.textContent = lines[lineIdx];
-        p.style.color = "#00ff66";
-        p.style.fontFamily = "monospace";
-        p.style.fontSize = "13px";
-        p.style.margin = "4px 0";
-        terminalOutput.appendChild(p);
-        lineIdx++;
-        setTimeout(typeLine, 350);
-      } else {
-        setTimeout(() => {
-          challengeBlock.style.display = "block";
-        }, 300);
-      }
-    }
-    typeLine();
+  if (typeof IPL !== "undefined" && IPL.startStatusPolling) {
+    IPL.startStatusPolling();
   }
 });

@@ -1,11 +1,48 @@
-/* Level 0 — Analyst Orientation Styling */
-.level-container {
-  max-width: 640px;
-  margin: 40px auto 0;
+/* Level 0 — The Common Sense Protocol Styling */
+
+.level0-container {
+  max-width: 680px;
+  margin: 32px auto 0;
   text-align: center;
 }
 
-.level-card {
+.mentor-feed {
+  background: rgba(13, 20, 36, 0.7);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  border-radius: var(--radius-input);
+  padding: 14px 18px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  text-align: left;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+.feed-quote {
+  font-size: 13px;
+  color: #cbd5e1;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.feed-quote strong {
+  color: #facc15;
+  font-weight: 700;
+}
+
+.level0-card {
   padding: 36px 32px;
   background: var(--card);
   border: 1px solid var(--border-bright);
@@ -24,30 +61,104 @@
   text-transform: uppercase;
 }
 
-.level-title {
-  font-size: 20px;
+.query-text {
+  font-size: 22px;
   font-weight: 700;
   color: var(--text-white);
-  letter-spacing: -0.01em;
+  line-height: 1.4;
 }
 
-.level-description {
+.query-subtext {
   color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13px;
+  margin-top: 6px;
 }
 
-.terminal-box {
-  background: rgba(3, 6, 12, 0.85);
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.choice-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-white);
+  background: rgba(5, 10, 20, 0.65);
   border: 1px solid var(--border);
   border-radius: var(--radius-input);
-  padding: 16px 20px;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all var(--transition-fast);
   text-align: left;
-  font-family: var(--font-code);
-  font-size: 13px;
 }
 
-.terminal-line {
-  color: var(--success);
-  margin: 4px 0;
+.choice-btn:hover {
+  border-color: var(--primary);
+  background: rgba(0, 240, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px var(--primary-glow);
+}
+
+.choice-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.choice-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: 6px;
+  color: var(--primary);
+  font-family: var(--font-code);
+  font-weight: 700;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.choice-btn:hover .choice-key {
+  background: var(--primary);
+  color: #030712;
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.hint-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-code);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Modal meme placeholder styling */
+.meme-image-placeholder {
+  width: 100%;
+  max-width: 280px;
+  height: 180px;
+  border-radius: 8px;
+  margin: 0 auto 12px;
+  border: 1px dashed rgba(0, 240, 255, 0.4);
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+}
+
+@media (max-width: 560px) {
+  .choice-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,17 +1,14 @@
-/* Level 2 Submission Handler */
+/* Level 2 — clues-are-not-here.html Logic */
 
 document.addEventListener("DOMContentLoaded", () => {
-  const form = document.getElementById("level-submit-form");
-  const input = document.getElementById("answer-input");
+  const triggerBtn = document.getElementById("decoy-trigger-btn");
+  const alertBox = document.getElementById("decoy-alert-box");
 
-  if (form && input) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const answer = input.value.trim();
-      if (!answer) return;
-
-      // Submit via level answer route /level/2/<answer>
-      window.location.href = `/level/2/${encodeURIComponent(answer)}`;
+  if (triggerBtn && alertBox) {
+    triggerBtn.addEventListener("click", () => {
+      alertBox.style.display = "flex";
+      triggerBtn.classList.add("shake-btn");
+      setTimeout(() => triggerBtn.classList.remove("shake-btn"), 400);
     });
   }
 

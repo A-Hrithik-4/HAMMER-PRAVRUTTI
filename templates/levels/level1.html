@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level 1 — Mission Infiltration{% endblock %}
+{% block title %}Level 1 — The Hidden Question{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level1.css') }}">
@@ -18,40 +18,55 @@
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level-container">
+<div class="level1-container">
   <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="terminal"></i> LEVEL 01 // PROTOCOL INFILTRATION
+    <i data-lucide="eye-off"></i> LEVEL 01 // THE HIDDEN QUESTION
   </div>
 
-  <div class="card level-card mt-24">
-    <div class="level-header-tag">[ CHALLENGE_MODULE: 0x01 ]</div>
-    <h2 class="level-title mt-16">LEVEL 1 CHALLENGE</h2>
-    <p class="level-description mt-8">
-      Awaiting challenge details from Command.
-    </p>
+  <div class="instruction-banner mt-16">
+    <i data-lucide="terminal"></i>
+    <span>The player holds the key to the next level. Your answer must be entered in the URL.</span>
+  </div>
 
-    <!-- Challenge Workspace -->
-    <div class="challenge-workspace mt-24">
-      <div class="intel-box">
-        <p class="intel-text">&gt; SECURE CHANNEL ESTABLISHED.</p>
-        <p class="intel-text">&gt; CHALLENGE DATA PENDING INGESTION.</p>
-      </div>
-
-      <!-- Submission / Input Placeholder -->
-      <div class="submission-box mt-24">
-        <form id="level-submit-form" class="submit-form" onsubmit="event.preventDefault();">
-          <div class="field">
-            <label for="answer-input">ENTER CLEARANCE / ANSWER</label>
-            <div class="input-group">
-              <input type="text" id="answer-input" class="input" placeholder="Enter answer..." autocomplete="off">
-              <button type="submit" id="submit-btn" class="btn btn-primary">
-                <i data-lucide="check"></i> SUBMIT
-              </button>
-            </div>
-          </div>
-        </form>
+  <div class="card level1-stage mt-24">
+    <!-- Stationary Underneath Question Layer -->
+    <div class="hidden-riddle-layer" id="riddle-layer">
+      <div class="riddle-badge">[ INTERCEPTED RIDDLE // IPL QUIZ 0x12 ]</div>
+      <h3 class="riddle-question mt-16">
+        When Rinku Singh hit five consecutive sixes against Gujarat Titans in 2023, how many runs did KKR need at the start of the final over?
+      </h3>
+      <div class="riddle-footer mt-16">
+        <span class="url-hint">Target URL format: <code>/level/1/&lt;your_answer&gt;</code></span>
       </div>
     </div>
+
+    <!-- Draggable Player Photo Overlay -->
+    <div class="draggable-overlay" id="drag-overlay" title="Drag me away">
+      <div class="drag-handle-bar">
+        <span class="drag-dot"></span>
+        <span class="drag-dot"></span>
+        <span class="drag-dot"></span>
+        <span class="drag-label">[ DRAG PLAYER LAYER TO EXPOSE UNDERLYING BUFFER ]</span>
+      </div>
+      <div class="player-photo-wrapper">
+        <img id="player-img" class="player-photo-placeholder" src="" alt="Mystery Player Photo">
+        <div class="photo-overlay-caption">CRICKET INTEL ARCHIVE // RESTRICTED ACCESS</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auxiliary URL Input Helper -->
+  <div class="url-navigator-card card mt-24">
+    <form id="url-nav-form" class="url-nav-form" onsubmit="event.preventDefault();">
+      <label for="url-path-input">BROWSER ADDRESS BAR NAVIGATOR</label>
+      <div class="url-input-group mt-8">
+        <span class="url-prefix">/level/1/</span>
+        <input type="text" id="url-path-input" class="input url-input" placeholder="enter_answer" autocomplete="off">
+        <button type="submit" id="url-nav-btn" class="btn btn-primary">
+          <i data-lucide="arrow-right"></i> GO TO URL
+        </button>
+      </div>
+    </form>
   </div>
 </div>
 {% endblock %}

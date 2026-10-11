@@ -14,11 +14,11 @@
     <!-- Status Pill -->
     <div class="auction-badge">
       <span class="pulse-dot"></span>
-      VERIFIED // ACCESS GRANTED
+      HAMMER 2026 // INTELLIGENCE CLEARANCE COMPLETE
     </div>
 
     <!-- Main Headings -->
-    <h1 class="victory-heading">CLEARANCE GRANTED</h1>
+    <h1 class="victory-heading">FRANCHISE OWNER STATUS GRANTED</h1>
     <h2 class="team-title">{{ team.team_name }}</h2>
 
     <!-- Executive Summary Card -->
@@ -40,7 +40,6 @@
           {% if team.completion_time.strftime %}
             {{ team.completion_time.strftime('%d/%m/%Y • %H:%M:%S IST') }}
           {% else %}
-            {# Handles string input: splits YYYY-MM-DD to DD/MM/YYYY #}
             {% set parts = team.completion_time[:10].split('-') %}
             {{ parts[2] }}/{{ parts[1] }}/{{ parts[0] }} • {{ team.completion_time[11:19] }} IST
           {% endif %}

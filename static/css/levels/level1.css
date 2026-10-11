@@ -1,65 +1,214 @@
-/* Level 1 Stylesheet Scaffold */
-.level-container {
-  max-width: 760px;
-  margin: 36px auto 0;
+/* Level 1 — The Hidden Question Styling */
+
+.level1-container {
+  max-width: 720px;
+  margin: 32px auto 0;
 }
 
-.level-card {
-  padding: 32px 28px;
-  background: var(--card);
-  border: 1px solid var(--border-bright);
+.instruction-banner {
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  border-radius: var(--radius-input);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary);
+  font-family: var(--font-code);
+  font-size: 13px;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+}
+
+.level1-stage {
+  position: relative;
+  min-height: 420px;
+  padding: 0;
   border-radius: var(--radius-card);
+  overflow: hidden;
+  background: rgba(8, 12, 22, 0.9);
+  border: 1px solid var(--border-bright);
   box-shadow: var(--glass-shadow);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
 }
 
-.level-header-tag {
+/* Stationary Riddle Layer */
+.hidden-riddle-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 32px;
+  box-sizing: border-box;
+  background: radial-gradient(circle at center, rgba(13, 20, 36, 0.95), rgba(5, 8, 14, 0.98));
+  user-select: text;
+  z-index: 1;
+}
+
+.riddle-badge {
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--warning);
+  letter-spacing: 0.1em;
+  background: rgba(255, 204, 0, 0.1);
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 204, 0, 0.3);
+}
+
+.riddle-question {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.5;
+  max-width: 580px;
+}
+
+.riddle-footer {
+  font-family: var(--font-code);
+  font-size: 13px;
+  color: var(--primary);
+}
+
+.riddle-footer code {
+  background: rgba(0, 240, 255, 0.15);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+/* Draggable Overlay Layer */
+.draggable-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 16, 29, 0.97);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  z-index: 10;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+  transition: box-shadow 0.2s ease;
+}
+
+.draggable-overlay.dragging {
+  cursor: grabbing;
+  box-shadow: 0 20px 60px rgba(0, 240, 255, 0.25);
+}
+
+.drag-handle-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(0, 240, 255, 0.08);
+  border: 1px dashed rgba(0, 240, 255, 0.4);
+  border-radius: 99px;
+  margin-bottom: 16px;
+}
+
+.drag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.drag-label {
   font-family: var(--font-code);
   font-size: 11px;
   font-weight: 700;
   color: var(--primary);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
-.level-title {
-  font-size: 22px;
+.player-photo-wrapper {
+  text-align: center;
+}
+
+.player-photo-placeholder {
+  width: 320px;
+  height: 250px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(20, 31, 54, 0.8), rgba(8, 12, 22, 0.95));
+  border: 2px solid var(--border-cyber);
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+}
+
+.photo-overlay-caption {
+  font-family: var(--font-code);
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  margin-top: 10px;
+}
+
+/* URL Navigator helper */
+.url-navigator-card {
+  padding: 20px 24px;
+}
+
+.url-nav-form label {
+  font-family: var(--font-code);
+  font-size: 11px;
   font-weight: 700;
-  color: var(--text-white);
-  letter-spacing: -0.01em;
-}
-
-.level-description {
   color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.6;
+  letter-spacing: 0.08em;
 }
 
-.intel-box {
-  background: rgba(3, 6, 12, 0.85);
+.url-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(5, 10, 20, 0.8);
   border: 1px solid var(--border);
   border-radius: var(--radius-input);
-  padding: 16px 20px;
+  overflow: hidden;
+}
+
+.url-prefix {
   font-family: var(--font-code);
   font-size: 13px;
-}
-
-.intel-text {
+  font-weight: 700;
   color: var(--primary);
-  margin: 4px 0;
-}
-
-.submission-box {
-  padding-top: 12px;
-}
-
-.input-group {
+  padding: 0 14px;
+  background: rgba(0, 240, 255, 0.08);
+  height: 44px;
   display: flex;
-  gap: 12px;
-  margin-top: 8px;
+  align-items: center;
+  border-right: 1px solid var(--border);
 }
 
-.input-group .input {
+.url-input {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   flex: 1;
+  font-family: var(--font-code);
+  font-size: 14px;
+  padding: 0 14px;
+}
+
+.url-input:focus {
+  box-shadow: none !important;
+}
+
+.url-nav-form .btn {
+  border-radius: 0 var(--radius-input) var(--radius-input) 0;
+  height: 44px;
 }

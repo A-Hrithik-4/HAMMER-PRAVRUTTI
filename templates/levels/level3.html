@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level 3 — Data Interception{% endblock %}
+{% block title %}Level 3 — The Selection Cipher{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level3.css') }}">
@@ -18,39 +18,117 @@
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level-container">
+<div class="level3-container">
   <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="binary"></i> LEVEL 03 // DATA INTERCEPTION
+    <i data-lucide="binary"></i> LEVEL 03 // THE SELECTION CIPHER
   </div>
 
-  <div class="card level-card mt-24">
-    <div class="level-header-tag">[ CHALLENGE_MODULE: 0x03 ]</div>
-    <h2 class="level-title mt-16">LEVEL 3 CHALLENGE</h2>
-    <p class="level-description mt-8">
-      Awaiting challenge details from Command.
+  <!-- Stage 1: Trivia Query to Unlock Caesar Shift -->
+  <div class="card trivia-card mt-24">
+    <div class="card-tag">[ PHASE 1: CIPHER SHIFT CALIBRATION ]</div>
+    <h3 class="trivia-title mt-12">IPL Forensic Question 0x14</h3>
+    <p class="trivia-question mt-8">
+      When RCB were bowled out for 49, how many batsmen reached a double-digit score?
     </p>
 
-    <!-- Challenge Workspace -->
-    <div class="challenge-workspace mt-24">
-      <div class="intel-box">
-        <p class="intel-text">&gt; SECURE CHANNEL ESTABLISHED.</p>
-        <p class="intel-text">&gt; CHALLENGE DATA PENDING INGESTION.</p>
+    <form id="q14-form" class="trivia-form mt-16" onsubmit="event.preventDefault();">
+      <div class="input-group">
+        <input type="text" id="q14-input" class="input" placeholder="Enter answer..." autocomplete="off">
+        <button type="submit" id="q14-submit-btn" class="btn btn-primary">
+          <i data-lucide="shield-check"></i> VERIFY
+        </button>
       </div>
+    </form>
 
-      <!-- Submission / Input Placeholder -->
-      <div class="submission-box mt-24">
-        <form id="level-submit-form" class="submit-form" onsubmit="event.preventDefault();">
-          <div class="field">
-            <label for="answer-input">ENTER CLEARANCE / ANSWER</label>
-            <div class="input-group">
-              <input type="text" id="answer-input" class="input" placeholder="Enter answer..." autocomplete="off">
-              <button type="submit" id="submit-btn" class="btn btn-primary">
-                <i data-lucide="check"></i> SUBMIT
-              </button>
-            </div>
-          </div>
-        </form>
+    <!-- Shift Display (Revealed only after correct answer) -->
+    <div id="shift-reveal-box" class="shift-box mt-16" style="display: none;">
+      <div class="shift-badge">
+        <i data-lucide="key"></i>
+        <span>SHIFT CALIBRATION UNLOCKED:</span>
+        <strong class="shift-value">-8 (SHIFT BACKWARD 8)</strong>
       </div>
+      <p class="shift-hint mt-8">
+        Apply this Caesar shift to the encrypted letters. Use standard browser selection to isolate the true stream.
+      </p>
+    </div>
+  </div>
+
+  <!-- Stage 2: Scattered Letters Field (Decoys + Encrypted Stream) -->
+  <div class="card cipher-field-card mt-24">
+    <div class="cipher-field-header">
+      <div class="card-tag">[ PHASE 2: TELEMETRY BUFFER FIELD ]</div>
+      <div class="cipher-status-indicator">
+        <span class="stream-dot"></span> STREAM ARMED
+      </div>
+    </div>
+    
+    <p class="cipher-instructions mt-8">
+      Meaningful signal bytes are concealed within decoy noise. Select the entire buffer to expose the authentic transmission.
+    </p>
+
+    <!-- Scattered Letter Grid with decoys and target sequence KPIUXQWV -->
+    <div class="letter-matrix mt-20" id="letter-matrix">
+      <!-- Row 1 -->
+      <span class="matrix-char decoy">Z</span>
+      <span class="matrix-char decoy">9</span>
+      <span class="matrix-char target" data-idx="1">K</span>
+      <span class="matrix-char decoy">B</span>
+      <span class="matrix-char decoy">Q</span>
+      <span class="matrix-char target" data-idx="2">P</span>
+      <span class="matrix-char decoy">4</span>
+      <span class="matrix-char decoy">M</span>
+
+      <!-- Row 2 -->
+      <span class="matrix-char decoy">L</span>
+      <span class="matrix-char target" data-idx="3">I</span>
+      <span class="matrix-char decoy">0</span>
+      <span class="matrix-char decoy">T</span>
+      <span class="matrix-char target" data-idx="4">U</span>
+      <span class="matrix-char decoy">R</span>
+      <span class="matrix-char decoy">X</span>
+      <span class="matrix-char decoy">7</span>
+
+      <!-- Row 3 -->
+      <span class="matrix-char decoy">A</span>
+      <span class="matrix-char target" data-idx="5">X</span>
+      <span class="matrix-char decoy">8</span>
+      <span class="matrix-char decoy">J</span>
+      <span class="matrix-char target" data-idx="6">Q</span>
+      <span class="matrix-char decoy">W</span>
+      <span class="matrix-char decoy">C</span>
+      <span class="matrix-char decoy">1</span>
+
+      <!-- Row 4 -->
+      <span class="matrix-char decoy">F</span>
+      <span class="matrix-char decoy">E</span>
+      <span class="matrix-char target" data-idx="7">W</span>
+      <span class="matrix-char decoy">5</span>
+      <span class="matrix-char decoy">D</span>
+      <span class="matrix-char target" data-idx="8">V</span>
+      <span class="matrix-char decoy">H</span>
+      <span class="matrix-char decoy">N</span>
+    </div>
+
+    <!-- Active stream display (Shows after Ctrl+A / Cmd+A) -->
+    <div id="exposed-sequence-box" class="sequence-box mt-20" style="display: none;">
+      <span class="seq-label">INTERCEPTED CIPHERTEXT [ORDER 1 - 8]:</span>
+      <span class="seq-stream" id="seq-stream">K - P - I - U - X - Q - W - V</span>
+    </div>
+  </div>
+
+  <!-- Stage 3: Passkey Submission to URL -->
+  <div class="card mt-24 submission-card">
+    <form id="l3-nav-form" class="l3-nav-form" onsubmit="event.preventDefault();">
+      <label for="l3-passkey-input">DECODED PLAINTEXT PASSKEY</label>
+      <div class="input-group mt-8">
+        <input type="text" id="l3-passkey-input" class="input" placeholder="Enter plaintext passkey..." autocomplete="off" required>
+        <button type="submit" id="l3-submit-btn" class="btn btn-primary">
+          <i data-lucide="key-round"></i> UNLOCK LEVEL 4
+        </button>
+      </div>
+    </form>
+    <div class="target-hint mt-8">
+      Target URL: <code>/level/3/&lt;decoded_passkey&gt;</code>
     </div>
   </div>
 </div>

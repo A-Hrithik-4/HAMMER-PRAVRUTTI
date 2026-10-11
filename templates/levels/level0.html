@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level 0 — Analyst Verification{% endblock %}
+{% block title %}Level 0 — The Common Sense Protocol{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level0.css') }}">
@@ -18,31 +18,53 @@
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level-container">
+<div class="level0-container">
   <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="shield-alert"></i> LEVEL 00 // ANALYST ORIENTATION
+    <i data-lucide="shield-alert"></i> LEVEL 00 // THE COMMON SENSE PROTOCOL
   </div>
 
-  <div class="card level-card mt-24 text-center">
-    <div class="level-header-tag">[ INTAKE_PROTOCOL: 0x00 ]</div>
-    
-    <h2 class="level-title mt-16">SYSTEM INITIALIZATION</h2>
-    <p class="level-description mt-8">
-      Awaiting mission briefing parameters from Command.
+  <!-- Mentor Transmission Feed -->
+  <div class="mentor-feed mt-16">
+    <div class="feed-header">
+      <span class="pulse-dot"></span>
+      <span>INTERCEPTED AUDIO FEED // CEREMONY TRANSMISSION</span>
+    </div>
+    <p class="feed-quote">
+      "Pay attention analysts... You cannot crack this system with raw computing power alone. You need the right combination of <strong>Common Sense Kids</strong> to unlock the path forward."
     </p>
+  </div>
 
-    <!-- Placeholder challenge container for Level 0 -->
-    <div class="challenge-area mt-24">
-      <div class="terminal-box">
-        <p class="terminal-line">&gt; SYSTEM BOOT: OK</p>
-        <p class="terminal-line">&gt; AWAITING INTAKE CHALLENGE DATA...</p>
-      </div>
+  <div class="card level0-card mt-24 text-center">
+    <div class="level-header-tag">[ INTAKE_QUERY: 0x00 ]</div>
+    
+    <h2 class="query-text mt-16">Who should become the next Prime Minister of India?</h2>
+    <p class="query-subtext">Select an authorized candidate to initialize your security clearance.</p>
 
-      <div class="actions-area mt-24">
-        <button id="btn-begin-mission" class="btn btn-primary" type="button">
-          <i data-lucide="play"></i> BEGIN MISSION
-        </button>
-      </div>
+    <div class="choice-grid mt-24">
+      <button class="choice-btn" data-choice="a" type="button">
+        <span class="choice-key">A</span>
+        <span class="choice-name">Narendra Modi</span>
+      </button>
+
+      <button class="choice-btn" data-choice="b" type="button">
+        <span class="choice-key">B</span>
+        <span class="choice-name">Thalapathy Vijay</span>
+      </button>
+
+      <button class="choice-btn" data-choice="c" type="button">
+        <span class="choice-key">C</span>
+        <span class="choice-name">Virat Kohli</span>
+      </button>
+
+      <button class="choice-btn" data-choice="d" type="button">
+        <span class="choice-key">D</span>
+        <span class="choice-name">Hrithik</span>
+      </button>
+    </div>
+
+    <div class="hint-bar mt-24">
+      <i data-lucide="info"></i>
+      <span>Awaiting valid system response. There is no visible continue button.</span>
     </div>
   </div>
 </div>

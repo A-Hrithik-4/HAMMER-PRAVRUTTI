@@ -1,5 +1,5 @@
 """
-Cyber Intelligence — Escape Room
+HAMMER 2026 — Cyber Intelligence Escape Room
 Flask backend.
 
 Security philosophy:
@@ -30,11 +30,16 @@ from utils.validation import (
     TOTAL_LEVELS,
     check_level_answer,
     check_step_answer,
-    check_boss_answer,
+    check_level5_sequence,
+    check_boss_all_answers,
 )
 
 
 app = Flask(__name__)
+
+# Initialize database schemas automatically on startup
+with app.app_context():
+    init_db()
 
 # =========================================================
 # SESSION / SECURITY CONFIGURATION
@@ -379,7 +384,7 @@ def team_status():
 
 
 # =========================================================
-# LEVEL 0
+# LEVEL 0 — THE COMMON SENSE PROTOCOL
 # =========================================================
 @app.route("/level/0")
 @require_team
@@ -418,23 +423,34 @@ def level0_begin():
         return jsonify({"ok": False}), 403
 
     if g.team["current_level"] == 0:
-        conn = get_db()
-        conn.execute(
-            """
-            UPDATE teams
-            SET current_level = 1,
-                status = 'playing'
-            WHERE team_id = ?
-            """,
-            (g.team["team_id"],),
-        )
-        conn.commit()
-        conn.close()
+        set_team_level(g.team["team_id"], 1)
 
     return jsonify({
         "ok": True,
         "next": url_for("level_view", level_num=1),
     })
+
+
+# =========================================================
+# LEVEL 2 DECOY ERROR & PENALTY ROUTE
+# =========================================================
+@app.route("/error")
+@require_team
+def fake_error():
+    state = get_event_state()
+    gate = _gate_or_none(g.team, state)
+    if gate:
+        return gate
+
+    return render_template("error.html", team=g.team)
+
+
+@app.route("/error/penalty")
+@require_team
+def error_penalty():
+    """Resets team back to Level 0 (DO NOT CLICK HERE trap)."""
+    set_team_level(g.team["team_id"], 0)
+    return redirect(url_for("level0"))
 
 
 # =========================================================
@@ -460,9 +476,56 @@ def level_view(level_num):
     if level_num > g.team["current_level"]:
         return redirect(_route_for_level(g.team["current_level"], g.team))
 
+    # Level 2 decoy page handler
+    if level_num == 2:
+        return render_template(
+            "levels/level2.html",
+            team=g.team,
+            paused=state["status"] == EVENT_PAUSED,
+            frozen=bool(g.team["frozen"]),
+            ended=state["status"] == EVENT_ENDED,
+        )
+
     template = f"levels/level{level_num}.html"
     return render_template(
         template,
+        team=g.team,
+        paused=state["status"] == EVENT_PAUSED,
+        frozen=bool(g.team["frozen"]),
+        ended=state["status"] == EVENT_ENDED,
+    )
+
+
+# Specific Level 2 filename routes
+@app.route("/level/2/clues-are-not-here.html")
+@require_team
+def level2_decoy():
+    state = get_event_state()
+    gate = _gate_or_none(g.team, state)
+    if gate:
+        return gate
+    if g.team["current_level"] < 2:
+        return redirect(_route_for_level(g.team["current_level"], g.team))
+    return render_template(
+        "levels/level2.html",
+        team=g.team,
+        paused=state["status"] == EVENT_PAUSED,
+        frozen=bool(g.team["frozen"]),
+        ended=state["status"] == EVENT_ENDED,
+    )
+
+
+@app.route("/level/2/clues-are-here.html")
+@require_team
+def level2_real():
+    state = get_event_state()
+    gate = _gate_or_none(g.team, state)
+    if gate:
+        return gate
+    if g.team["current_level"] < 2:
+        return redirect(_route_for_level(g.team["current_level"], g.team))
+    return render_template(
+        "levels/level2_real.html",
         team=g.team,
         paused=state["status"] == EVENT_PAUSED,
         frozen=bool(g.team["frozen"]),
@@ -485,14 +548,12 @@ def level_answer(level_num, answer):
         return render_template("levels/not_found.html"), 404
 
     if check_level_answer(level_num, answer):
-        conn = get_db()
         next_level = level_num + 1
-        conn.execute(
-            "UPDATE teams SET current_level = ? WHERE team_id = ?",
-            (next_level, g.team["team_id"]),
-        )
-        conn.commit()
-        conn.close()
+        set_team_level(g.team["team_id"], next_level)
+
+        # Level 1 completion mechanic: sends player to /error as per Blueprint!
+        if level_num == 1:
+            return redirect(url_for("fake_error"))
 
         if next_level == TOTAL_LEVELS:
             return redirect(url_for("boss_view"))
@@ -523,6 +584,36 @@ def verify_level_step(level_num):
 
     correct = check_step_answer(level_num, step_id, raw_answer)
     return jsonify({"ok": correct})
+
+
+# =========================================================
+# LEVEL 5 — SEQUENCE VERIFICATION
+# =========================================================
+@app.route("/level/5/verify-sequence", methods=["POST"])
+@require_team
+def verify_level5_sequence():
+    state = get_event_state()
+    if state["status"] != EVENT_RUNNING:
+        return jsonify({"ok": False, "reason": "event_not_running"}), 403
+
+    if g.team["frozen"]:
+        return jsonify({"ok": False, "reason": "frozen"}), 403
+
+    if g.team["current_level"] != 5:
+        return jsonify({"ok": False, "reason": "wrong_level"}), 403
+
+    data = request.get_json(silent=True) or {}
+    sequence = data.get("sequence", [])
+
+    if check_level5_sequence(sequence):
+        # Unlocks Level 6 (Final Boss)
+        set_team_level(g.team["team_id"], TOTAL_LEVELS)
+        return jsonify({
+            "ok": True,
+            "redirect": url_for("boss_view")
+        })
+
+    return jsonify({"ok": False, "reason": "sequence_mismatch"})
 
 
 # =========================================================
@@ -561,10 +652,11 @@ def boss_verify():
     if g.team["current_level"] != TOTAL_LEVELS:
         return jsonify({"ok": False, "reason": "wrong_level"}), 403
 
-    data = request.get_json(silent=True) or {}
-    raw_answer = data.get("answer", "")
+    submitted = request.get_json(silent=True) or {}
 
-    if check_boss_answer(raw_answer):
+    # Verify all 4 credentials simultaneously
+    if check_boss_all_answers(submitted):
+        # Genuine victory!
         conn = get_db()
         conn.execute(
             """
@@ -578,13 +670,34 @@ def boss_verify():
         )
         conn.commit()
         conn.close()
-        return jsonify({"ok": True, "redirect": url_for("victory")})
+        return jsonify({
+            "ok": True,
+            "redirect": url_for("victory")
+        })
 
-    return jsonify({"ok": False, "reason": "incorrect"})
+    # Incorrect payload -> redirected to Fake Victory trap screen!
+    return jsonify({
+        "ok": False,
+        "redirect": url_for("fake_victory")
+    })
 
 
 # =========================================================
-# VICTORY
+# FAKE VICTORY SCREEN (THE REPELLING BUTTON TRAP)
+# =========================================================
+@app.route("/fake-victory")
+@require_team
+def fake_victory():
+    state = get_event_state()
+    gate = _gate_or_none(g.team, state)
+    if gate:
+        return gate
+
+    return render_template("fake_victory.html", team=g.team)
+
+
+# =========================================================
+# GENUINE VICTORY SCREEN
 # =========================================================
 @app.route("/victory")
 @require_team

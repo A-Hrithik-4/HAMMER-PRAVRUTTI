@@ -1,24 +1,142 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>System Error</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
-</head>
-<body>
-  <div id="animated-bg"></div>
-  <main>
-    <div style="max-width: 480px; margin: 120px auto 0;" class="text-center">
-      <div class="badge frozen">SYSTEM ERROR</div>
-      <h1 class="mt-16" style="font-size: 24px; font-family: var(--font-heading); color: var(--text-white);">
-        SOMETHING WENT WRONG
-      </h1>
-      <p class="mt-8" style="color: var(--text-secondary);">
-        An unexpected error occurred. Command has been notified.
-      </p>
-      <a href="/" class="btn btn-primary mt-32" style="display:inline-flex;">RETURN TO BASE</a>
+{% extends "base.html" %}
+{% block title %}502 Bad Gateway — Critical Security Exception{% endblock %}
+
+{% block extra_css %}
+<style>
+  .fake-error-container {
+    max-width: 680px;
+    margin: 60px auto 0;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fake-error-card {
+    background: rgba(18, 12, 14, 0.95);
+    border: 1px solid rgba(255, 59, 48, 0.5);
+    border-radius: var(--radius-card);
+    padding: 40px 32px;
+    box-shadow: 0 0 40px rgba(255, 59, 48, 0.2);
+  }
+
+  .error-code-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-code);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--danger);
+    background: rgba(255, 59, 48, 0.12);
+    border: 1px solid rgba(255, 59, 48, 0.35);
+    padding: 6px 14px;
+    border-radius: 99px;
+  }
+
+  .error-heading {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-white);
+    letter-spacing: -0.02em;
+  }
+
+  .error-desc {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 12px auto 0;
+  }
+
+  .telemetry-dump {
+    background: rgba(5, 5, 8, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-input);
+    padding: 16px;
+    text-align: left;
+    font-family: var(--font-code);
+    font-size: 12px;
+    color: #f87171;
+    margin: 24px 0;
+  }
+
+  .error-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-penalty {
+    background: rgba(255, 59, 48, 0.2);
+    border: 1px solid var(--danger);
+    color: #ff8882;
+  }
+
+  .btn-penalty:hover {
+    background: var(--danger);
+    color: #fff;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="fake-error-container" id="error-screen">
+  <div class="error-code-badge">
+    <i data-lucide="alert-triangle"></i> HTTP 502 // BAD GATEWAY HOST UNREACHABLE
+  </div>
+
+  <div class="card fake-error-card mt-24">
+    <h1 class="error-heading mt-8">SYSTEM INTEGRITY FAILURE</h1>
+    <p class="error-desc">
+      A critical thread segmentation fault occurred at memory pointer <code>0x00FF81A</code>. The requested level route was terminated by the mainframe gateway.
+    </p>
+
+    <div class="telemetry-dump">
+      &gt; STACK_TRACE: CORE_DUMP_CORRUPTED<br>
+      &gt; GATEWAY_STATUS: 502_BAD_GATEWAY<br>
+      &gt; HINT_REGISTER: URL_INPUT_DEVIATION_DETECTED<br>
+      &gt; EXCEPTION: NO_SUCH_RESOURCE_MAPPED_AT_CURRENT_ENDPOINT
     </div>
-  </main>
-</body>
-</html>
+
+    <div class="error-buttons">
+      <button type="button" id="btn-do-not-click" class="btn btn-penalty">
+        <i data-lucide="skull"></i> DO NOT CLICK HERE
+      </button>
+
+      <button type="button" id="btn-rotate-screen" class="btn btn-secondary">
+        <i data-lucide="rotate-cw"></i> ROTATE
+      </button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const screen = document.getElementById("error-screen");
+    const penaltyBtn = document.getElementById("btn-do-not-click");
+    const rotateBtn = document.getElementById("btn-rotate-screen");
+
+    let currentRotation = 0;
+
+    // DO NOT CLICK HERE -> Sends participants back to Level 0!
+    if (penaltyBtn) {
+      penaltyBtn.addEventListener("click", () => {
+        alert("SECURITY WARNING:\n\nYou were explicitly warned: DO NOT CLICK HERE.\n\nDemoting authorization back to Level 0.");
+        window.location.href = "/error/penalty";
+      });
+    }
+
+    // ROTATE -> Changes page orientation (180deg or random angles)
+    if (rotateBtn && screen) {
+      rotateBtn.addEventListener("click", () => {
+        const angles = [180, 90, 270, 180, 360];
+        const nextAngle = angles[Math.floor(Math.random() * angles.length)];
+        currentRotation = (currentRotation + nextAngle) % 360;
+        screen.style.transform = `rotate(${currentRotation}deg)`;
+      });
+    }
+  });
+</script>
+{% endblock %}

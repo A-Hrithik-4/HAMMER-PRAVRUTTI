@@ -1,164 +1,199 @@
 {% extends "base.html" %}
-
-{% block title %}Level 4 — The Website Lies{% endblock %}
+{% block title %}Level 4 — The Distortion Protocol{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level4.css') }}">
 {% endblock %}
 
-{% block header %}{% endblock %}
-
 {% block content %}
-<div class="scanline-overlay" aria-hidden="true"></div>
-<div class="matrix-bg" aria-hidden="true">
-  <div class="matrix-column col-fast">01101001 01101110 01110011 01110000 01100101 01100011 01110011</div>
-  <div class="matrix-column col-mid">0x41 0x52 0x52 0x41 0x59 0x20 0x4f 0x56 0x45 0x52 0x46 0x4c 0x4f 0x57</div>
-  <div class="matrix-column col-slow">SYSTEM_ROOT_ACCESS_GRANTED_PROCEED_WITH_CAUTION_0x99</div>
-  <div class="matrix-column col-fast">01000011 01011001 01001110 01000101 01010010 01000111 01010011</div>
-  <div class="matrix-column col-mid">0x52494748545f434c49434b5f544f5f425950415353</div>
-  <div class="matrix-column col-fast">10101010 11001100 11110000 00001111 01010101</div>
-  <div class="matrix-column col-slow">KERNEL_PANIC_0x00F1_MEMORY_CORRUPTED</div>
-  <div class="matrix-column col-fast">0xDEADBEEF 0xCAFEBABE 0x8840192A</div>
-  <div class="matrix-column col-mid">11010011 00101101 10101111 01010101 00001111</div>
-  <div class="matrix-column col-fast">0x53 0x45 0x43 0x55 0x52 0x49 0x54 0x59 0x5f 0x4f 0x56 0x52 0x44</div>
-  <div class="matrix-column col-slow">OVERFLOW_DETECTED_MEM_LOC_0x7FFF89</div>
-  <div class="matrix-column col-mid">01010011 01011001 01010011 01010100 01000101 01001101</div>
-  <div class="matrix-column col-fast">0x00FF11 0x223344 0x556677 0x8899AA</div>
-  <div class="matrix-column col-slow">DEBUG_TRACE_STACK_INIT_COMPLETE</div>
-  <div class="matrix-column col-fast">10010011 11001101 01010101 11110000</div>
-</div>
-
 <div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
   <div class="state-icon">EVENT PAUSED</div>
   <h2>Hold your position, Analyst.</h2>
+  <p>Command has paused the mission. Play will resume shortly.</p>
 </div>
 
 <div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
   <div class="state-icon">TERMINAL FROZEN</div>
   <h2>Your terminal has been frozen</h2>
+  <p>Contact Command for reactivation.</p>
 </div>
 
-<div id="ctx-sys-node">
-  <div class="sys-item" data-act="del"><i data-lucide="trash-2"></i> Delete IPL — Problem Solved</div>
-  <div class="sys-item" data-act="call"><i data-lucide="phone"></i> Call Jay Shah — Ask for a Hint</div>
-  <div class="sys-item" data-act="quit"><i data-lucide="flag"></i> Mummy <span class="big-emoji">😭😭</span> I wanna go home</div>
-  <div class="sys-item" data-act="exec"><i data-lucide="shield-check"></i> Break the System Loop</div>
-</div>
-
-<div id="stage-rotated" class="noise-stage entire-page-rotated">
-  <div class="hacker-alert-bar cyber-border-green mt-16">
-    <span class="blink-text">[SYSTEM_ERROR]</span> PROGRESSION LOCKED // AUTHORIZATION REQUIRED —
-    IDENTIFY &amp; ACTIVATE
-    <button type="button" data-sys-trg="0x01" class="st-trg" aria-label="System Node"> BUTTON</button>
-    TO OVERRIDE
+<div class="level4-container">
+  <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
+    <i data-lucide="radio"></i> LEVEL 04 // THE DISTORTION PROTOCOL
   </div>
 
-  <div class="system-grid-noise mt-16">
-    <div class="noise-card cyber-border">
-      <div class="noise-title" style="display:flex; justify-content:space-between; align-items:center;">
-        <span><i data-lucide="radio"></i> MORSE CODE BUS [SIGNAL_LOG]</span>
-        <button type="button" id="m-chart-btn" class="morse-chart-trigger">[MORSE_KEY_CHART]</button>
-      </div>
-      <div class="noise-code" style="letter-spacing:1px;">
-        CHANNEL: FREQ_108.4MHZ | ENCODING: CW<br><br>
-        <span style="display: inline-block; transform: rotate(180deg);">
-           -.-. .-.. .. -.-. -.- / - .... . / .-. .. --. .... - / .-- .- -.--
-        </span>
-
-
-<br><br>
-PAYLOAD: SIGNAL_TRANSMISSION_RECORDED
-      </div>
-    </div>
-
-    <div class="noise-card cyber-border">
-      <div class="noise-title"><i data-lucide="wifi-off"></i> ENCRYPTION DUMP [AES-256]</div>
-      <div class="noise-code">
-        4a 6f 68 6e 20 44 6f 65 20 4b 65 79 73 0a 41 42<br>
-        43 44 45 46 30 31 32 33 34 35 36 37 38 39 21 40<br>
-        23 24 25 5e 26 2a 28 29 5f 2b 7b 7d 7c 3a 22 3c<br>
-        00 11 22 33 44 55 66 77 88 99 aa bb cc dd ee ff
-      </div>
-    </div>
+  <div class="distortion-status-bar mt-16">
+    <span class="pulse-dot"></span>
+    <span>SATELLITE DOWNLINK: SECURE // ATMOSPHERIC INTERFERENCE DETECTED</span>
+    <button type="button" id="btn-open-braille-chart" class="btn-chart-modal">
+      <i data-lucide="book-open"></i> [BRAILLE_CONVERSION_CHART]
+    </button>
   </div>
 
-  <div class="card terminal-noise-container mt-16 cyber-border-green">
-    <div class="card-title"><i data-lucide="terminal"></i> SYSTEM LOG STREAM — HOST: CYNERGY_TERM_05</div>
-    <div class="noise-log-stream">
-      [0.0012] BOOT: Initializing security subroutines...<br>
-      [0.0045] SECURITY: Protocol override flag detected.<br>
-      [0.0102] NET: Socket created on 127.0.0.1:8080<br>
-      [0.0189] AUTH: Validating security token integrity... FAILED.<br>
-      [0.0231] WARN: Unexpected memory access at location 0x0041F8<br>
-      [0.0410] LOG: Retrying authentication handshake (Attempt 1 of 5)...<br>
-      [0.0522] LOG: Retrying authentication handshake (Attempt 2 of 5)...<br>
-      [0.0681] ERROR: Communication timeout with central command.<br>
-      [0.0990] NOTICE: Interface renders corrupted. Secondary trigger armed.<br>
-      [0.1011] SYS: Kernel panic averted. Entering fallback diagnostic UI mode...
-    </div>
-  </div>
-
-  <div class="system-grid-noise mt-16">
-    <div class="noise-card cyber-border">
-      <div class="noise-title"><i data-lucide="cpu"></i> CORE TELEMETRY BUS [0x00A1]</div>
-      <div class="noise-code">
-        STATUS: SYSTEM_TRAPPED_IN_LOOP<br>
-        TRY_TRIGGER: [NEXT_EXEC_PTR] -&gt; DISPATCH_SIGNAL()<br>
-        HINT: STANDARD_NAVIGATION_TRAP_ACTIVE<br>
-        STACK_POINTER: 0x7FFF891A &nbsp; FLAGS: [DECOY_READY]
-      </div>
+  <!-- Main Telemetry Terminal Card -->
+  <div class="card level4-card mt-24">
+    <div class="card-tag-split">
+      <span class="card-tag">[ TRANSMISSION_LOG: CH_04_BRAILLE ]</span>
+      <span class="signal-noise-tag"><i data-lucide="activity"></i> SIGNAL_CORRUPTION: 43.8%</span>
     </div>
 
-    <div class="noise-card cyber-border">
-      <div class="noise-title"><i data-lucide="shield-alert"></i> CONTROL SUBROUTINE</div>
-      <div class="noise-code">
-        STATUS: PENDING_USER_INPUT<br>
-        SYSTEM_CHECK: READY<br>
-        NEXT EXECUTION POINTER: [LOCKED]<br>
-        STANDARD OVERRIDE PATH: [REJECTED]<br>
-        CONTEXT MENU BYPASS: TRUE
-      </div>
-    </div>
-  </div>
-</div>
-
-<div id="morse-chart-modal" onclick="if(event.target===this)this.style.display='none';" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:10000; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
-  <div class="card cyber-border-green" style="background:#050f0a; border:1px solid #00ff66; padding:20px; max-width:480px; width:90%; max-height:80vh; overflow-y:auto; box-shadow:0 0 25px rgba(0,255,102,0.25); box-sizing:border-box;">
-    <div class="card-title" style="display:flex; justify-content:space-between; align-items:center; color:#00ff66; margin-bottom:16px; font-size:13px;">
-      <span><i data-lucide="binary"></i> MORSE CODE DICTIONARY (A-Z, 0-9)</span>
-      <button type="button" id="morse-close-btn" style="background:none; border:1px solid #00ff66; color:#00ff66; cursor:pointer; padding:2px 8px; font-size:11px; font-family:monospace;">[X] CLOSE</button>
-    </div>
-    <div style="color:#00e5ff; font-family:monospace; font-size:11px; margin-bottom:8px; font-weight:bold;">[LETTERS A - Z]</div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(65px,1fr)); gap:6px; font-family:monospace; font-size:11px; color:#00ff66; margin-bottom:16px;">
-      <div>A &nbsp;.-</div><div>B &nbsp;-...</div><div>C &nbsp;-.-.</div><div>D &nbsp;-..</div><div>E &nbsp;.</div><div>F &nbsp;..-.</div><div>G &nbsp;--.</div><div>H &nbsp;....</div><div>I &nbsp;..</div><div>J &nbsp;.---</div><div>K &nbsp;-.-</div><div>L &nbsp;.-..</div><div>M &nbsp;--</div><div>N &nbsp;-.</div><div>O &nbsp;---</div><div>P &nbsp;.--.</div><div>Q &nbsp;--.-</div><div>R &nbsp;.-.</div><div>S &nbsp;...</div><div>T &nbsp;-</div><div>U &nbsp;..-</div><div>V &nbsp;...-</div><div>W &nbsp;.--</div><div>X &nbsp;-..-</div><div>Y &nbsp;-.--</div><div>Z &nbsp;--..</div>
-    </div>
-    <div style="color:#00e5ff; font-family:monospace; font-size:11px; margin-bottom:8px; font-weight:bold;">[NUMBERS 0 - 9]</div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:6px; font-family:monospace; font-size:11px; color:#00ff66;">
-      <div>0 &nbsp;-----</div><div>1 &nbsp;.----</div><div>2 &nbsp;..---</div><div>3 &nbsp;...--</div><div>4 &nbsp;....-</div><div>5 &nbsp;.....</div><div>6 &nbsp;-....</div><div>7 &nbsp;--...</div><div>8 &nbsp;---..</div><div>9 &nbsp;----.</div>
-    </div>
-  </div>
-</div>
-
-<div id="stage-brief" style="display:none; max-width:640px; margin:20px auto 0; text-align:center;">
-  <div class="badge playing" style="margin:0 auto; display:inline-flex; align-items:center; justify-content:center;">
-    <i data-lucide="terminal"></i> LEVEL 5 — THE WEBSITE LIES
-  </div>
-  <div class="terminal mt-16" id="terminal-output"></div>
-  <div id="challenge-block" class="card mt-24" style="display:none; text-align:center;">
-    <div class="card-title" style="display:flex; justify-content:center; align-items:center; text-align:center; width:100%; margin:0 auto;">
-      Challenge
-    </div>
-    <p style="color:var(--text-white); font-size:15px; line-height:1.8; text-align:center; margin:16px auto;">
-      40 overs. 240 deliveries. The cycle should have terminated.<br>
-      Instead, 12 more deliveries surfaced — Dubai, loop refused to end.<br>
-      252 deliveries and it looped again !
-      <strong style="color:#00ff66; display:block; margin-top:10px;">
-        The two rivals hold your key.
-      </strong>
+    <h2 class="stream-title mt-16">INCOMING TACTICAL TRANSMISSION</h2>
+    <p class="stream-desc mt-8">
+      A 6-character tactile transmission was intercepted from the franchise telemetry node. Decode the stream using the standard Grade 1 Braille Matrix.
     </p>
+
+    <!-- Visible Corrupted Braille Display (Glitching & Distorted Dots) -->
+    <div class="transmission-arena mt-24">
+      <div class="arena-header">
+        <span>INTERCEPTED BUFFER (VISUAL MATRIX)</span>
+        <span class="stream-label">BUFFER_CORRUPTED</span>
+      </div>
+
+      <div class="braille-cells-row mt-16" id="corrupted-braille-stream">
+        <!-- Corrupted Cell 1 -->
+        <div class="braille-cell corrupted" title="Cell 1">
+          <div class="cell-dots">
+            <span class="dot active glitch"></span><span class="dot"></span>
+            <span class="dot active"></span><span class="dot active glitch"></span>
+            <span class="dot active"></span><span class="dot glitch"></span>
+          </div>
+          <span class="cell-sub">[0x1]</span>
+        </div>
+
+        <!-- Corrupted Cell 2 -->
+        <div class="braille-cell corrupted" title="Cell 2">
+          <div class="cell-dots">
+            <span class="dot active"></span><span class="dot active glitch"></span>
+            <span class="dot"></span><span class="dot active"></span>
+            <span class="dot glitch"></span><span class="dot active"></span>
+          </div>
+          <span class="cell-sub">[0x2]</span>
+        </div>
+
+        <!-- Corrupted Cell 3 -->
+        <div class="braille-cell corrupted" title="Cell 3">
+          <div class="cell-dots">
+            <span class="dot"></span><span class="dot active glitch"></span>
+            <span class="dot active"></span><span class="dot active"></span>
+            <span class="dot active"></span><span class="dot"></span>
+          </div>
+          <span class="cell-sub">[0x3]</span>
+        </div>
+
+        <!-- Corrupted Cell 4 -->
+        <div class="braille-cell corrupted" title="Cell 4">
+          <div class="cell-dots">
+            <span class="dot active glitch"></span><span class="dot active"></span>
+            <span class="dot active"></span><span class="dot active glitch"></span>
+            <span class="dot"></span><span class="dot active"></span>
+          </div>
+          <span class="cell-sub">[0x4]</span>
+        </div>
+
+        <!-- Corrupted Cell 5 -->
+        <div class="braille-cell corrupted" title="Cell 5">
+          <div class="cell-dots">
+            <span class="dot active"></span><span class="dot"></span>
+            <span class="dot active glitch"></span><span class="dot active"></span>
+            <span class="dot active"></span><span class="dot active"></span>
+          </div>
+          <span class="cell-sub">[0x5]</span>
+        </div>
+
+        <!-- Corrupted Cell 6 -->
+        <div class="braille-cell corrupted" title="Cell 6">
+          <div class="cell-dots">
+            <span class="dot"></span><span class="dot active"></span>
+            <span class="dot active glitch"></span><span class="dot"></span>
+            <span class="dot active"></span><span class="dot active glitch"></span>
+          </div>
+          <span class="cell-sub">[0x6]</span>
+        </div>
+      </div>
+
+      <div class="arena-footer mt-16">
+        <span class="warning-text"><i data-lucide="alert-triangle"></i> WARNING: Optical rendering anomalies detected in current viewport layer.</span>
+      </div>
+    </div>
+
+    <!-- URL Navigation / Passkey Form -->
+    <div class="submission-area mt-24">
+      <form id="l4-nav-form" class="l4-nav-form" onsubmit="event.preventDefault();">
+        <label for="l4-passkey-input">DECODED BRAILLE PASSKEY</label>
+        <div class="input-group mt-8">
+          <input type="text" id="l4-passkey-input" class="input" placeholder="Enter translated passkey..." autocomplete="off" required>
+          <button type="submit" id="l4-submit-btn" class="btn btn-primary">
+            <i data-lucide="arrow-right-circle"></i> ADVANCE TO LEVEL 5
+          </button>
+        </div>
+      </form>
+      <div class="target-hint mt-8">
+        Target URL format: <code>/level/4/&lt;passkey&gt;</code>
+      </div>
+    </div>
   </div>
 </div>
 
+<!-- =========================================================================
+     [ENCRYPTED_STREAM_ORIGIN // UNCORRUPTED_SIGNAL_BUFFER]
+     TRANSMISSION_PAYLOAD_RAW: ⠞ ⠗ ⠕ ⠏ ⠓ ⠽
+     DOT_MATRIX:
+     Char 1: [2, 3, 4, 5]            -> ⠞ (T)
+     Char 2: [1, 2, 3, 5]            -> ⠗ (R)
+     Char 3: [1, 3, 5]               -> ⠕ (O)
+     Char 4: [1, 2, 3, 4]            -> ⠏ (P)
+     Char 5: [1, 2, 5]               -> ⠓ (H)
+     Char 6: [1, 3, 4, 5, 6]         -> ⠽ (Y)
+     DECODE USING SUPPLIED BRAILLE REFERENCE MATRIX.
+     ========================================================================= -->
+<div id="clean-braille-buffer" data-raw-braille="⠞ ⠗ ⠕ ⠏ ⠓ ⠽" data-clean-dot-sequence="2345-1235-135-1234-125-13456" data-integrity-status="AUTHENTIC_UNTOUCHED" style="display: none;" aria-hidden="true"></div>
+
+<!-- Braille Conversion Chart Modal -->
+<div id="braille-modal" class="braille-modal-backdrop" style="display: none;">
+  <div class="card braille-modal-card">
+    <div class="modal-header">
+      <div class="modal-title">
+        <i data-lucide="binary"></i> STANDARD ENGLISH BRAILLE DICTIONARY (A - Z)
+      </div>
+      <button type="button" id="btn-close-braille-modal" class="btn-close-modal">[X] CLOSE</button>
+    </div>
+
+    <div class="modal-instructions mt-12">
+      Each Braille cell consists of 6 dot positions: Left column = 1, 2, 3 | Right column = 4, 5, 6.
+    </div>
+
+    <!-- Braille 26-Letter Grid -->
+    <div class="braille-grid mt-16">
+      <div class="b-card"><span class="b-char">⠁</span><span class="b-let">A</span><span class="b-dots">1</span></div>
+      <div class="b-card"><span class="b-char">⠃</span><span class="b-let">B</span><span class="b-dots">1-2</span></div>
+      <div class="b-card"><span class="b-char">⠉</span><span class="b-let">C</span><span class="b-dots">1-4</span></div>
+      <div class="b-card"><span class="b-char">⠙</span><span class="b-let">D</span><span class="b-dots">1-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠑</span><span class="b-let">E</span><span class="b-dots">1-5</span></div>
+      <div class="b-card"><span class="b-char">⠋</span><span class="b-let">F</span><span class="b-dots">1-2-4</span></div>
+      <div class="b-card"><span class="b-char">⠛</span><span class="b-let">G</span><span class="b-dots">1-2-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠓</span><span class="b-let">H</span><span class="b-dots">1-2-5</span></div>
+      <div class="b-card"><span class="b-char">⠊</span><span class="b-let">I</span><span class="b-dots">2-4</span></div>
+      <div class="b-card"><span class="b-char">⠚</span><span class="b-let">J</span><span class="b-dots">2-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠅</span><span class="b-let">K</span><span class="b-dots">1-3</span></div>
+      <div class="b-card"><span class="b-char">⠇</span><span class="b-let">L</span><span class="b-dots">1-2-3</span></div>
+      <div class="b-card"><span class="b-char">⠍</span><span class="b-let">M</span><span class="b-dots">1-3-4</span></div>
+      <div class="b-card"><span class="b-char">⠝</span><span class="b-let">N</span><span class="b-dots">1-3-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠕</span><span class="b-let">O</span><span class="b-dots">1-3-5</span></div>
+      <div class="b-card"><span class="b-char">⠏</span><span class="b-let">P</span><span class="b-dots">1-2-3-4</span></div>
+      <div class="b-card"><span class="b-char">⠟</span><span class="b-let">Q</span><span class="b-dots">1-2-3-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠗</span><span class="b-let">R</span><span class="b-dots">1-2-3-5</span></div>
+      <div class="b-card"><span class="b-char">⠎</span><span class="b-let">S</span><span class="b-dots">2-3-4</span></div>
+      <div class="b-card"><span class="b-char">⠞</span><span class="b-let">T</span><span class="b-dots">2-3-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠥</span><span class="b-let">U</span><span class="b-dots">1-3-6</span></div>
+      <div class="b-card"><span class="b-char">⠧</span><span class="b-let">V</span><span class="b-dots">1-2-3-6</span></div>
+      <div class="b-card"><span class="b-char">⠺</span><span class="b-let">W</span><span class="b-dots">2-4-5-6</span></div>
+      <div class="b-card"><span class="b-char">⠭</span><span class="b-let">X</span><span class="b-dots">1-3-4-6</span></div>
+      <div class="b-card"><span class="b-char">⠽</span><span class="b-let">Y</span><span class="b-dots">1-3-4-5-6</span></div>
+      <div class="b-card"><span class="b-char">⠵</span><span class="b-let">Z</span><span class="b-dots">1-3-5-6</span></div>
+    </div>
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
