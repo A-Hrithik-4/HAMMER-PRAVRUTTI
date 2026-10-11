@@ -32,27 +32,25 @@
     <!-- Stationary Underneath Question Layer -->
     <div class="hidden-riddle-layer" id="riddle-layer">
       <div class="riddle-badge">[ INTERCEPTED RIDDLE // RECORD 0x01 ]</div>
-      <h3 class="riddle-question mt-16">
+      <h3 class="riddle-question mt-20">
         Jacques Kallis and Eoin Morgan were the only two overseas players in the Playing XI of a particular IPL match, setting a unique record. Which franchise did they represent?
       </h3>
-      <div class="riddle-footer mt-20">
+      <div class="riddle-footer mt-24">
         <span class="url-hint">
           <i data-lucide="globe"></i> Enter your answer directly in the address bar: <code>/level/1/your_answer</code>
         </span>
       </div>
     </div>
 
-    <!-- Draggable 16:9 Player Photo Overlay -->
-    <div class="draggable-overlay" id="drag-overlay" title="Drag me away">
-      <div class="drag-handle-bar">
-        <span class="drag-dot"></span>
-        <span class="drag-dot"></span>
-        <span class="drag-dot"></span>
-        <span class="drag-label">[ DRAG PHOTO TO REVEAL THE HIDDEN QUESTION ]</span>
+    <!-- Draggable 16:9 Player Photo Overlay (Appears as standard static card) -->
+    <div class="draggable-overlay" id="drag-overlay">
+      <div class="photo-card-header">
+        <span class="photo-badge">[ TACTICAL ARCHIVE // MATCH RECORD 0x01 ]</span>
+        <span class="pulse-dot"></span>
       </div>
-      <div class="player-photo-wrapper">
-        <img id="player-img" class="player-photo-16-9" src="{{ url_for('static', filename='images/level1_players.jpg') }}" alt="Jacques Kallis and Eoin Morgan">
-        <div class="photo-overlay-caption">TACTICAL ARCHIVE // OVERSEAS DUO RECORD</div>
+      <div class="player-photo-wrapper mt-12">
+        <img id="player-img" class="player-photo-16-9" src="{{ url_for('static', filename='images/level1_players.jpg') }}" alt="Overseas Duo Record">
+        <div class="photo-overlay-caption mt-8">OVERSEAS PLAYING XI // CLASSIFIED INTEL</div>
       </div>
     </div>
   </div>
