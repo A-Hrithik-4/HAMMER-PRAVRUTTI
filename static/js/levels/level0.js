@@ -33,18 +33,21 @@ const RESPONSES = {
     `,
   },
   d: {
-    type: "info",
-    title: "Correct Instinct",
-    body: `
-      <div style="text-align: left; padding: 4px 8px; line-height: 1.6; color: #cbd5e1; font-size: 14px;">
-        <p style="font-weight: 600; color: #fff; margin-bottom: 10px;">Glad you remembered my name, Hrithik. 😂😂</p>
-        <p style="margin-bottom: 8px;">Pay attention.</p>
-        <p style="margin-bottom: 8px;">Sometimes the obvious-looking thing is just a distraction.</p>
-        <p style="margin-bottom: 8px;">And sometimes, the ordinary-looking thing is exactly what you're looking for.</p>
-        <p style="color: #00ff66; font-weight: 700; margin-top: 10px;">Stay alert.</p>
-      </div>
-    `,
-  },
+  type: "info",
+  title: "Prime Minister 🫡",
+  body: `
+    <div style="text-align:center;line-height:1.7;color:#cbd5e1;font-size:14px;">
+      Your vote is recorded. Your cabinet position is under review. 💀
+
+      <p>Unfortunately, the Election Commission has left the chat.</p>
+      <p>Rule #1: Not everything deserves your attention.</p>
+      <p>Rule #2: Sometimes, the obvious is a distraction.</p>
+      <p style="color:#00ff66;font-weight:800;">
+        Stay alert, future analyst. Your PM has important business to attend to. 🫡
+      </p>
+    </div>
+  `,
+},
 };
 
 let tvkAudio = null;

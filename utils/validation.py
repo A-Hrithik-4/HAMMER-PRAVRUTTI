@@ -11,7 +11,7 @@ import re
 TOTAL_LEVELS = 6
 
 LEVEL_ROUTES = {
-    1: "29",               # Level 1: Rinku Singh runs needed
+    1: "kkr",              # Level 1: Kallis & Morgan overseas duo -> KKR
     2: "yusuf_pathan",     # Level 2: First player dismissed obstructing the field
     3: "champion",         # Level 3: Selection Caesar Cipher (-8 from KPIUXQWV)
     4: "trophy",           # Level 4: Braille Distortion Protocol
@@ -49,9 +49,8 @@ def check_level_answer(level: int, raw_answer: str) -> bool:
     if expected is None:
         return False
     norm = normalize_answer(raw_answer)
-    # Support alternate forms like 29 or 29_runs for level 1
     if level == 1:
-        return norm in ("29", "29_runs")
+        return norm in ("kkr", "kolkata_knight_riders", "kolkata_knight_rider")
     return norm == expected
 
 

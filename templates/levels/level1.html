@@ -25,48 +25,36 @@
 
   <div class="instruction-banner mt-16">
     <i data-lucide="terminal"></i>
-    <span>The player holds the key to the next level. Your answer must be entered in the URL.</span>
+    <span>The players hold the key to the next level. Your answer must be entered directly in the browser address bar URL.</span>
   </div>
 
   <div class="card level1-stage mt-24">
     <!-- Stationary Underneath Question Layer -->
     <div class="hidden-riddle-layer" id="riddle-layer">
-      <div class="riddle-badge">[ INTERCEPTED RIDDLE // IPL QUIZ 0x12 ]</div>
+      <div class="riddle-badge">[ INTERCEPTED RIDDLE // RECORD 0x01 ]</div>
       <h3 class="riddle-question mt-16">
-        When Rinku Singh hit five consecutive sixes against Gujarat Titans in 2023, how many runs did KKR need at the start of the final over?
+        Jacques Kallis and Eoin Morgan were the only two overseas players in the Playing XI of a particular IPL match, setting a unique record. Which franchise did they represent?
       </h3>
-      <div class="riddle-footer mt-16">
-        <span class="url-hint">Target URL format: <code>/level/1/&lt;your_answer&gt;</code></span>
+      <div class="riddle-footer mt-20">
+        <span class="url-hint">
+          <i data-lucide="globe"></i> Enter your answer directly in the address bar: <code>/level/1/your_answer</code>
+        </span>
       </div>
     </div>
 
-    <!-- Draggable Player Photo Overlay -->
+    <!-- Draggable 16:9 Player Photo Overlay -->
     <div class="draggable-overlay" id="drag-overlay" title="Drag me away">
       <div class="drag-handle-bar">
         <span class="drag-dot"></span>
         <span class="drag-dot"></span>
         <span class="drag-dot"></span>
-        <span class="drag-label">[ DRAG PLAYER LAYER TO EXPOSE UNDERLYING BUFFER ]</span>
+        <span class="drag-label">[ DRAG PHOTO TO REVEAL THE HIDDEN QUESTION ]</span>
       </div>
       <div class="player-photo-wrapper">
-        <img id="player-img" class="player-photo-placeholder" src="" alt="Mystery Player Photo">
-        <div class="photo-overlay-caption">CRICKET INTEL ARCHIVE // RESTRICTED ACCESS</div>
+        <img id="player-img" class="player-photo-16-9" src="{{ url_for('static', filename='images/level1_players.jpg') }}" alt="Jacques Kallis and Eoin Morgan">
+        <div class="photo-overlay-caption">TACTICAL ARCHIVE // OVERSEAS DUO RECORD</div>
       </div>
     </div>
-  </div>
-
-  <!-- Auxiliary URL Input Helper -->
-  <div class="url-navigator-card card mt-24">
-    <form id="url-nav-form" class="url-nav-form" onsubmit="event.preventDefault();">
-      <label for="url-path-input">BROWSER ADDRESS BAR NAVIGATOR</label>
-      <div class="url-input-group mt-8">
-        <span class="url-prefix">/level/1/</span>
-        <input type="text" id="url-path-input" class="input url-input" placeholder="enter_answer" autocomplete="off">
-        <button type="submit" id="url-nav-btn" class="btn btn-primary">
-          <i data-lucide="arrow-right"></i> GO TO URL
-        </button>
-      </div>
-    </form>
   </div>
 </div>
 {% endblock %}
