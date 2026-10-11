@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level 3 — System Authentication{% endblock %}
+{% block title %}Level 3 — Data Interception{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level3.css') }}">
@@ -9,48 +9,51 @@
 <div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
   <div class="state-icon">EVENT PAUSED</div>
   <h2>Hold your position, Analyst.</h2>
+  <p>Command has paused the mission. Play will resume shortly.</p>
 </div>
+
 <div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
   <div class="state-icon">TERMINAL FROZEN</div>
   <h2>Your terminal has been frozen</h2>
+  <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level3-wrapper">
-  <div class="badge playing text-center"><i data-lucide="lock"></i> LEVEL 3 — SYSTEM AUTHENTICATION</div>
+<div class="level-container">
+  <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
+    <i data-lucide="binary"></i> LEVEL 03 // DATA INTERCEPTION
+  </div>
 
-  <!-- SIDE-BY-SIDE GRID CONTAINER -->
-  <div class="level3-grid mt-24">
-    
-    <!-- LEFT CARD: SECURITY PASSCODE -->
-    <div class="card level3-card" id="passcode-card">
-      <div class="card-title text-center">Security Passcode</div>
-      <p class="card-hint text-center">
-        Engineering or Neet !<br>The skeleton plays an important role.
-        <br>
-        <span class="source-hint">Source : 84</span>
-      </p>
-      <div class="field">
-        <input class="input level3-input text-center" id="passcode-input" placeholder="SECURITY PASSCODE" autocomplete="off">
+  <div class="card level-card mt-24">
+    <div class="level-header-tag">[ CHALLENGE_MODULE: 0x03 ]</div>
+    <h2 class="level-title mt-16">LEVEL 3 CHALLENGE</h2>
+    <p class="level-description mt-8">
+      Awaiting challenge details from Command.
+    </p>
+
+    <!-- Challenge Workspace -->
+    <div class="challenge-workspace mt-24">
+      <div class="intel-box">
+        <p class="intel-text">&gt; SECURE CHANNEL ESTABLISHED.</p>
+        <p class="intel-text">&gt; CHALLENGE DATA PENDING INGESTION.</p>
       </div>
-      <button class="btn btn-primary btn-block mt-16 level3-btn" id="unlock-btn">
-        <i data-lucide="unlock"></i> UNLOCK DOSSIER
-      </button>
-    </div>
 
-    <!-- RIGHT CARD: BLURRED DOSSIER (UNBLURS ON PASSCODE) -->
-    <div class="card level3-card dossier-card locked-card" id="dossier-card">
-      <div class="lock-overlay" id="dossier-lock-overlay">
-        <!-- PASSCODE : 18_MAY_2016 -->
-        <i data-lucide="shield-alert" class="lock-icon"></i>
-        <span>ENCRYPTED DOSSIER</span>
+      <!-- Submission / Input Placeholder -->
+      <div class="submission-box mt-24">
+        <form id="level-submit-form" class="submit-form" onsubmit="event.preventDefault();">
+          <div class="field">
+            <label for="answer-input">ENTER CLEARANCE / ANSWER</label>
+            <div class="input-group">
+              <input type="text" id="answer-input" class="input" placeholder="Enter answer..." autocomplete="off">
+              <button type="submit" id="submit-btn" class="btn btn-primary">
+                <i data-lucide="check"></i> SUBMIT
+              </button>
+            </div>
+          </div>
+        </form>
       </div>
-      
-      <div class="dossier-content" id="dossier-content"></div>
     </div>
-
   </div>
 </div>
-
 {% endblock %}
 
 {% block extra_js %}

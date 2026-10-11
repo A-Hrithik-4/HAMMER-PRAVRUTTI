@@ -1,114 +1,8 @@
 {% extends "base.html" %}
-{% block title %}Level 0 — Stay Alert{% endblock %}
+{% block title %}Level 0 — Analyst Verification{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level1.css') }}">
-<style>
-  /* --------------------------------------------------------------------------
-     Level 0 Orientation Container & Option Buttons
-     -------------------------------------------------------------------------- */
-  .orientation-container {
-    max-width: 640px;
-    margin: 40px auto 0;
-    text-align: center;
-  }
-
-  .level0-card {
-    background: rgba(13, 20, 36, 0.85);
-    border: 1px solid var(--border-bright);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    box-shadow: var(--glass-shadow), inset 0 1px 1px rgba(255, 255, 255, 0.15);
-    border-radius: var(--radius-card);
-    padding: 32px 28px;
-  }
-
-  .intake-title {
-    font-family: var(--font-code);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--primary);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .query-text {
-    color: var(--text-white);
-    font-size: 18px;
-    font-weight: 600;
-    margin: 14px 0 24px;
-    line-height: 1.5;
-  }
-
-  .choice-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-
-  .choice-btn {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 14px;
-    padding: 16px 20px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text-white);
-    background: rgba(5, 10, 20, 0.6);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-input);
-    cursor: pointer;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: all var(--transition-fast);
-    text-align: left;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .choice-btn:hover {
-    border-color: var(--primary);
-    background: rgba(0, 240, 255, 0.08);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 20px var(--primary-glow);
-  }
-
-  .choice-btn:active {
-    transform: translateY(0) scale(0.98);
-  }
-
-  .choice-key {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    background: rgba(0, 240, 255, 0.12);
-    border: 1px solid rgba(0, 240, 255, 0.35);
-    border-radius: 6px;
-    color: var(--primary);
-    font-family: var(--font-code);
-    font-weight: 700;
-    font-size: 12px;
-    flex-shrink: 0;
-    transition: all var(--transition-fast);
-  }
-
-  .choice-btn:hover .choice-key {
-    background: var(--primary);
-    color: #030712;
-    border-color: var(--primary);
-    box-shadow: 0 0 10px var(--primary-glow);
-  }
-
-  @media (max-width: 520px) {
-    .choice-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level0.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -124,37 +18,31 @@
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="orientation-container">
+<div class="level-container">
   <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="shield-alert"></i> LEVEL 00 // ANALYST VERIFICATION
+    <i data-lucide="shield-alert"></i> LEVEL 00 // ANALYST ORIENTATION
   </div>
 
-  <div class="level0-card mt-24">
-    <div class="intake-title">
-      [ INTAKE_QUERY: 0x00 ]
-    </div>
+  <div class="card level-card mt-24 text-center">
+    <div class="level-header-tag">[ INTAKE_PROTOCOL: 0x00 ]</div>
     
-    <p class="query-text">
-      Who should become the next Prime Minister of India?
+    <h2 class="level-title mt-16">SYSTEM INITIALIZATION</h2>
+    <p class="level-description mt-8">
+      Awaiting mission briefing parameters from Command.
     </p>
 
-    <div class="choice-grid">
-      <button class="choice-btn" data-choice="a">
-        <span class="choice-key">A</span>
-        <span>Narendra Modi</span>
-      </button>
-      <button class="choice-btn" data-choice="b">
-        <span class="choice-key">B</span>
-        <span>Thalapathy Vijay</span>
-      </button>
-      <button class="choice-btn" data-choice="c">
-        <span class="choice-key">C</span>
-        <span>Virat Kohli</span>
-      </button>
-      <button class="choice-btn" data-choice="d">
-        <span class="choice-key">D</span>
-        <span>Hrithik</span>
-      </button>
+    <!-- Placeholder challenge container for Level 0 -->
+    <div class="challenge-area mt-24">
+      <div class="terminal-box">
+        <p class="terminal-line">&gt; SYSTEM BOOT: OK</p>
+        <p class="terminal-line">&gt; AWAITING INTAKE CHALLENGE DATA...</p>
+      </div>
+
+      <div class="actions-area mt-24">
+        <button id="btn-begin-mission" class="btn btn-primary" type="button">
+          <i data-lucide="play"></i> BEGIN MISSION
+        </button>
+      </div>
     </div>
   </div>
 </div>

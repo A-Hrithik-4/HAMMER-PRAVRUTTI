@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Final Boss — Mainframe Core Override{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/boss.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
+  <div class="state-icon">EVENT PAUSED</div>
+  <h2>Hold your position, Analyst.</h2>
+  <p>Command has paused the mission. Play will resume shortly.</p>
+</div>
+
+<div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
+  <div class="state-icon">TERMINAL FROZEN</div>
+  <h2>Your terminal has been frozen</h2>
+  <p>Contact Command for reactivation.</p>
+</div>
+
+<div class="boss-container">
+  <div class="badge danger" style="margin: 0 auto; display: inline-flex;">
+    <i data-lucide="skull"></i> FINAL BOSS // MAINFRAME OVERRIDE
+  </div>
+
+  <div class="card boss-card mt-24">
+    <div class="boss-header-tag">[ SYSTEM_CORE_LEVEL: FINAL_BOSS ]</div>
+    <h1 class="boss-title mt-16">CENTRAL MAINFRAME ENCOUNTER</h1>
+    <p class="boss-description mt-8">
+      The final defense perimeter before total system clearance. Awaiting Final Boss scenario parameters from Command.
+    </p>
+
+    <!-- Boss Arena Workspace -->
+    <div class="boss-arena mt-24">
+      <div class="boss-status-box">
+        <div class="boss-status-header">
+          <span><i data-lucide="alert-octagon"></i> SECURITY ANOMALY ACTIVE</span>
+          <span class="boss-hp-tag">CORE DEFENSE: 100%</span>
+        </div>
+        <p class="boss-status-msg mt-8">&gt; ACCESS THREAT LEVEL: MAXIMUM</p>
+        <p class="boss-status-msg">&gt; FINAL BOSS PUZZLE DATA PENDING DEPLOYMENT.</p>
+      </div>
+
+      <!-- Boss Verification / Submission Area -->
+      <div class="boss-submission mt-24">
+        <form id="boss-form" class="boss-form" onsubmit="event.preventDefault();">
+          <div class="field">
+            <label for="boss-answer-input">ENTER FINAL BOSS OVERRIDE CODE</label>
+            <div class="input-group">
+              <input type="text" id="boss-answer-input" class="input" placeholder="Enter override code..." autocomplete="off">
+              <button type="submit" id="boss-submit-btn" class="btn btn-danger">
+                <i data-lucide="zap"></i> OVERRIDE SYSTEM
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/levels/boss.js') }}"></script>
+{% endblock %}

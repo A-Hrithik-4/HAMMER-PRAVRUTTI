@@ -105,9 +105,12 @@ function getTeamStatusLabel(team) {
 
 function rowHtml(team) {
   const level =
-    Number(team.current_level) >= 8
+    team.level_label ||
+    (Number(team.current_level) >= 7
       ? "Finished"
-      : `Level ${team.current_level}`;
+      : Number(team.current_level) === 6
+      ? "Final Boss"
+      : `Level ${team.current_level}`);
 
   const statusClass = getTeamStatusClass(team);
   const statusLabel = getTeamStatusLabel(team);

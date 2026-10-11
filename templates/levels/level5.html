@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level  5 — Encrypted Tactical Intercept{% endblock %}
+{% block title %}Level 5 — Quantum Cryptanalysis{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level5.css') }}">
@@ -9,84 +9,49 @@
 <div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
   <div class="state-icon">EVENT PAUSED</div>
   <h2>Hold your position, Analyst.</h2>
+  <p>Command has paused the mission. Play will resume shortly.</p>
 </div>
+
 <div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
   <div class="state-icon">TERMINAL FROZEN</div>
   <h2>Your terminal has been frozen</h2>
+  <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level4-wrapper">
-  <div class="badge playing text-center">
-    <i data-lucide="radio-tower"></i> LEVEL 5 — ENCRYPTED TACTICAL INTERCEPT
+<div class="level-container">
+  <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
+    <i data-lucide="shield-check"></i> LEVEL 05 // QUANTUM CRYPTANALYSIS
   </div>
 
-  <!-- 2x2 GRID LAYOUT (2 TOP, 2 DOWN) -->
-  <div class="level4-grid mt-24">
-    
-    <!-- BLOCK 1 (TOP-LEFT): QUESTION 1 -->
-    <div class="card level4-card" id="q1-card">
-      <div class="intel-tag"><i data-lucide="shield-alert"></i> INTERCEPT Q-01</div>
-      <p class="question-text mt-12">
-            What is the maximum number of overseas players allowed in the playing XI of the Indian Team ?
-      </p>
-      <div class="field mt-16">
-        <input class="input level4-input text-center" id="q1-input" placeholder="ENTER NUMBER" autocomplete="off">
-      </div>
-      <button class="btn level4-btn mt-16" id="q1-btn">
-        <i data-lucide="shield-check"></i> VERIFY ANSWER
-      </button>
-    </div>
+  <div class="card level-card mt-24">
+    <div class="level-header-tag">[ CHALLENGE_MODULE: 0x05 ]</div>
+    <h2 class="level-title mt-16">LEVEL 5 CHALLENGE</h2>
+    <p class="level-description mt-8">
+      Awaiting challenge details from Command.
+    </p>
 
-    <!-- BLOCK 2 (TOP-RIGHT): CIPHER 1 (LOCKED UNTIL Q1 VERIFIED) -->
-    <div class="card level4-card cipher-card locked-card" id="cipher-card-1">
-      <div class="lock-overlay" id="lock-overlay-1">
-        <i data-lucide="lock" class="lock-icon"></i>
-        <span>FREQUENCY #1 ENCRYPTED</span>
+    <!-- Challenge Workspace -->
+    <div class="challenge-workspace mt-24">
+      <div class="intel-box">
+        <p class="intel-text">&gt; SECURE CHANNEL ESTABLISHED.</p>
+        <p class="intel-text">&gt; CHALLENGE DATA PENDING INGESTION.</p>
       </div>
 
-      <div class="cipher-content">
-        <div class="card-title text-center">Cipher Frequency #1</div>
-        <div class="frequency-display mt-12" id="freq-display-1">+0</div>
-        
-        <div class="transmission-wrap mt-16" id="trans-wrap-1" style="display: none;">
-          <div class="transmission-label">INTERCEPTED TRANSMISSION</div>
-          <div class="transmission-block mt-8" id="trans-text-1">---</div>
-        </div>
+      <!-- Submission / Input Placeholder -->
+      <div class="submission-box mt-24">
+        <form id="level-submit-form" class="submit-form" onsubmit="event.preventDefault();">
+          <div class="field">
+            <label for="answer-input">ENTER CLEARANCE / ANSWER</label>
+            <div class="input-group">
+              <input type="text" id="answer-input" class="input" placeholder="Enter answer..." autocomplete="off">
+              <button type="submit" id="submit-btn" class="btn btn-primary">
+                <i data-lucide="check"></i> SUBMIT
+              </button>
+            </div>
+          </div>
+        </form>
       </div>
     </div>
-
-    <!-- BLOCK 3 (BOTTOM-LEFT): QUESTION 2 -->
-    <div class="card level4-card" id="q2-card">
-      <div class="intel-tag"><i data-lucide="shield-alert"></i> INTERCEPT Q-02</div>
-      <p class="question-text mt-12">
-        MS Dhoni holds the all-time record for appearing in the most IPL finals as a player. How many finals did he appaer in ?
-      </p>
-      <div class="field mt-16">
-        <input class="input level4-input text-center" id="q2-input" placeholder="ENTER NUMBER" autocomplete="off">
-      </div>
-      <button class="btn level4-btn mt-16" id="q2-btn">
-        <i data-lucide="shield-check"></i> VERIFY ANSWER
-      </button>
-    </div>
-
-    <!-- BLOCK 4 (BOTTOM-RIGHT): CIPHER 2 (LOCKED UNTIL Q2 VERIFIED) -->
-    <div class="card level4-card cipher-card locked-card" id="cipher-card-2">
-      <div class="lock-overlay" id="lock-overlay-2">
-        <i data-lucide="lock" class="lock-icon"></i>
-        <span>FREQUENCY #2 ENCRYPTED</span>
-      </div>
-
-      <div class="cipher-content">
-        <div class="card-title text-center">Cipher Frequency #2</div>
-        <div class="frequency-display mt-12" id="freq-display-2">+0</div>
-        
-        <div class="transmission-wrap mt-16" id="trans-wrap-2" style="display: none;">
-          <div class="transmission-label">INTERCEPTED TRANSMISSION</div>
-          <div class="transmission-block mt-8" id="trans-text-2">---</div>
-        </div>
-      </div>
-    </div>
-
   </div>
 </div>
 {% endblock %}
