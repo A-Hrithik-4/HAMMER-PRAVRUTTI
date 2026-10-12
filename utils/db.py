@@ -5,14 +5,18 @@ All progression / answer logic stays OUT of this file on purpose —
 this file only knows how to talk to the database.
 """
 
+import os
 import sqlite3
 from datetime import datetime
 
-DB_PATH = "database.db"
+DB_PATH = os.environ.get("DB_PATH", "database.db")
 
 
 def get_db():
     """Return a new sqlite3 connection with row access by column name."""
+    db_dir = os.path.dirname(DB_PATH)
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
