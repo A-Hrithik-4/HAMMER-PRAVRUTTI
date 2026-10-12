@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Final Boss — The Final Cipher{% endblock %}
+{% block title %}Final Boss — The Central Mainframe{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/boss.css') }}">
@@ -18,90 +18,63 @@
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="boss-container">
-  <div class="badge danger" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="skull"></i> FINAL BOSS // THE CENTRAL MAINFRAME
+<div class="boss-wrapper">
+  <div class="badge playing text-center">
+    <i data-lucide="shield-alert"></i> FINAL BOSS // THE CENTRAL MAINFRAME
   </div>
 
-  <div class="card boss-card mt-24">
-    <div class="boss-header-bar">
-      <span class="boss-badge">[ CLASSIFIED ACCESS: FINAL ENCOUNTER ]</span>
-      <span class="boss-risk-tag"><i data-lucide="alert-octagon"></i> RISK: MAXIMUM</span>
+  <form id="boss-batch-form" class="boss-form-wrap" onsubmit="event.preventDefault();">
+    <!-- 3 Blocks Side by Side -->
+    <div class="boss-grid mt-24">
+      
+      <!-- Block 1 -->
+      <div class="card boss-card" id="boss-card-1">
+        <div>
+          <div class="intel-tag"><i data-lucide="shield-alert"></i> MAINFRAME LOCK 01</div>
+          <p class="question-text mt-12">
+            Winning the ultimate individual accolade in a tournament finale is every player's dream, but I am the only individual in IPL history to take home the 'Player of the Match' award in a Final despite my side actually losing the championship battle. Who am I?
+          </p>
+        </div>
+        <div class="field mt-16">
+          <input type="text" id="boss-q1" class="input boss-input text-center" placeholder="ENTER PLAYER NAME" autocomplete="off" required>
+        </div>
+      </div>
+
+      <!-- Block 2 -->
+      <div class="card boss-card" id="boss-card-2">
+        <div>
+          <div class="intel-tag"><i data-lucide="shield-alert"></i> MAINFRAME LOCK 02</div>
+          <p class="question-text mt-12">
+            I am Deepak Chahar, and I hold a suffocating record of stillness forged inside a single 24-ball spell in IPL history. Despite facing a fierce batting lineup, I choked the flow of runs completely by locking down the batter with relentless accuracy, recording the most dots ever bowled by a single player in a four-over innings. What is my exact dot ball count?
+          </p>
+        </div>
+        <div class="field mt-16">
+          <input type="text" id="boss-q2" class="input boss-input text-center" placeholder="ENTER DOT COUNT" autocomplete="off" required>
+        </div>
+      </div>
+
+      <!-- Block 3 -->
+      <div class="card boss-card" id="boss-card-3">
+        <div>
+          <div class="intel-tag"><i data-lucide="shield-alert"></i> MAINFRAME LOCK 03</div>
+          <p class="question-text mt-12">
+            Emotions boiled over on the field during the inaugural 2008 IPL season after a match between Mumbai Indians and Kings XI Punjab, forever linking two Indian international cricketers—Harbhajan Singh and S. Sreesanth—in an unforgettable disciplinary controversy. Featuring a tearful press conference and a physical altercation that earned a literal slap and a stadium gate ban, by what iconic nickname is this incident known?
+          </p>
+        </div>
+        <div class="field mt-16">
+          <input type="text" id="boss-q3" class="input boss-input text-center" placeholder="ENTER NICKNAME" autocomplete="off" required>
+        </div>
+      </div>
+
     </div>
 
-    <h1 class="boss-title mt-16">CENTRAL MAINFRAME ENCOUNTER</h1>
-    <p class="boss-desc mt-8">
-      To break the encryption of the central franchise mainframe, you must enter all 4 critical security credentials simultaneously. The system will verify the batch payload as a single transaction.
-    </p>
-
-    <!-- 4 Boss Questions Form -->
-    <form id="boss-batch-form" class="boss-form mt-24" onsubmit="event.preventDefault();">
-      <div class="boss-questions-list">
-        <!-- Question 1 -->
-        <div class="boss-q-card">
-          <div class="boss-q-header">
-            <span class="q-num">CREDENTIAL 01</span>
-            <span class="q-source">IPL ARCHIVE 2011</span>
-          </div>
-          <p class="boss-q-statement mt-8">
-            Which player scored a century and took a three-wicket haul in the same IPL match in 2011?
-          </p>
-          <div class="field mt-12">
-            <input type="text" id="boss-q1" class="input" placeholder="Enter player's name..." autocomplete="off" required>
-          </div>
-        </div>
-
-        <!-- Question 2 -->
-        <div class="boss-q-card">
-          <div class="boss-q-header">
-            <span class="q-num">CREDENTIAL 02</span>
-            <span class="q-source">TACTICAL RULES // 2023</span>
-          </div>
-          <p class="boss-q-statement mt-8">
-            Who was the first Impact Player to step onto the field in IPL history?
-          </p>
-          <div class="field mt-12">
-            <input type="text" id="boss-q2" class="input" placeholder="Enter player's name..." autocomplete="off" required>
-          </div>
-        </div>
-
-        <!-- Question 3 -->
-        <div class="boss-q-card">
-          <div class="boss-q-header">
-            <span class="q-num">CREDENTIAL 03</span>
-            <span class="q-source">IPL FINALS ARCHIVE</span>
-          </div>
-          <p class="boss-q-statement mt-8">
-            Which player won Player of the Match awards in IPL finals for two different franchises?
-          </p>
-          <div class="field mt-12">
-            <input type="text" id="boss-q3" class="input" placeholder="Enter player's name..." autocomplete="off" required>
-          </div>
-        </div>
-
-        <!-- Question 4 -->
-        <div class="boss-q-card">
-          <div class="boss-q-header">
-            <span class="q-num">CREDENTIAL 04</span>
-            <span class="q-source">FINAL OVER METRICS</span>
-          </div>
-          <p class="boss-q-statement mt-8">
-            How many runs did KKR need at the start of Rinku Singh's famous final over in 2023?
-          </p>
-          <div class="field mt-12">
-            <input type="text" id="boss-q4" class="input" placeholder="Enter number of runs..." autocomplete="off" required>
-          </div>
-        </div>
-      </div>
-
-      <!-- Single Batch Verify Button -->
-      <div class="boss-submit-bar mt-24">
-        <button type="submit" id="boss-verify-btn" class="btn btn-danger btn-block">
-          <i data-lucide="zap"></i> VERIFY BATCH CREDENTIALS
-        </button>
-      </div>
-    </form>
-  </div>
+    <!-- Centrally Aligned Verify Button -->
+    <div class="boss-actions-centered mt-28">
+      <button type="submit" id="boss-verify-btn" class="btn boss-btn">
+        <i data-lucide="zap"></i> VERIFY ALL 3 CREDENTIALS
+      </button>
+    </div>
+  </form>
 </div>
 {% endblock %}
 

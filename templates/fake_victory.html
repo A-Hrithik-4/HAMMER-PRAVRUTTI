@@ -2,169 +2,72 @@
 {% block title %}Congratulations — Clearance Granted{% endblock %}
 
 {% block extra_css %}
-<style>
-  .fake-victory-container {
-    max-width: 680px;
-    margin: 50px auto 0;
-    text-align: center;
-    position: relative;
-  }
-
-  .fake-victory-card {
-    background: rgba(13, 20, 36, 0.95);
-    border: 1px solid rgba(255, 204, 0, 0.4);
-    border-radius: var(--radius-card);
-    padding: 44px 36px;
-    box-shadow: 0 0 40px rgba(255, 204, 0, 0.15), var(--glass-shadow);
-  }
-
-  .fake-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-code);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--warning);
-    background: rgba(255, 204, 0, 0.12);
-    border: 1px solid rgba(255, 204, 0, 0.4);
-    padding: 6px 16px;
-    border-radius: 99px;
-  }
-
-  .fake-heading {
-    font-size: 36px;
-    font-weight: 900;
-    color: #facc15;
-    letter-spacing: -0.02em;
-    margin-top: 14px;
-    text-shadow: 0 0 20px rgba(250, 204, 21, 0.4);
-  }
-
-  .fake-subtext-1 {
-    font-size: 18px;
-    font-weight: 600;
-    color: #fff;
-    margin-top: 10px;
-  }
-
-  .fake-punchline {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--danger);
-    background: rgba(255, 59, 48, 0.1);
-    border: 1px solid rgba(255, 59, 48, 0.3);
-    border-radius: var(--radius-input);
-    padding: 14px 18px;
-    margin: 20px 0;
-    line-height: 1.5;
-  }
-
-  .fake-nav-actions {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 16px;
-    margin-top: 32px;
-    min-height: 120px;
-  }
-
-  /* The repelling button */
-  #btn-repelling-prev {
-    position: relative;
-    transition: left 0.15s cubic-bezier(0.16, 1, 0.3, 1), top 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 50;
-    user-select: none;
-  }
-</style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/fake_victory.css') }}">
 {% endblock %}
 
 {% block content %}
-<div class="fake-victory-container">
-  <div class="fake-pill">
-    <i data-lucide="award"></i> MAINFRAME AUDIT COMPLETE
-  </div>
+<!-- Full-Screen Emoji Confetti Canvas -->
+<canvas id="confetti-canvas" class="confetti-canvas"></canvas>
 
-  <div class="card fake-victory-card mt-20">
+<!-- Subtle Ambient Glow -->
+<div class="fake-bg-glow"></div>
+
+<!-- Victory Card Wrapper (HAMMER Theme) -->
+<div class="fake-victory-wrapper">
+  <div class="fake-victory-card" id="fake-victory-card">
+
+    <!-- Status Pill / Badge -->
+    <div class="fake-badge">
+      <span class="pulse-dot"></span>
+      HAMMER 2026 // MAINFRAME AUDIT COMPLETE
+    </div>
+
+    <!-- Main Headings -->
     <h1 class="fake-heading">CONGRATULATIONS!</h1>
     <p class="fake-subtext-1">Your performance has been exceptional.</p>
     
+    <!-- Trap Punchline -->
     <div class="fake-punchline">
       Unfortunately, your answers are also exceptionally incorrect.
     </div>
 
-    <p style="color: var(--text-secondary); font-size: 13px;">
+    <!-- Executive Summary Card (HAMMER Aesthetics) -->
+    <div class="summary-card">
+      <div class="summary-row">
+        <span class="summary-label">SYSTEM STATUS</span>
+        <span class="summary-value danger-text">AUTHENTICATION FAILED</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">CLEARANCE STATUS</span>
+        <span class="summary-value danger-text">DECEPTIVE ACCESS DETECTED</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">AUDIT PROTOCOL</span>
+        <span class="summary-value gold-text">RECONCILE AUTHORIZATION</span>
+      </div>
+    </div>
+
+    <p style="color: var(--text-muted); font-size: 12px; margin: 0 0 16px;">
       Select an exit vector to reconcile mission authorization:
     </p>
 
-    <!-- Navigation Options -->
+    <!-- Navigation Actions -->
     <div class="fake-nav-actions" id="action-arena">
-      <button type="button" id="btn-proceed" class="btn btn-secondary">
-        <i data-lucide="help-circle"></i> PROCEED
-      </button>
-
-      <a href="/error/penalty" id="btn-return-l0" class="btn btn-primary">
+      <!-- Return to Level 0 Button -->
+      <a href="/error/penalty" id="btn-return-l0" class="btn-return-l0">
         <i data-lucide="rotate-ccw"></i> RETURN TO LEVEL 0
       </a>
 
-      <!-- The Repelling Button Trap -->
-      <button type="button" id="btn-repelling-prev" class="btn btn-danger">
+      <!-- The Repelling Button Trap (Free-roams the entire page) -->
+      <button type="button" id="btn-repelling-prev" class="btn-repelling-prev">
         <i data-lucide="arrow-left-circle"></i> RETURN TO PREVIOUS LEVEL
       </button>
     </div>
+
   </div>
 </div>
 {% endblock %}
 
 {% block extra_js %}
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const repelBtn = document.getElementById("btn-repelling-prev");
-    const proceedBtn = document.getElementById("btn-proceed");
-    const arena = document.getElementById("action-arena");
-
-    // Proceed button message
-    if (proceedBtn) {
-      proceedBtn.addEventListener("click", () => {
-        alert("ACCESS DENIED:\n\nYou cannot proceed into false territory. Choose another vector.");
-      });
-    }
-
-    // Repelling Button Logic: As mouse approaches, button runs away!
-    if (repelBtn) {
-      const escapeDistance = 90; // distance in pixels to trigger dodge
-
-      document.addEventListener("mousemove", (e) => {
-        const rect = repelBtn.getBoundingClientRect();
-        const btnCenterX = rect.left + rect.width / 2;
-        const btnCenterY = rect.top + rect.height / 2;
-
-        const deltaX = e.clientX - btnCenterX;
-        const deltaY = e.clientY - btnCenterY;
-        const distance = Math.hypot(deltaX, deltaY);
-
-        if (distance < escapeDistance) {
-          // Calculate jump vector away from pointer
-          const angle = Math.atan2(deltaY, deltaX);
-          const jumpDist = 140;
-
-          let newX = -Math.cos(angle) * jumpDist + (Math.random() * 60 - 30);
-          let newY = -Math.sin(angle) * jumpDist + (Math.random() * 60 - 30);
-
-          // Constrain within viewport boundaries
-          const clampedX = Math.max(-250, Math.min(250, newX));
-          const clampedY = Math.max(-120, Math.min(120, newY));
-
-          repelBtn.style.transform = `translate(${clampedX}px, ${clampedY}px)`;
-        }
-      });
-
-      repelBtn.addEventListener("click", (e) => {
-        e.preventDefault();
-        alert("NICE REFLEXES!\n\nHowever, mainframe access denied. Return to Level 0.");
-      });
-    }
-  });
-</script>
+<script src="{{ url_for('static', filename='js/fake_victory.js') }}"></script>
 {% endblock %}

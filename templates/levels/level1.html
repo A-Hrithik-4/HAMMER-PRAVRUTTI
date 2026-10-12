@@ -18,39 +18,59 @@
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level1-container">
-  <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="eye-off"></i> LEVEL 01 // THE HIDDEN QUESTION
+<div class="level1-wrapper">
+  <!-- Level Badge (HAMMER Header) -->
+  <div class="badge playing text-center">
+    <i data-lucide="eye-off"></i> LEVEL 01 // WHAT IS THE QUESTION ?
   </div>
 
-  <div class="instruction-banner mt-16">
-    <i data-lucide="terminal"></i>
-    <span>The players hold the key to the next level. Your answer must be entered directly in the browser address bar URL.</span>
+  <!-- Mission Brief & Rules Card (HAMMER Theme) -->
+  <div class="card level1-card mission-brief-card mt-16">
+    <div class="card-header-bar">
+      <div class="card-title" style="color: #00e5ff !important;">
+        <i data-lucide="terminal"></i> MISSION BRIEF & RULES
+      </div>
+      <div class="status-indicator success">ACCESS GRANTED</div>
+    </div>
+    <p class="card-hint mt-12" style="font-size: 13px; line-height: 1.8;">
+      <span style="color: #00ff66; font-weight: 700;">CORE MECHANIC:</span> 
+      Every final answer must be entered directly into the browser's address bar.
+    </p>
   </div>
 
-  <div class="card level1-stage mt-24">
+  <!-- Stage Card (Stationary Riddle Layer Underneath + Draggable Photo Card Overlay) -->
+  <div class="card level1-card level1-stage mt-24">
     <!-- Stationary Underneath Question Layer -->
     <div class="hidden-riddle-layer" id="riddle-layer">
-      <div class="riddle-badge">[ INTERCEPTED RIDDLE // RECORD 0x01 ]</div>
-      <h3 class="riddle-question mt-20">
+      <div class="riddle-badge">
+        <span class="pulse-dot-amber"></span>
+        [ INTERCEPTED RIDDLE // RECORD 0x01 ]
+      </div>
+      <p class="riddle-question mt-16">
         Jacques Kallis and Eoin Morgan were the only two overseas players in the Playing XI of a particular IPL match, setting a unique record. Which franchise did they represent?
-      </h3>
+      </p>
       <div class="riddle-footer mt-24">
-        <span class="url-hint">
+        <div class="url-hint">
           <i data-lucide="globe"></i> Enter your answer directly in the address bar: <code>/level/1/your_answer</code>
-        </span>
+        </div>
       </div>
     </div>
 
     <!-- Draggable 16:9 Player Photo Overlay (Appears as standard static card) -->
     <div class="draggable-overlay" id="drag-overlay">
-      <div class="photo-card-header">
-        <span class="photo-badge">[ TACTICAL ARCHIVE // MATCH RECORD 0x01 ]</span>
-        <span class="pulse-dot"></span>
+      <div class="card-header-bar" style="width: 100%; border-bottom: 1px dashed rgba(22, 36, 33, 0.9); padding-bottom: 12px; margin-bottom: 14px;">
+        <div class="card-title">
+          <i data-lucide="shield-alert"></i> These two players hold the key to the next level.
+        </div>
+        <div class="status-indicator warning">
+          <span class="pulse-dot-amber"></span> CLASSIFIED INTEL
+        </div>
       </div>
-      <div class="player-photo-wrapper mt-12">
+      <div class="player-photo-wrapper">
         <img id="player-img" class="player-photo-16-9" src="{{ url_for('static', filename='images/level1_players.jpg') }}" alt="Overseas Duo Record">
-        <div class="photo-overlay-caption mt-8">OVERSEAS PLAYING XI // CLASSIFIED INTEL</div>
+        <div class="photo-overlay-caption mt-12">
+          <i data-lucide="layers" style="width: 13px; height: 13px;"></i> OVERSEAS PLAYING XI // CLASSIFIED INTEL // MOVEABLE LAYER
+        </div>
       </div>
     </div>
   </div>

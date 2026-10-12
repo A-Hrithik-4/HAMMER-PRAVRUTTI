@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level 2 — clues-are-not-here.html{% endblock %}
+{% block title %}Level 2 — System Diagnostics{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level2.css') }}">
@@ -9,48 +9,39 @@
 <div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
   <div class="state-icon">EVENT PAUSED</div>
   <h2>Hold your position, Analyst.</h2>
-  <p>Command has paused the mission. Play will resume shortly.</p>
 </div>
-
 <div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
   <div class="state-icon">TERMINAL FROZEN</div>
   <h2>Your terminal has been frozen</h2>
-  <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level2-container">
+<div class="level2-container text-center">
   <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="help-circle"></i> LEVEL 02 // clues-are-not-here.html
+    <i data-lucide="terminal"></i> LEVEL 2 — SYSTEM DIAGNOSTICS
+  </div>
+  <h1 class="mt-16" style="font-size: 26px;">ARCHIVE DIRECTORY <span class="text-secondary" style="font-size:15px;">v2.3</span></h1>
+
+  <div class="engine-terminal mt-16" style="text-align: left;">
+    [SYSTEM MONITOR v2.3]<br>
+    <span class="text-secondary">&gt; Smart indeed! Well done analyst.</span><br>
+    <span class="text-secondary">&gt; Awaiting next navigation sequence...</span><br>
+    <span class="text-secondary">&gt; Maybe the website is not lying this time...</span>
   </div>
 
-  <div class="card level2-decoy-card mt-24 text-center">
-    <div class="decoy-tag">[ ARCHIVE_NODE: CLUES_ARE_NOT_HERE ]</div>
-    <h2 class="decoy-title mt-16">SECTOR 0x02 // EMPTY REGISTER</h2>
-    <p class="decoy-desc mt-8">
-      This sector contains archived system telemetry, garbage buffers, and irrelevant background chatter. There are strictly no active mission passwords here.
-    </p>
-
-    <div class="telemetry-chatter mt-24">
-      <p>&gt; BUFFER_0: 0x9942 0xAA10 0xBC81 NULL_PTR</p>
-      <p>&gt; NOTICE: YOU ARE CURRENTLY VIEWING clues-are-not-here.html</p>
-      <p>&gt; SYSTEM STATUS: ZERO INTEL DISCOVERED IN THIS FILE</p>
-    </div>
-
-    <!-- Clickable Decoy Element -->
-    <div class="mt-24">
-      <button type="button" id="decoy-trigger-btn" class="btn btn-secondary">
-        <i data-lucide="search"></i> INSPECT SECTOR CACHE
-      </button>
-    </div>
-
-    <div id="decoy-alert-box" class="decoy-alert mt-24" style="display: none;">
-      <i data-lucide="alert-circle"></i>
-      <span>We told you there were no clues here. Why did you click? Go back to Level 2.</span>
-    </div>
+  <div class="mt-24">
+    <a href="/level/2/clues-are-not-here.html" class="decoy-action-btn">
+      <i data-lucide="alert-triangle"></i> The clues are not here. Do not click here.
+    </a>
   </div>
 </div>
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/levels/level2.js') }}"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof IPL !== "undefined" && IPL.startStatusPolling) {
+      IPL.startStatusPolling();
+    }
+  });
+</script>
 {% endblock %}

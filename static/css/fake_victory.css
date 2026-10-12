@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Fake Victory Screen — HAMMER Theme, Emoji Confetti & Full-Screen Repel
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Orbitron:wght@700;800;900&display=swap');
+
+:root {
+  --bg-dark: #030708;
+  --card-bg: rgba(8, 13, 15, 0.88);
+  --card-border: #162421;
+  --primary-emerald: #10b981;
+  --primary-glow: rgba(16, 185, 129, 0.25);
+  --accent-gold: #facc15;
+  --accent-rose: #f43f5e;
+  --accent-cyan: #38bdf8;
+  --text-main: #e2e8f0;
+  --text-muted: #64748b;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-heading: 'Orbitron', 'JetBrains Mono', sans-serif;
+}
+
+header, 
+footer,
+#animated-bg {
+  display: none !important;
+}
+
+body, 
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--bg-dark) !important;
+  color: var(--text-main) !important;
+  font-family: var(--font-mono) !important;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  padding: 0 !important;
+  position: relative;
+  z-index: 5;
+}
+
+/* Background Ambient Glow */
+.fake-bg-glow {
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 50% 35%, rgba(250, 204, 21, 0.08) 0%, rgba(3, 7, 8, 0.95) 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Full-Screen Confetti Canvas */
+.confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Victory Wrapper & Card (Exact HAMMER Styling) */
+.fake-victory-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 30px 16px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 10;
+}
+
+.fake-victory-card {
+  position: relative;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-top: 1px solid rgba(250, 204, 21, 0.4) !important;
+  border-radius: 18px;
+  padding: 44px 38px;
+  max-width: 760px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  box-shadow: 
+    0 30px 60px -12px rgba(0, 0, 0, 0.9),
+    0 0 35px -10px rgba(250, 204, 21, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+  animation: cardAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fake-victory-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #facc15, transparent);
+  opacity: 0.8;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Badge (HAMMER Theme) */
+.fake-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  padding: 6px 18px;
+  border-radius: 9999px;
+  backdrop-filter: blur(12px);
+  margin-bottom: 8px;
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px var(--accent-gold);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+/* Headings */
+.fake-heading {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #facc15;
+  text-shadow: 0 0 25px rgba(250, 204, 21, 0.45);
+  margin: 16px 0 8px;
+  text-transform: uppercase;
+}
+
+.fake-subtext-1 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* Punchline Callout */
+.fake-punchline {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #f43f5e;
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.3);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 22px 0 20px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Summary Card (HAMMER Theme) */
+.summary-card {
+  background: #020506;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  text-align: left;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 12px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-label {
+  color: #64748b;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.summary-value {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.danger-text {
+  color: #f43f5e;
+}
+
+.gold-text {
+  color: #facc15;
+}
+
+.muted-text {
+  color: #94a3b8;
+}
+
+/* Action Area within Congratulations Card */
+.fake-nav-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  min-height: 125px;
+  position: static; /* Allows absolute children to position relative to .fake-victory-card */
+}
+
+/* Return to Level 0 Button */
+.btn-return-l0 {
+  background: #0f172a !important;
+  border: 1px solid #10b981 !important;
+  color: #34d399 !important;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  z-index: 40;
+}
+
+.btn-return-l0:hover {
+  background: #10b981 !important;
+  color: #022c22 !important;
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35) !important;
+  transform: translateY(-1px);
+}
+
+/* Repelling Button (Free-Roams Across the Entire Congratulations Card Block) */
+#btn-repelling-prev {
+  background: rgba(244, 63, 94, 0.14) !important;
+  border: 1px solid #f43f5e !important;
+  color: #fda4af !important;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+  transition: left 0.18s cubic-bezier(0.16, 1, 0.3, 1), top 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: left, top;
+  z-index: 50;
+}
+
+#btn-repelling-prev:hover {
+  background: #f43f5e !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.5) !important;
+}

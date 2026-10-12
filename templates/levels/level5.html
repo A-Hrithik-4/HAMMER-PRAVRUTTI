@@ -18,78 +18,78 @@
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level5-container">
-  <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="grid"></i> LEVEL 05 // THE SHIFTING GRID
+<div class="level5-wrapper">
+  <div class="badge playing text-center">
+    <i data-lucide="grid"></i> LEVEL 5 — THE SHIFTING GRID
   </div>
 
-  <!-- Four Target Sequence Questions -->
-  <div class="card questions-card mt-20">
-    <div class="card-tag">[ SEQUENCE TARGET PROTOCOL // MEMORY LOCK ]</div>
+  <!-- Four Target Sequence Questions Card -->
+  <div class="card level5-card mt-16">
+    <div class="card-tag">
+      <i data-lucide="shield-alert"></i> SEQUENCE TARGET PROTOCOL // MEMORY LOCK
+    </div>
     <h3 class="questions-title mt-12">DECODE THE 4-STAGE TARGET SEQUENCE</h3>
     <p class="questions-desc mt-6">
       Solve the 4 queries in exact order to determine the required sequence. Then locate and select the 4 blocks on the matrix in that exact sequence.
     </p>
 
+    <!-- Four Question Cards arranged in order: 25 -> 19 -> 0 -> 15 -->
     <div class="questions-grid mt-16">
-      <div class="q-box">
-        <span class="q-step">STAGE 1</span>
-        <p class="q-text">Runs KKR needed at the start of Rinku Singh's final over (2023)</p>
+      <!-- Card IH1 (Answer: 25) -->
+      <div class="q-box" id="q-card-1">
+        <div class="intel-tag"><i data-lucide="shield-alert"></i> IH1</div>
+        <p class="q-text mt-8">
+          AB de Villiers holds the record for the most Player of the Match awards in IPL history. How many has he won?
+        </p>
       </div>
 
-      <div class="q-box">
-        <span class="q-step">STAGE 2</span>
-        <p class="q-text">Deepak Chahar's dot balls in his four-over spell vs KKR (2019)</p>
+      <!-- Card IH2 (Answer: 19) -->
+      <div class="q-box" id="q-card-2">
+        <div class="intel-tag"><i data-lucide="shield-alert"></i> IH2</div>
+        <p class="q-text mt-8">
+          Rohit Sharma and Glenn Maxwell share the record for the most ducks in IPL history. How many ducks have they scored each?
+        </p>
       </div>
 
-      <div class="q-box">
-        <span class="q-step">STAGE 3</span>
-        <p class="q-text">Extras conceded by KKR in the inaugural 2008 innings</p>
+      <!-- Card IH3 (Answer: 0) -->
+      <div class="q-box" id="q-card-3">
+        <div class="intel-tag"><i data-lucide="shield-alert"></i> IH3</div>
+        <p class="q-text mt-8">
+          What is the combined number of ducks recorded by Andrew Symonds, Jason Roy, and James Faulkner in the IPL?
+        </p>
       </div>
 
-      <div class="q-box">
-        <span class="q-step">STAGE 4</span>
-        <p class="q-text">AB de Villiers' total career IPL Player of the Match awards</p>
+      <!-- Card IH4 (Answer: 15) -->
+      <div class="q-box" id="q-card-4">
+        <div class="intel-tag"><i data-lucide="shield-alert"></i> IH4</div>
+        <p class="q-text mt-8">
+          How many different teams have participated in the IPL throughout its history?
+        </p>
       </div>
-    </div>
-
-    <!-- Active Selection Tray & Progress -->
-    <div class="selection-status-bar mt-20">
-      <div class="selected-tokens-wrap">
-        <span class="token-label">SELECTED SEQUENCE:</span>
-        <div class="token-slots" id="token-slots">
-          <span class="token-slot empty" id="slot-0">—</span>
-          <span class="token-slot empty" id="slot-1">—</span>
-          <span class="token-slot empty" id="slot-2">—</span>
-          <span class="token-slot empty" id="slot-3">—</span>
-        </div>
-      </div>
-
-      <div class="sequence-actions">
-        <button type="button" id="btn-reset-selection" class="btn btn-secondary">
-          <i data-lucide="rotate-ccw"></i> CLEAR
-        </button>
-        <button type="button" id="btn-check-sequence" class="btn btn-primary" disabled>
-          <i data-lucide="shield-check"></i> CHECK SEQUENCE
-        </button>
-      </div>
-    </div>
-
-    <!-- Verification Progress Bar -->
-    <div class="progress-bar-container mt-16">
-      <div class="progress-bar-fill" id="verification-progress" style="width: 0%;"></div>
     </div>
   </div>
 
-  <!-- 50-Block Grid Arena -->
-  <div class="card grid-arena-card mt-24">
+  <!-- 50-Block Grid Arena Card -->
+  <div class="card level5-card mt-24">
     <div class="grid-arena-header">
-      <span class="card-tag">[ TELEMETRY MEMORY MATRIX // 50 CELLS ]</span>
-      <span class="matrix-instruction">Click cells to reveal values & select in order</span>
+      <div class="card-tag">
+        <i data-lucide="database"></i> TELEMETRY MEMORY MATRIX // 50 CELLS
+      </div>
+      <span class="matrix-instruction">Click cells to reveal values &amp; select in sequence</span>
     </div>
 
     <div class="blocks-grid mt-20" id="blocks-grid">
-      <!-- 50 Blocks Generated Dynamically in JS with fixed seed -->
+      <!-- 50 Blocks Generated Dynamically in JS with unique IH1..IH50 codes -->
+    </div>
+
+    <!-- Centrally Aligned Actions below 50 cells -->
+    <div class="sequence-actions-centered mt-24">
+      <button type="button" id="btn-reset-selection" class="btn level5-btn-sec">
+        <i data-lucide="rotate-ccw"></i> CLEAR SEQUENCE
+      </button>
+      <button type="button" id="btn-check-sequence" class="btn level5-btn" disabled>
+        <i data-lucide="shield-check"></i> CHECK SEQUENCE
+      </button>
     </div>
   </div>
 </div>

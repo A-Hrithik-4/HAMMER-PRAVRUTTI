@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level 4 — The Distortion Protocol{% endblock %}
+{% block title %}Level 4 — The Vision Aid Protocol{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level4.css') }}">
@@ -18,179 +18,118 @@
   <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level4-container">
-  <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="radio"></i> LEVEL 04 // THE DISTORTION PROTOCOL
+<div class="level4-wrapper">
+  <div class="badge playing text-center">
+    <i data-lucide="radio"></i> LEVEL 4 — THE VISION AID PROTOCOL
   </div>
 
-  <div class="distortion-status-bar mt-16">
-    <span class="pulse-dot"></span>
-    <span>SATELLITE DOWNLINK: SECURE // ATMOSPHERIC INTERFERENCE DETECTED</span>
+  <!-- Centered Braille Conversion Chart Button -->
+  <div class="chart-btn-wrapper">
     <button type="button" id="btn-open-braille-chart" class="btn-chart-modal">
       <i data-lucide="book-open"></i> [BRAILLE_CONVERSION_CHART]
     </button>
   </div>
 
-  <!-- Main Telemetry Terminal Card -->
-  <div class="card level4-card mt-24">
-    <div class="card-tag-split">
-      <span class="card-tag">[ TRANSMISSION_LOG: CH_04_BRAILLE ]</span>
-      <span class="signal-noise-tag"><i data-lucide="activity"></i> SIGNAL_CORRUPTION: 43.8%</span>
+  <!-- SIDE-BY-SIDE GRID CONTAINER (EXACT HAMMER LEVEL 3 LAYOUT) -->
+  <div class="level4-grid mt-24">
+    
+    <!-- LEFT CARD: VISION AID CIPHER (RIDDLE) -->
+    <div class="card level4-card" id="riddle-card">
+      <div class="card-title text-center">Vision Aid Cipher</div>
+      <p class="card-hint text-center">
+        Five cricketers—Daniel Vettori, Clive Lloyd, Virender Sehwag, Imam-ul-Haq and Mitchell Santner—share a vision aid.
+        <br><br>
+        Their common link leads to a language where sight is useless, but touch reveals everything.
+      </p>
+      <div class="field">
+        <input class="input level4-input text-center" id="riddle-input" placeholder="COMMON LINK LANGUAGE" autocomplete="off">
+      </div>
+      <button class="btn btn-primary btn-block mt-16 level4-btn" id="riddle-btn" type="button">
+        <i data-lucide="unlock"></i> UNLOCK TRANSMISSION
+      </button>
     </div>
 
-    <h2 class="stream-title mt-16">INCOMING TACTICAL TRANSMISSION</h2>
-    <p class="stream-desc mt-8">
-      A 6-character tactile transmission was intercepted from the franchise telemetry node. Decode the stream using the standard Grade 1 Braille Matrix.
-    </p>
-
-    <!-- Visible Corrupted Braille Display (Glitching & Distorted Dots) -->
-    <div class="transmission-arena mt-24">
-      <div class="arena-header">
-        <span>INTERCEPTED BUFFER (VISUAL MATRIX)</span>
-        <span class="stream-label">BUFFER_CORRUPTED</span>
+    <!-- RIGHT CARD: BLURRED TRANSMISSION (UNBLURS ON RIDDLE) -->
+    <div class="card level4-card dossier-card locked-card" id="braille-card">
+      <div class="lock-overlay" id="braille-lock-overlay">
+        <i data-lucide="shield-alert" class="lock-icon"></i>
+        <span>ENCRYPTED TRANSMISSION</span>
       </div>
+      
+      <div class="dossier-content" id="braille-dossier-content">
+        <div class="card-title text-center">Intercepted Buffer</div>
+        <p class="card-hint text-center">
+          Tactile stream recovered, but parity checks indicate distortion.
+          <br>
+          <span class="source-hint">PARITY : CORRUPTED</span>
+        </p>
 
-      <div class="braille-cells-row mt-16" id="corrupted-braille-stream">
-        <!-- Corrupted Cell 1 -->
-        <div class="braille-cell corrupted" title="Cell 1">
-          <div class="cell-dots">
-            <span class="dot active glitch"></span><span class="dot"></span>
-            <span class="dot active"></span><span class="dot active glitch"></span>
-            <span class="dot active"></span><span class="dot glitch"></span>
-          </div>
-          <span class="cell-sub">[0x1]</span>
+        <!-- VISIBLE CORRUPTED BRAILLE DISPLAY (Translates to SOURCE - 143) -->
+        <div class="transmission-arena mt-16">
+          <p class="wrong-code distorted-stream">⠎ ⠕ ⠥ ⠗ ⠉ ⠑   ⠤   ⠼ ⠁ ⠙ ⠉</p>
         </div>
-
-        <!-- Corrupted Cell 2 -->
-        <div class="braille-cell corrupted" title="Cell 2">
-          <div class="cell-dots">
-            <span class="dot active"></span><span class="dot active glitch"></span>
-            <span class="dot"></span><span class="dot active"></span>
-            <span class="dot glitch"></span><span class="dot active"></span>
-          </div>
-          <span class="cell-sub">[0x2]</span>
-        </div>
-
-        <!-- Corrupted Cell 3 -->
-        <div class="braille-cell corrupted" title="Cell 3">
-          <div class="cell-dots">
-            <span class="dot"></span><span class="dot active glitch"></span>
-            <span class="dot active"></span><span class="dot active"></span>
-            <span class="dot active"></span><span class="dot"></span>
-          </div>
-          <span class="cell-sub">[0x3]</span>
-        </div>
-
-        <!-- Corrupted Cell 4 -->
-        <div class="braille-cell corrupted" title="Cell 4">
-          <div class="cell-dots">
-            <span class="dot active glitch"></span><span class="dot active"></span>
-            <span class="dot active"></span><span class="dot active glitch"></span>
-            <span class="dot"></span><span class="dot active"></span>
-          </div>
-          <span class="cell-sub">[0x4]</span>
-        </div>
-
-        <!-- Corrupted Cell 5 -->
-        <div class="braille-cell corrupted" title="Cell 5">
-          <div class="cell-dots">
-            <span class="dot active"></span><span class="dot"></span>
-            <span class="dot active glitch"></span><span class="dot active"></span>
-            <span class="dot active"></span><span class="dot active"></span>
-          </div>
-          <span class="cell-sub">[0x5]</span>
-        </div>
-
-        <!-- Corrupted Cell 6 -->
-        <div class="braille-cell corrupted" title="Cell 6">
-          <div class="cell-dots">
-            <span class="dot"></span><span class="dot active"></span>
-            <span class="dot active glitch"></span><span class="dot"></span>
-            <span class="dot active"></span><span class="dot active glitch"></span>
-          </div>
-          <span class="cell-sub">[0x6]</span>
-        </div>
-      </div>
-
-      <div class="arena-footer mt-16">
-        <span class="warning-text"><i data-lucide="alert-triangle"></i> WARNING: Optical rendering anomalies detected in current viewport layer.</span>
       </div>
     </div>
 
-    <!-- URL Navigation / Passkey Form -->
-    <div class="submission-area mt-24">
-      <form id="l4-nav-form" class="l4-nav-form" onsubmit="event.preventDefault();">
-        <label for="l4-passkey-input">DECODED BRAILLE PASSKEY</label>
-        <div class="input-group mt-8">
-          <input type="text" id="l4-passkey-input" class="input" placeholder="Enter translated passkey..." autocomplete="off" required>
-          <button type="submit" id="l4-submit-btn" class="btn btn-primary">
-            <i data-lucide="arrow-right-circle"></i> ADVANCE TO LEVEL 5
-          </button>
-        </div>
-      </form>
-      <div class="target-hint mt-8">
-        Target URL format: <code>/level/4/&lt;passkey&gt;</code>
-      </div>
-    </div>
   </div>
 </div>
-
-<!-- =========================================================================
-     [ENCRYPTED_STREAM_ORIGIN // UNCORRUPTED_SIGNAL_BUFFER]
-     TRANSMISSION_PAYLOAD_RAW: ⠞ ⠗ ⠕ ⠏ ⠓ ⠽
-     DOT_MATRIX:
-     Char 1: [2, 3, 4, 5]            -> ⠞ (T)
-     Char 2: [1, 2, 3, 5]            -> ⠗ (R)
-     Char 3: [1, 3, 5]               -> ⠕ (O)
-     Char 4: [1, 2, 3, 4]            -> ⠏ (P)
-     Char 5: [1, 2, 5]               -> ⠓ (H)
-     Char 6: [1, 3, 4, 5, 6]         -> ⠽ (Y)
-     DECODE USING SUPPLIED BRAILLE REFERENCE MATRIX.
-     ========================================================================= -->
-<div id="clean-braille-buffer" data-raw-braille="⠞ ⠗ ⠕ ⠏ ⠓ ⠽" data-clean-dot-sequence="2345-1235-135-1234-125-13456" data-integrity-status="AUTHENTIC_UNTOUCHED" style="display: none;" aria-hidden="true"></div>
 
 <!-- Braille Conversion Chart Modal -->
 <div id="braille-modal" class="braille-modal-backdrop" style="display: none;">
   <div class="card braille-modal-card">
     <div class="modal-header">
       <div class="modal-title">
-        <i data-lucide="binary"></i> STANDARD ENGLISH BRAILLE DICTIONARY (A - Z)
+        <i data-lucide="binary"></i> STANDARD ENGLISH BRAILLE DICTIONARY (LETTERS &amp; NUMBERS)
       </div>
       <button type="button" id="btn-close-braille-modal" class="btn-close-modal">[X] CLOSE</button>
     </div>
 
-    <div class="modal-instructions mt-12">
-      Each Braille cell consists of 6 dot positions: Left column = 1, 2, 3 | Right column = 4, 5, 6.
+    <div class="section-heading mt-16"><i data-lucide="hash"></i> NUMBERS &amp; OPERATORS</div>
+    <div class="braille-grid mt-8">
+      <div class="b-card"><span class="b-char">⠼</span><span class="b-let">#</span><span class="b-dots">NUM SIGN (3-4-5-6)</span></div>
+      <div class="b-card"><span class="b-char">⠼⠁</span><span class="b-let">1</span><span class="b-dots"># + 1</span></div>
+      <div class="b-card"><span class="b-char">⠼⠃</span><span class="b-let">2</span><span class="b-dots"># + 1-2</span></div>
+      <div class="b-card"><span class="b-char">⠼⠉</span><span class="b-let">3</span><span class="b-dots"># + 1-4</span></div>
+      <div class="b-card"><span class="b-char">⠼⠙</span><span class="b-let">4</span><span class="b-dots"># + 1-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠼⠑</span><span class="b-let">5</span><span class="b-dots"># + 1-5</span></div>
+      <div class="b-card"><span class="b-char">⠼⠋</span><span class="b-let">6</span><span class="b-dots"># + 1-2-4</span></div>
+      <div class="b-card"><span class="b-char">⠼⠛</span><span class="b-let">7</span><span class="b-dots"># + 1-2-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠼⠓</span><span class="b-let">8</span><span class="b-dots"># + 1-2-5</span></div>
+      <div class="b-card"><span class="b-char">⠼⠊</span><span class="b-let">9</span><span class="b-dots"># + 2-4</span></div>
+      <div class="b-card"><span class="b-char">⠼⠚</span><span class="b-let">0</span><span class="b-dots"># + 2-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠤</span><span class="b-let">-</span><span class="b-dots">HYPHEN (3-6)</span></div>
     </div>
-
-    <!-- Braille 26-Letter Grid -->
-    <div class="braille-grid mt-16">
-      <div class="b-card"><span class="b-char">⠁</span><span class="b-let">A</span><span class="b-dots">1</span></div>
-      <div class="b-card"><span class="b-char">⠃</span><span class="b-let">B</span><span class="b-dots">1-2</span></div>
-      <div class="b-card"><span class="b-char">⠉</span><span class="b-let">C</span><span class="b-dots">1-4</span></div>
-      <div class="b-card"><span class="b-char">⠙</span><span class="b-let">D</span><span class="b-dots">1-4-5</span></div>
-      <div class="b-card"><span class="b-char">⠑</span><span class="b-let">E</span><span class="b-dots">1-5</span></div>
-      <div class="b-card"><span class="b-char">⠋</span><span class="b-let">F</span><span class="b-dots">1-2-4</span></div>
-      <div class="b-card"><span class="b-char">⠛</span><span class="b-let">G</span><span class="b-dots">1-2-4-5</span></div>
-      <div class="b-card"><span class="b-char">⠓</span><span class="b-let">H</span><span class="b-dots">1-2-5</span></div>
-      <div class="b-card"><span class="b-char">⠊</span><span class="b-let">I</span><span class="b-dots">2-4</span></div>
-      <div class="b-card"><span class="b-char">⠚</span><span class="b-let">J</span><span class="b-dots">2-4-5</span></div>
-      <div class="b-card"><span class="b-char">⠅</span><span class="b-let">K</span><span class="b-dots">1-3</span></div>
-      <div class="b-card"><span class="b-char">⠇</span><span class="b-let">L</span><span class="b-dots">1-2-3</span></div>
-      <div class="b-card"><span class="b-char">⠍</span><span class="b-let">M</span><span class="b-dots">1-3-4</span></div>
-      <div class="b-card"><span class="b-char">⠝</span><span class="b-let">N</span><span class="b-dots">1-3-4-5</span></div>
-      <div class="b-card"><span class="b-char">⠕</span><span class="b-let">O</span><span class="b-dots">1-3-5</span></div>
-      <div class="b-card"><span class="b-char">⠏</span><span class="b-let">P</span><span class="b-dots">1-2-3-4</span></div>
-      <div class="b-card"><span class="b-char">⠟</span><span class="b-let">Q</span><span class="b-dots">1-2-3-4-5</span></div>
-      <div class="b-card"><span class="b-char">⠗</span><span class="b-let">R</span><span class="b-dots">1-2-3-5</span></div>
-      <div class="b-card"><span class="b-char">⠎</span><span class="b-let">S</span><span class="b-dots">2-3-4</span></div>
-      <div class="b-card"><span class="b-char">⠞</span><span class="b-let">T</span><span class="b-dots">2-3-4-5</span></div>
-      <div class="b-card"><span class="b-char">⠥</span><span class="b-let">U</span><span class="b-dots">1-3-6</span></div>
-      <div class="b-card"><span class="b-char">⠧</span><span class="b-let">V</span><span class="b-dots">1-2-3-6</span></div>
-      <div class="b-card"><span class="b-char">⠺</span><span class="b-let">W</span><span class="b-dots">2-4-5-6</span></div>
-      <div class="b-card"><span class="b-char">⠭</span><span class="b-let">X</span><span class="b-dots">1-3-4-6</span></div>
-      <div class="b-card"><span class="b-char">⠽</span><span class="b-let">Y</span><span class="b-dots">1-3-4-5-6</span></div>
-      <div class="b-card"><span class="b-char">⠵</span><span class="b-let">Z</span><span class="b-dots">1-3-5-6</span></div>
+    <!-- CORRECT BRAILLE CODE => ⠝ ⠊ ⠛ ⠺ ⠝ ⠝ ⠊   ⠊ ⠙ ⠃-->
+     
+    <!-- Section 2: Letters (A - Z) -->
+    <div class="section-heading mt-16"><i data-lucide="type"></i> ALPHABET (A - Z)</div>
+    <div class="braille-grid mt-8">
+      <div class="b-card"><span class="b-char">⠁</span><span class="b-let">A</span><span class="b-dots">Dot 1</span></div>
+      <div class="b-card"><span class="b-char">⠃</span><span class="b-let">B</span><span class="b-dots">Dots 1-2</span></div>
+      <div class="b-card"><span class="b-char">⠉</span><span class="b-let">C</span><span class="b-dots">Dots 1-4</span></div>
+      <div class="b-card"><span class="b-char">⠙</span><span class="b-let">D</span><span class="b-dots">Dots 1-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠑</span><span class="b-let">E</span><span class="b-dots">Dots 1-5</span></div>
+      <div class="b-card"><span class="b-char">⠋</span><span class="b-let">F</span><span class="b-dots">Dots 1-2-4</span></div>
+      <div class="b-card"><span class="b-char">⠛</span><span class="b-let">G</span><span class="b-dots">Dots 1-2-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠓</span><span class="b-let">H</span><span class="b-dots">Dots 1-2-5</span></div>
+      <div class="b-card"><span class="b-char">⠊</span><span class="b-let">I</span><span class="b-dots">Dots 2-4</span></div>
+      <div class="b-card"><span class="b-char">⠚</span><span class="b-let">J</span><span class="b-dots">Dots 2-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠅</span><span class="b-let">K</span><span class="b-dots">Dots 1-3</span></div>
+      <div class="b-card"><span class="b-char">⠇</span><span class="b-let">L</span><span class="b-dots">Dots 1-2-3</span></div>
+      <div class="b-card"><span class="b-char">⠍</span><span class="b-let">M</span><span class="b-dots">Dots 1-3-4</span></div>
+      <div class="b-card"><span class="b-char">⠝</span><span class="b-let">N</span><span class="b-dots">Dots 1-3-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠕</span><span class="b-let">O</span><span class="b-dots">Dots 1-3-5</span></div>
+      <div class="b-card"><span class="b-char">⠏</span><span class="b-let">P</span><span class="b-dots">Dots 1-2-3-4</span></div>
+      <div class="b-card"><span class="b-char">⠟</span><span class="b-let">Q</span><span class="b-dots">Dots 1-2-3-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠗</span><span class="b-let">R</span><span class="b-dots">Dots 1-2-3-5</span></div>
+      <div class="b-card"><span class="b-char">⠎</span><span class="b-let">S</span><span class="b-dots">Dots 2-3-4</span></div>
+      <div class="b-card"><span class="b-char">⠞</span><span class="b-let">T</span><span class="b-dots">Dots 2-3-4-5</span></div>
+      <div class="b-card"><span class="b-char">⠥</span><span class="b-let">U</span><span class="b-dots">Dots 1-3-6</span></div>
+      <div class="b-card"><span class="b-char">⠧</span><span class="b-let">V</span><span class="b-dots">Dots 1-2-3-6</span></div>
+      <div class="b-card"><span class="b-char">⠺</span><span class="b-let">W</span><span class="b-dots">Dots 2-4-5-6</span></div>
+      <div class="b-card"><span class="b-char">⠭</span><span class="b-let">X</span><span class="b-dots">Dots 1-3-4-6</span></div>
+      <div class="b-card"><span class="b-char">⠽</span><span class="b-let">Y</span><span class="b-dots">Dots 1-3-4-5-6</span></div>
+      <div class="b-card"><span class="b-char">⠵</span><span class="b-let">Z</span><span class="b-dots">Dots 1-3-5-6</span></div>
     </div>
   </div>
 </div>

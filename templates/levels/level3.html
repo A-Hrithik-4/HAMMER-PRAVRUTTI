@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level 3 — The Selection Cipher{% endblock %}
+{% block title %}Level 3 — Encrypted Tactical Intercept{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level3.css') }}">
@@ -9,126 +9,103 @@
 <div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
   <div class="state-icon">EVENT PAUSED</div>
   <h2>Hold your position, Analyst.</h2>
-  <p>Command has paused the mission. Play will resume shortly.</p>
 </div>
-
 <div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
   <div class="state-icon">TERMINAL FROZEN</div>
   <h2>Your terminal has been frozen</h2>
-  <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level3-container">
-  <div class="badge playing" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="binary"></i> LEVEL 03 // THE SELECTION CIPHER
+<div class="scatter-screen-wrapper">
+  <!-- THE ORGANIC SCATTER CANVAS (Full-screen random scatter with no straight lines) -->
+  <div id="scatter-canvas">
+    <!-- THE 10 DESIGNATED CIPHER TARGET CHARACTERS (Balanced around dead-center card) -->
+    <span class="cipher-target rot-22" style="top: 10%; left: 20%;">w</span>
+    <span class="cipher-target rot-15" style="top: 14%; left: 50%;">8</span>
+    <span class="cipher-target rot-n25" style="top: 10%; left: 80%;">j</span>
+    <span class="cipher-target rot-8" style="top: 42%; left: 14%;">t</span>
+    <span class="cipher-target rot-n12" style="top: 60%; left: 18%;">o</span>
+    <span class="cipher-target rot-n12" style="top: 40%; left: 86%;">h</span>
+    <span class="cipher-target rot-n18" style="top: 62%; left: 82%;">v</span>
+    <span class="cipher-target rot-180" style="top: 86%; left: 20%;">z</span>
+    <span class="cipher-target rot-35" style="top: 88%; left: 50%;">p</span>
+    <span class="cipher-target rot-n25" style="top: 86%; left: 80%;">u</span>
+
+    <!-- Server-rendered dummy characters (ensures SSR tests pass & zero-FOUC) -->
+    <div id="scatter-dummies">
+      <span class="sc-char rot-n18" style="top: 6%; left: 8%;">Q</span>
+      <span class="sc-char rot-15" style="top: 5%; left: 35%;">7</span>
+      <span class="sc-char rot-n8" style="top: 7%; left: 64%;">B</span>
+      <span class="sc-char rot-35" style="top: 9%; left: 92%;">4</span>
+      <span class="sc-char rot-180" style="top: 12%; left: 15%;">9</span>
+      <span class="sc-char rot-8" style="top: 13%; left: 42%;">M</span>
+      <span class="sc-char rot-22" style="top: 15%; left: 88%;">F</span>
+      <span class="sc-char rot-n12" style="top: 18%; left: 6%;">E</span>
+      <span class="sc-char rot-n25" style="top: 20%; left: 28%;">K</span>
+      <span class="sc-char rot-n18" style="top: 21%; left: 72%;">2</span>
+      <span class="sc-char rot-35" style="top: 23%; left: 95%;">L</span>
+      <span class="sc-char rot-180" style="top: 26%; left: 10%;">0</span>
+      <span class="sc-char rot-8" style="top: 28%; left: 24%;">A</span>
+      <span class="sc-char rot-22" style="top: 30%; left: 78%;">R</span>
+      <span class="sc-char rot-n12" style="top: 32%; left: 90%;">P</span>
+      <span class="sc-char rot-15" style="top: 35%; left: 8%;">T</span>
+      <span class="sc-char rot-n25" style="top: 38%; left: 22%;">5</span>
+      <span class="sc-char rot-180" style="top: 41%; left: 80%;">U</span>
+      <span class="sc-char rot-8" style="top: 44%; left: 93%;">X</span>
+      <span class="sc-char rot-n12" style="top: 48%; left: 11%;">D</span>
+      <span class="sc-char rot-22" style="top: 51%; left: 26%;">6</span>
+      <span class="sc-char rot-35" style="top: 53%; left: 75%;">Y</span>
+      <span class="sc-char rot-n8" style="top: 56%; left: 87%;">1</span>
+      <span class="sc-char rot-180" style="top: 59%; left: 7%;">C</span>
+      <span class="sc-char rot-8" style="top: 63%; left: 19%;">V</span>
+      <span class="sc-char rot-35" style="top: 66%; left: 81%;">N</span>
+      <span class="sc-char rot-n25" style="top: 69%; left: 94%;">G</span>
+      <span class="sc-char rot-n18" style="top: 73%; left: 12%;">3</span>
+      <span class="sc-char rot-22" style="top: 76%; left: 29%;">S</span>
+      <span class="sc-char rot-15" style="top: 79%; left: 70%;">I</span>
+      <span class="sc-char rot-n8" style="top: 81%; left: 85%;">J</span>
+      <span class="sc-char rot-180" style="top: 85%; left: 9%;">H</span>
+      <span class="sc-char rot-35" style="top: 88%; left: 32%;">Z</span>
+      <span class="sc-char rot-n12" style="top: 91%; left: 64%;">W</span>
+      <span class="sc-char rot-8" style="top: 93%; left: 88%;">O</span>
+      <span class="sc-char rot-22" style="top: 95%; left: 16%;">E</span>
+      <span class="sc-char rot-n18" style="top: 96%; left: 38%;">B</span>
+      <span class="sc-char rot-15" style="top: 97%; left: 82%;">T</span>
+    </div>
   </div>
 
-  <!-- Stage 1: Trivia Query to Unlock Caesar Shift -->
-  <div class="card trivia-card mt-24">
-    <div class="card-tag">[ PHASE 1: CIPHER SHIFT CALIBRATION ]</div>
-    <h3 class="trivia-title mt-12">IPL Forensic Question 0x14</h3>
-    <p class="trivia-question mt-8">
-      When RCB were bowled out for 49, how many batsmen reached a double-digit score?
-    </p>
+  <!-- THE CENTRAL BLOCK: DEAD-CENTER HAMMER LEVEL 5 TACTICAL PANEL -->
+  <div class="level3-center-wrap">
+    <div class="tactical-panel-block" id="tactical-panel">
+      <div class="badge playing text-center">
+        <i data-lucide="radio-tower"></i> LEVEL 3 — ENCRYPTED TACTICAL INTERCEPT
+      </div>
 
-    <form id="q14-form" class="trivia-form mt-16" onsubmit="event.preventDefault();">
-      <div class="input-group">
-        <input type="text" id="q14-input" class="input" placeholder="Enter answer..." autocomplete="off">
-        <button type="submit" id="q14-submit-btn" class="btn btn-primary">
-          <i data-lucide="shield-check"></i> VERIFY
+      <!-- BLOCK 1: QUESTION 1 WITH COMPACT INPUT & VERIFY BUTTON -->
+      <div class="card level4-card" id="q1-card">
+        <div class="intel-tag"><i data-lucide="shield-alert"></i> INTERCEPT Q-01</div>
+        <p class="question-text">
+          In 2017, RCB recorded the lowest total in IPL history, collapsing for just 49 runs. Kedar Jadhav was their top scorer that day. How many runs did he score?
+        </p>
+        <div class="field">
+          <input class="input level4-input text-center" id="q1-input" placeholder="ENTER NUMBER" autocomplete="off">
+        </div>
+        <button class="btn level4-btn" id="q1-btn" type="button">
+          <i data-lucide="shield-check"></i> VERIFY ANSWER
         </button>
       </div>
-    </form>
 
-    <!-- Shift Display (Revealed only after correct answer) -->
-    <div id="shift-reveal-box" class="shift-box mt-16" style="display: none;">
-      <div class="shift-badge">
-        <i data-lucide="key"></i>
-        <span>SHIFT CALIBRATION UNLOCKED:</span>
-        <strong class="shift-value">-8 (SHIFT BACKWARD 8)</strong>
+      <!-- BLOCK 2: COMPACT CIPHER FREQUENCY BOX (Locked until 9 is verified) -->
+      <div class="card level4-card cipher-card {{ 'unlocked-card' if clue_unlocked else 'locked-card' }}" id="cipher-card-1">
+        <div class="lock-overlay" id="lock-overlay-1" style="{{ 'display: none;' if clue_unlocked else '' }}">
+          <i data-lucide="lock" class="lock-icon"></i>
+          <span>FREQUENCY ENCRYPTED</span>
+        </div>
+
+        <div class="cipher-content">
+          <div class="card-title text-center">Cipher Frequency</div>
+          <div class="frequency-display mt-8 {{ 'locked' if clue_unlocked else '' }}" id="freq-display-1">{{ '-7' if clue_unlocked else '0' }}</div>
+        </div>
       </div>
-      <p class="shift-hint mt-8">
-        Apply this Caesar shift to the encrypted letters. Use standard browser selection to isolate the true stream.
-      </p>
-    </div>
-  </div>
-
-  <!-- Stage 2: Scattered Letters Field (Decoys + Encrypted Stream) -->
-  <div class="card cipher-field-card mt-24">
-    <div class="cipher-field-header">
-      <div class="card-tag">[ PHASE 2: TELEMETRY BUFFER FIELD ]</div>
-      <div class="cipher-status-indicator">
-        <span class="stream-dot"></span> STREAM ARMED
-      </div>
-    </div>
-    
-    <p class="cipher-instructions mt-8">
-      Meaningful signal bytes are concealed within decoy noise. Select the entire buffer to expose the authentic transmission.
-    </p>
-
-    <!-- Scattered Letter Grid with decoys and target sequence KPIUXQWV -->
-    <div class="letter-matrix mt-20" id="letter-matrix">
-      <!-- Row 1 -->
-      <span class="matrix-char decoy">Z</span>
-      <span class="matrix-char decoy">9</span>
-      <span class="matrix-char target" data-idx="1">K</span>
-      <span class="matrix-char decoy">B</span>
-      <span class="matrix-char decoy">Q</span>
-      <span class="matrix-char target" data-idx="2">P</span>
-      <span class="matrix-char decoy">4</span>
-      <span class="matrix-char decoy">M</span>
-
-      <!-- Row 2 -->
-      <span class="matrix-char decoy">L</span>
-      <span class="matrix-char target" data-idx="3">I</span>
-      <span class="matrix-char decoy">0</span>
-      <span class="matrix-char decoy">T</span>
-      <span class="matrix-char target" data-idx="4">U</span>
-      <span class="matrix-char decoy">R</span>
-      <span class="matrix-char decoy">X</span>
-      <span class="matrix-char decoy">7</span>
-
-      <!-- Row 3 -->
-      <span class="matrix-char decoy">A</span>
-      <span class="matrix-char target" data-idx="5">X</span>
-      <span class="matrix-char decoy">8</span>
-      <span class="matrix-char decoy">J</span>
-      <span class="matrix-char target" data-idx="6">Q</span>
-      <span class="matrix-char decoy">W</span>
-      <span class="matrix-char decoy">C</span>
-      <span class="matrix-char decoy">1</span>
-
-      <!-- Row 4 -->
-      <span class="matrix-char decoy">F</span>
-      <span class="matrix-char decoy">E</span>
-      <span class="matrix-char target" data-idx="7">W</span>
-      <span class="matrix-char decoy">5</span>
-      <span class="matrix-char decoy">D</span>
-      <span class="matrix-char target" data-idx="8">V</span>
-      <span class="matrix-char decoy">H</span>
-      <span class="matrix-char decoy">N</span>
-    </div>
-
-    <!-- Active stream display (Shows after Ctrl+A / Cmd+A) -->
-    <div id="exposed-sequence-box" class="sequence-box mt-20" style="display: none;">
-      <span class="seq-label">INTERCEPTED CIPHERTEXT [ORDER 1 - 8]:</span>
-      <span class="seq-stream" id="seq-stream">K - P - I - U - X - Q - W - V</span>
-    </div>
-  </div>
-
-  <!-- Stage 3: Passkey Submission to URL -->
-  <div class="card mt-24 submission-card">
-    <form id="l3-nav-form" class="l3-nav-form" onsubmit="event.preventDefault();">
-      <label for="l3-passkey-input">DECODED PLAINTEXT PASSKEY</label>
-      <div class="input-group mt-8">
-        <input type="text" id="l3-passkey-input" class="input" placeholder="Enter plaintext passkey..." autocomplete="off" required>
-        <button type="submit" id="l3-submit-btn" class="btn btn-primary">
-          <i data-lucide="key-round"></i> UNLOCK LEVEL 4
-        </button>
-      </div>
-    </form>
-    <div class="target-hint mt-8">
-      Target URL: <code>/level/3/&lt;decoded_passkey&gt;</code>
     </div>
   </div>
 </div>

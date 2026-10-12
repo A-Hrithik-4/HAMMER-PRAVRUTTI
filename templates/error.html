@@ -1,111 +1,213 @@
 {% extends "base.html" %}
-{% block title %}502 Bad Gateway — Critical Security Exception{% endblock %}
+
+{% block title %}502 System Error — Inverted Terminal{% endblock %}
 
 {% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/error.css') }}">
 <style>
-  .fake-error-container {
-    max-width: 680px;
-    margin: 60px auto 0;
-    text-align: center;
-    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .fake-error-card {
-    background: rgba(18, 12, 14, 0.95);
-    border: 1px solid rgba(255, 59, 48, 0.5);
-    border-radius: var(--radius-card);
-    padding: 40px 32px;
-    box-shadow: 0 0 40px rgba(255, 59, 48, 0.2);
-  }
-
-  .error-code-badge {
+  /* Catch Me Repelling Button */
+  .btn-catch-me {
+    background: rgba(245, 158, 11, 0.12) !important;
+    border: 1px solid #f59e0b !important;
+    color: #f59e0b !important;
+    font-family: var(--font-code, monospace);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 4px;
+    cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-family: var(--font-code);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--danger);
-    background: rgba(255, 59, 48, 0.12);
-    border: 1px solid rgba(255, 59, 48, 0.35);
-    padding: 6px 14px;
-    border-radius: 99px;
+    gap: 5px;
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+    transition: left 0.18s cubic-bezier(0.16, 1, 0.3, 1), top 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+    user-select: none;
+    white-space: nowrap;
+    will-change: left, top;
   }
 
-  .error-heading {
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--text-white);
-    letter-spacing: -0.02em;
+  .btn-catch-me:hover {
+    background: #f59e0b !important;
+    color: #030712 !important;
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
   }
 
-  .error-desc {
-    color: var(--text-secondary);
-    font-size: 14px;
-    line-height: 1.6;
-    max-width: 520px;
-    margin: 12px auto 0;
+  /* Irresistible Clickbait Button for DO NOT CLICK HERE */
+  .clickbait-penalty-btn {
+    background: linear-gradient(135deg, rgba(255, 0, 85, 0.3), rgba(255, 80, 0, 0.35)) !important;
+    border: 1.5px solid #ff0055 !important;
+    color: #ffffff !important;
+    font-family: var(--font-code, monospace) !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.08em !important;
+    padding: 3px 10px !important;
+    border-radius: 4px !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    box-shadow: 0 0 12px rgba(255, 0, 85, 0.7), inset 0 0 6px rgba(255, 0, 85, 0.4) !important;
+    animation: clickbaitPulse 1.2s infinite ease-in-out !important;
+    text-decoration: none !important;
+    margin: 2px 4px !important;
+    vertical-align: middle !important;
+    transition: all 0.2s ease !important;
   }
 
-  .telemetry-dump {
-    background: rgba(5, 5, 8, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-input);
-    padding: 16px;
-    text-align: left;
-    font-family: var(--font-code);
-    font-size: 12px;
-    color: #f87171;
-    margin: 24px 0;
+  @keyframes clickbaitPulse {
+    0%, 100% {
+      box-shadow: 0 0 10px rgba(255, 0, 85, 0.7);
+      border-color: #ff0055;
+      transform: scale(1);
+    }
+    50% {
+      box-shadow: 0 0 22px rgba(255, 0, 85, 1), 0 0 35px rgba(255, 204, 0, 0.8);
+      border-color: #ffcc00;
+      color: #ffcc00;
+      transform: scale(1.04);
+    }
   }
 
-  .error-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .btn-penalty {
-    background: rgba(255, 59, 48, 0.2);
-    border: 1px solid var(--danger);
-    color: #ff8882;
-  }
-
-  .btn-penalty:hover {
-    background: var(--danger);
-    color: #fff;
+  .clickbait-penalty-btn:hover {
+    background: #ff0055 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 30px rgba(255, 0, 85, 1) !important;
+    transform: scale(1.08) !important;
   }
 </style>
 {% endblock %}
 
+{% block header %}{% endblock %}
+
 {% block content %}
-<div class="fake-error-container" id="error-screen">
-  <div class="error-code-badge">
-    <i data-lucide="alert-triangle"></i> HTTP 502 // BAD GATEWAY HOST UNREACHABLE
+<div class="scanline-overlay" aria-hidden="true"></div>
+<div class="matrix-bg" aria-hidden="true">
+  <div class="matrix-column col-fast">01101001 01101110 01110011 01110000 01100101 01100011 01110011</div>
+  <div class="matrix-column col-mid">0x41 0x52 0x52 0x41 0x59 0x20 0x4f 0x56 0x45 0x52 0x46 0x4c 0x4f 0x57</div>
+  <div class="matrix-column col-slow">SYSTEM_ROOT_ACCESS_GRANTED_PROCEED_WITH_CAUTION_0x99</div>
+  <div class="matrix-column col-fast">01000011 01011001 01001110 01000101 01010010 01000111 01010011</div>
+  <div class="matrix-column col-mid">0x52494748545f434c49434b5f544f5f425950415353</div>
+  <div class="matrix-column col-fast">10101010 11001100 11110000 00001111 01010101</div>
+  <div class="matrix-column col-slow">KERNEL_PANIC_0x00F1_MEMORY_CORRUPTED</div>
+  <div class="matrix-column col-fast">0xDEADBEEF 0xCAFEBABE 0x8840192A</div>
+  <div class="matrix-column col-mid">11010011 00101101 10101111 01010101 00001111</div>
+  <div class="matrix-column col-fast">0x53 0x45 0x43 0x55 0x52 0x49 0x54 0x59 0x5f 0x4f 0x56 0x45 0x52 0x44</div>
+  <div class="matrix-column col-slow">OVERFLOW_DETECTED_MEM_LOC_0x7FFF89</div>
+  <div class="matrix-column col-mid">01010011 01011001 01010011 01010100 01000101 01001101</div>
+  <div class="matrix-column col-fast">0x00FF11 0x223344 0x556677 0x8899AA</div>
+  <div class="matrix-column col-slow">DEBUG_TRACE_STACK_INIT_COMPLETE</div>
+  <div class="matrix-column col-fast">10010011 11001101 01010101 11110000</div>
+</div>
+
+<div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
+  <div class="state-icon">EVENT PAUSED</div>
+  <h2>Hold your position, Analyst.</h2>
+</div>
+
+<div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
+  <div class="state-icon">TERMINAL FROZEN</div>
+  <h2>Your terminal has been frozen</h2>
+</div>
+
+<!-- Inverted Page Stage (From HAMMER Level 4) -->
+<div id="stage-rotated" class="noise-stage entire-page-rotated" style="transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);">
+  <div class="hacker-alert-bar cyber-border-green mt-16">
+    <div>
+      <span class="blink-text">[SYSTEM_ERROR_502]</span> PROGRESSION INTERRUPTED // WRONG ADDRESS /
+    </div>
   </div>
 
-  <div class="card fake-error-card mt-24">
-    <h1 class="error-heading mt-8">SYSTEM INTEGRITY FAILURE</h1>
-    <p class="error-desc">
-      A critical thread segmentation fault occurred at memory pointer <code>0x00FF81A</code>. The requested level route was terminated by the mainframe gateway.
-    </p>
-
-    <div class="telemetry-dump">
-      &gt; STACK_TRACE: CORE_DUMP_CORRUPTED<br>
-      &gt; GATEWAY_STATUS: 502_BAD_GATEWAY<br>
-      &gt; HINT_REGISTER: URL_INPUT_DEVIATION_DETECTED<br>
-      &gt; EXCEPTION: NO_SUCH_RESOURCE_MAPPED_AT_CURRENT_ENDPOINT
+  <div class="system-grid-noise mt-16">
+    <div class="noise-card cyber-border">
+      <div class="noise-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><i data-lucide="radio"></i> MORSE CODE BUS [SIGNAL_LOG]</span>
+        <button type="button" id="m-chart-btn" class="morse-chart-trigger">[MORSE_KEY_CHART]</button>
+      </div>
+      <div class="noise-code" style="letter-spacing:1px;">
+        CHANNEL: FREQ_108.4MHZ | ENCODING: CW<br><br>
+        <span style="display: inline-block; transform: rotate(180deg);">
+           -.-. .-.. .. -.-. -.- / - .... . / .-. .. --. .... - / .-- .- -.--
+        </span>
+        <br><br>
+        PAYLOAD: SIGNAL_TRANSMISSION_RECORDED
+      </div>
     </div>
 
-    <div class="error-buttons">
-      <button type="button" id="btn-do-not-click" class="btn btn-penalty">
-        <i data-lucide="skull"></i> DO NOT CLICK HERE
-      </button>
+    <div class="noise-card cyber-border">
+      <div class="noise-title"><i data-lucide="wifi-off"></i> ENCRYPTION DUMP [AES-256]</div>
+      <div class="noise-code">
+        4a 6f 68 6e 20 44 6f 65 20 4b 65 79 73 0a 41 42<br>
+        43 44 45 46 30 31 32 33 34 35 36 37 38 39 21 40<br>
+        23 24 25 5e 26 2a 28 29 5f 2b 7b 7d 7c 3a 22 3c<br>
+        00 11 22 33 44 55 66 77 88 99 aa bb cc dd ee ff
+      </div>
+    </div>
+  </div>
 
-      <button type="button" id="btn-rotate-screen" class="btn btn-secondary">
-        <i data-lucide="rotate-cw"></i> ROTATE
-      </button>
+  <div class="card terminal-noise-container mt-16 cyber-border-green">
+    <div class="card-title"><i data-lucide="terminal"></i> SYSTEM LOG STREAM — HOST: GATEWAY_ERROR_TERM</div>
+    <div class="noise-log-stream">
+      [0.0012] BOOT: Initializing security subroutines...<br>
+      [0.0045] SECURITY: Protocol override flag detected.<br>
+      [0.0102] NET: Socket created on 127.0.0.1:8080<br>
+      [0.0189] AUTH: Validating security token integrity... FAILED.<br>
+      [0.0231] WARN: Unexpected memory access at location 0x0041F8<br>
+      [0.0410] LOG: Retrying authentication handshake (Attempt 1 of 5)...<br>
+      [0.0522] OVERRIDE: <button type="button" id="btn-do-not-click" class="clickbait-penalty-btn"><i data-lucide="alert-triangle"></i> DO NOT CLICK HERE</button> // NULL_PTR_EXCEPTION<br>
+      [0.0681] ERROR: Communication timeout with central command.<br>
+      [0.0990] NOTICE: Interface renders corrupted. Current route: /error.<br>
+      [0.1011] SYS: Kernel panic averted. Entering fallback diagnostic UI mode...
+    </div>
+  </div>
+
+  <div class="system-grid-noise mt-16">
+    <div class="noise-card cyber-border">
+      <div class="noise-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><i data-lucide="cpu"></i> CORE TELEMETRY BUS [0x00A1]</span>
+        <button type="button" id="btn-catch-me" class="btn-catch-me">
+          <i data-lucide="crosshair"></i> CATCH ME
+        </button>
+      </div>
+      <div class="noise-code">
+        STATUS: SYSTEM_TRAPPED_IN_LOOP<br>
+        TRY_TRIGGER: [NEXT_EXEC_PTR] -&gt; DISPATCH_SIGNAL()<br>
+        HINT: STANDARD_NAVIGATION_TRAP_ACTIVE<br>
+        STACK_POINTER: 0x7FFF891A &nbsp; FLAGS: [DECOY_READY]
+      </div>
+    </div>
+
+    <div class="noise-card cyber-border">
+      <div class="noise-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><i data-lucide="shield-alert"></i> CONTROL SUBROUTINE</span>
+        <button type="button" id="btn-rotate-stage" class="morse-chart-trigger">[180]</button>
+      </div>
+      <div class="noise-code">
+        STATUS: PENDING_USER_INPUT<br>
+        SYSTEM_CHECK: Alter the website URL<br>
+        NEXT EXECUTION POINTER: [LOCKED]<br>
+        STANDARD OVERRIDE PATH: [REJECTED]<br>
+        TARGET ROUTE MODIFICATION: CHECK ADDRESS BAR
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Morse Code Chart Modal -->
+<div id="morse-chart-modal" onclick="if(event.target===this)this.style.display='none';" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:10000; align-items:center; justify-content:center; backdrop-filter:blur(4px);">
+  <div class="card cyber-border-green" style="background:#050f0a; border:1px solid #00ff66; padding:20px; max-width:480px; width:90%; max-height:80vh; overflow-y:auto; box-shadow:0 0 25px rgba(0,255,102,0.25); box-sizing:border-box;">
+    <div class="card-title" style="display:flex; justify-content:space-between; align-items:center; color:#00ff66; margin-bottom:16px; font-size:13px;">
+      <span><i data-lucide="binary"></i> MORSE CODE DICTIONARY (A-Z, 0-9)</span>
+      <button type="button" id="morse-close-btn" style="background:none; border:1px solid #00ff66; color:#00ff66; cursor:pointer; padding:2px 8px; font-size:11px; font-family:monospace;">[X] CLOSE</button>
+    </div>
+    <div style="color:#00e5ff; font-family:monospace; font-size:11px; margin-bottom:8px; font-weight:bold;">[LETTERS A - Z]</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(65px,1fr)); gap:6px; font-family:monospace; font-size:11px; color:#00ff66; margin-bottom:16px;">
+      <div>A &nbsp;.-</div><div>B &nbsp;-...</div><div>C &nbsp;-.-.</div><div>D &nbsp;-..</div><div>E &nbsp;.</div><div>F &nbsp;..-.</div><div>G &nbsp;--.</div><div>H &nbsp;....</div><div>I &nbsp;..</div><div>J &nbsp;.---</div><div>K &nbsp;-.-</div><div>L &nbsp;.-..</div><div>M &nbsp;--</div><div>N &nbsp;-.</div><div>O &nbsp;---</div><div>P &nbsp;.--.</div><div>Q &nbsp;--.-</div><div>R &nbsp;.-.</div><div>S &nbsp;...</div><div>T &nbsp;-</div><div>U &nbsp;..-</div><div>V &nbsp;...-</div><div>W &nbsp;.--</div><div>X &nbsp;-..-</div><div>Y &nbsp;-.--</div><div>Z &nbsp;--..</div>
+    </div>
+    <div style="color:#00e5ff; font-family:monospace; font-size:11px; margin-bottom:8px; font-weight:bold;">[NUMBERS 0 - 9]</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:6px; font-family:monospace; font-size:11px; color:#00ff66;">
+      <div>0 &nbsp;-----</div><div>1 &nbsp;.----</div><div>2 &nbsp;..---</div><div>3 &nbsp;...--</div><div>4 &nbsp;....-</div><div>5 &nbsp;.....</div><div>6 &nbsp;-....</div><div>7 &nbsp;--...</div><div>8 &nbsp;---..</div><div>9 &nbsp;----.</div>
     </div>
   </div>
 </div>
@@ -114,29 +216,152 @@
 {% block extra_js %}
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const screen = document.getElementById("error-screen");
+    const stage = document.getElementById("stage-rotated");
+    const rotateBtn = document.getElementById("btn-rotate-stage");
     const penaltyBtn = document.getElementById("btn-do-not-click");
-    const rotateBtn = document.getElementById("btn-rotate-screen");
+    const catchBtn = document.getElementById("btn-catch-me");
 
-    let currentRotation = 0;
+    const morseBtn = document.getElementById("m-chart-btn");
+    const morseModal = document.getElementById("morse-chart-modal");
+    const morseClose = document.getElementById("morse-close-btn");
 
-    // DO NOT CLICK HERE -> Sends participants back to Level 0!
+    let currentRotation = 180;
+
+    function handleRotate(e) {
+      if (e) e.preventDefault();
+      // Clean toggle between 180deg (inverted) and 0deg (upright)
+      currentRotation = currentRotation === 180 ? 0 : 180;
+      stage.style.transform = `rotate(${currentRotation}deg)`;
+    }
+
+    if (rotateBtn) {
+      rotateBtn.addEventListener("click", handleRotate);
+    }
+
+    // Catch Me Repelling Button Logic
+    if (catchBtn && stage) {
+      const proximity = 85; // Distance to trigger dodge
+      const padding = 24;
+      let isDetached = false;
+
+      function dodgeCatch(pointerX, pointerY) {
+        const stageRect = stage.getBoundingClientRect();
+        const btnRect = catchBtn.getBoundingClientRect();
+
+        let currentLeft, currentTop;
+        if (!isDetached) {
+          // Switch to absolute positioning inside stage
+          if (currentRotation === 180) {
+            currentLeft = stageRect.right - btnRect.right;
+            currentTop = stageRect.bottom - btnRect.bottom;
+          } else {
+            currentLeft = btnRect.left - stageRect.left;
+            currentTop = btnRect.top - stageRect.top;
+          }
+          catchBtn.style.position = "absolute";
+          catchBtn.style.zIndex = "999";
+          catchBtn.style.margin = "0";
+          catchBtn.style.left = `${currentLeft}px`;
+          catchBtn.style.top = `${currentTop}px`;
+          isDetached = true;
+        } else {
+          currentLeft = parseFloat(catchBtn.style.left) || (btnRect.left - stageRect.left);
+          currentTop = parseFloat(catchBtn.style.top) || (btnRect.top - stageRect.top);
+        }
+
+        const btnCenterX = btnRect.left + btnRect.width / 2;
+        const btnCenterY = btnRect.top + btnRect.height / 2;
+
+        const dx = btnCenterX - pointerX;
+        const dy = btnCenterY - pointerY;
+        const dist = Math.hypot(dx, dy);
+
+        let angle = Math.atan2(dy, dx);
+        if (dist < 4) {
+          angle = Math.random() * Math.PI * 2;
+        }
+
+        const wobble = (Math.random() - 0.5) * 0.4;
+        const hopDist = 150 + Math.random() * 60;
+
+        // In 180° rotated container, screen direction maps inverted in local coords
+        const sign = currentRotation === 180 ? -1 : 1;
+        let targetLeft = currentLeft + Math.cos(angle + wobble) * hopDist * sign;
+        let targetTop = currentTop + Math.sin(angle + wobble) * hopDist * sign;
+
+        const minLeft = padding;
+        const maxLeft = Math.max(minLeft, stageRect.width - btnRect.width - padding);
+        const minTop = padding;
+        const maxTop = Math.max(minTop, stageRect.height - btnRect.height - padding);
+
+        if (targetLeft < minLeft || targetLeft > maxLeft) {
+          targetLeft = targetLeft < minLeft
+            ? minLeft + (maxLeft - minLeft) * (0.45 + Math.random() * 0.45)
+            : minLeft + (maxLeft - minLeft) * (0.05 + Math.random() * 0.45);
+        }
+
+        if (targetTop < minTop || targetTop > maxTop) {
+          targetTop = targetTop < minTop
+            ? minTop + (maxTop - minTop) * (0.45 + Math.random() * 0.45)
+            : minTop + (maxTop - minTop) * (0.05 + Math.random() * 0.45);
+        }
+
+        targetLeft = Math.max(minLeft, Math.min(maxLeft, targetLeft));
+        targetTop = Math.max(minTop, Math.min(maxTop, targetTop));
+
+        catchBtn.style.left = `${targetLeft}px`;
+        catchBtn.style.top = `${targetTop}px`;
+      }
+
+      document.addEventListener("mousemove", (e) => {
+        const btnRect = catchBtn.getBoundingClientRect();
+        const btnCenterX = btnRect.left + btnRect.width / 2;
+        const btnCenterY = btnRect.top + btnRect.height / 2;
+        const dist = Math.hypot(btnCenterX - e.clientX, btnCenterY - e.clientY);
+
+        if (dist < proximity) {
+          dodgeCatch(e.clientX, e.clientY);
+        }
+      });
+
+      catchBtn.addEventListener("mouseenter", (e) => {
+        dodgeCatch(e.clientX, e.clientY);
+      });
+
+      catchBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        alert("You got me , but I wasted your time.");
+      });
+    }
+
+    // Do Not Click Here Button (clickbait penalty) -> sends participant back to Level 0
     if (penaltyBtn) {
-      penaltyBtn.addEventListener("click", () => {
-        alert("SECURITY WARNING:\n\nYou were explicitly warned: DO NOT CLICK HERE.\n\nDemoting authorization back to Level 0.");
+      penaltyBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("SECURITY WARNING:\n\nYou were explicitly told: DO NOT CLICK HERE.\n\nDemoting clearance back to Level 0.");
         window.location.href = "/error/penalty";
       });
     }
 
-    // ROTATE -> Changes page orientation (180deg or random angles)
-    if (rotateBtn && screen) {
-      rotateBtn.addEventListener("click", () => {
-        const angles = [180, 90, 270, 180, 360];
-        const nextAngle = angles[Math.floor(Math.random() * angles.length)];
-        currentRotation = (currentRotation + nextAngle) % 360;
-        screen.style.transform = `rotate(${currentRotation}deg)`;
+    // Morse Modal Open/Close
+    if (morseBtn && morseModal) {
+      morseBtn.addEventListener("click", () => {
+        morseModal.style.display = "flex";
       });
     }
+
+    if (morseClose && morseModal) {
+      morseClose.addEventListener("click", () => {
+        morseModal.style.display = "none";
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && morseModal) {
+        morseModal.style.display = "none";
+      }
+    });
   });
 </script>
 {% endblock %}

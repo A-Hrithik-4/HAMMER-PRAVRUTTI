@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Level 2 — clues-are-not-here.html{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level2.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
+  <div class="state-icon">EVENT PAUSED</div>
+  <h2>Hold your position, Analyst.</h2>
+</div>
+<div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
+  <div class="state-icon">TERMINAL FROZEN</div>
+  <h2>Your terminal has been frozen</h2>
+</div>
+
+<div class="level2-container text-center">
+  <div class="badge frozen" style="margin: 0 auto; display: inline-flex;">
+    <i data-lucide="alert-octagon"></i> LEVEL 2 — NULL REGISTER
+  </div>
+  <h1 class="mt-16" style="font-size: 26px; color: #ff0055;">THE CLUES ARE NOT HERE</h1>
+
+  <div class="engine-terminal mt-16" style="text-align: left;">
+    [DIAGNOSTIC EXCEPTION]<br>
+    <span class="text-secondary">&gt; RESOURCE: /level/2/clues-are-not-here.html</span><br>
+    <span style="color:#ff0055;">&gt; We told you there were no clues here. Wanna go back to Level 2?</span><br>
+    <span class="text-secondary">&gt; Or maybe,explore! This could be the right place.</span><br>
+    <span style="color:#ff0055;">&gt; You never know 😉</span><br>
+  </div>
+
+  <div class="mt-24">
+    <a href="/level/2" class="btn btn-secondary" style="font-family: var(--font-code, monospace); font-size: 13px;">
+      <i data-lucide="arrow-left"></i> RETURN TO LEVEL 2
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    if (typeof IPL !== "undefined" && IPL.startStatusPolling) {
+      IPL.startStatusPolling();
+    }
+  });
+</script>
+{% endblock %}

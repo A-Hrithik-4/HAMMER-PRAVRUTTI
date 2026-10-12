@@ -1,86 +1,117 @@
-/* Level 5 — The Shifting Grid JavaScript Logic */
+/* Level 5 — The Shifting Grid JavaScript Logic (Flip Mechanics & Memory Verification) */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Deterministic 50-cell grid mapping (numbers 1 to 50, fixed across attempts)
+  // Deterministic 50-cell grid mapping: 25 at IH27, 19 at IH12, 0 at IH26, 15 at IH44
   const GRID_MAPPING = [
-    14, 3, 29, 41, 12, 50, 7, 20, 31, 16,
-    2, 45, 9, 28, 38, 1, 19, 25, 4, 33,
-    48, 11, 23, 6, 36, 17, 44, 10, 30, 5,
-    27, 49, 15, 34, 21, 8, 43, 13, 26, 40,
-    37, 22, 47, 18, 39, 32, 24, 42, 35, 46
+    14, 3, 17, 41, 12, 50, 7, 20, 31, 16,
+    2, 19, 9, 28, 38, 1, 45, 44, 4, 33,
+    48, 11, 23, 6, 36, 0, 25, 10, 30, 5,
+    27, 49, 18, 34, 21, 8, 43, 13, 26, 40,
+    37, 22, 47, 15, 39, 32, 24, 42, 35, 46
   ];
 
   const gridContainer = document.getElementById("blocks-grid");
   const checkBtn = document.getElementById("btn-check-sequence");
   const clearBtn = document.getElementById("btn-reset-selection");
-  const progressBar = document.getElementById("verification-progress");
 
-  let selectedTokens = []; // [{ idx, num }]
+  let selectedTokens = []; // [{ idx, num, code }]
+  let isFlipping = false;
 
-  // Render 50 Cells
+  // Render 50 Cells with Unique IH Codes (IH1..IH50)
   if (gridContainer) {
     gridContainer.innerHTML = "";
     GRID_MAPPING.forEach((num, idx) => {
+      const code = `IH${idx + 1}`;
       const cell = document.createElement("div");
       cell.className = "grid-cell";
       cell.dataset.idx = idx;
       cell.dataset.num = num;
-      cell.innerHTML = `<span class="cell-label">#${String(idx + 1).padStart(2, "0")}</span>`;
+      cell.dataset.code = code;
+      cell.innerHTML = `<span class="cell-label">${code}</span>`;
 
-      cell.addEventListener("click", () => handleCellClick(cell, idx, num));
+      cell.addEventListener("click", () => handleCellClick(cell, idx, num, code));
       gridContainer.appendChild(cell);
     });
   }
 
-  function handleCellClick(cell, idx, num) {
-    // Reveal the number on click
-    cell.classList.add("revealed");
-    cell.innerHTML = `
-      <span class="cell-num-val">${num}</span>
-      <span class="cell-sub-idx">#${String(idx + 1).padStart(2, "0")}</span>
-    `;
+  function handleCellClick(cell, idx, num, code) {
+    if (isFlipping) return;
 
-    // Check if already selected
+    // 1. Check if already selected
     const existingIndex = selectedTokens.findIndex(item => item.idx === idx);
     if (existingIndex !== -1) {
-      // Deselect
+      // Deselect card and flip back
       selectedTokens.splice(existingIndex, 1);
-      cell.classList.remove("selected");
-      const badge = cell.querySelector(".cell-order-badge");
-      if (badge) badge.remove();
-    } else {
-      // Select if under 4 tokens
-      if (selectedTokens.length < 4) {
-        selectedTokens.push({ idx, num });
-        cell.classList.add("selected");
-        const orderBadge = document.createElement("span");
-        orderBadge.className = "cell-order-badge";
-        orderBadge.textContent = selectedTokens.length;
-        cell.appendChild(orderBadge);
-      } else {
-        if (typeof IPL !== "undefined" && IPL.showToast) {
-          IPL.showToast("Maximum 4 sequence blocks can be chosen. Clear to change.", "warning");
-        }
-      }
+      cell.classList.remove("selected", "revealed");
+      cell.innerHTML = `<span class="cell-label">${code}</span>`;
+      updateOrderBadges();
+      updateButtonsUI();
+      return;
     }
 
-    updateSlotsUI();
+    // 2. Strict Lock: NEVER allow selecting or revealing more than 4 cards
+    if (selectedTokens.length >= 4) {
+      return;
+    }
+
+    // 3. Select Card and reveal number
+    selectedTokens.push({ idx, num, code });
+    cell.classList.add("revealed", "selected");
+    cell.innerHTML = `
+      <span class="cell-num-val">${num}</span>
+      <span class="cell-sub-idx">${code}</span>
+      <span class="cell-order-badge">${selectedTokens.length}</span>
+    `;
+
+    updateButtonsUI();
+
+    // 4. The moment the fourth card is selected: flip ALL cards back after a brief moment
+    if (selectedTokens.length === 4) {
+      isFlipping = true;
+      setTimeout(() => {
+        flipAllSelectedBack();
+        isFlipping = false;
+        updateButtonsUI();
+      }, 600);
+    }
   }
 
-  function updateSlotsUI() {
-    for (let i = 0; i < 4; i++) {
-      const slot = document.getElementById(`slot-${i}`);
-      if (slot) {
-        if (selectedTokens[i]) {
-          slot.textContent = selectedTokens[i].num;
-          slot.classList.remove("empty");
-        } else {
-          slot.textContent = "—";
-          slot.classList.add("empty");
+  function flipAllSelectedBack() {
+    // For selected cells: hide numbers, keep .selected highlight and order badge
+    selectedTokens.forEach((token, orderIdx) => {
+      const cell = gridContainer.children[token.idx];
+      if (cell) {
+        cell.classList.remove("revealed");
+        cell.innerHTML = `
+          <span class="cell-label">${token.code}</span>
+          <span class="cell-order-badge">${orderIdx + 1}</span>
+        `;
+      }
+    });
+
+    // Ensure all other cells remain strictly concealed
+    const allCells = gridContainer.querySelectorAll(".grid-cell");
+    allCells.forEach((c, idx) => {
+      if (!selectedTokens.some(t => t.idx === idx)) {
+        c.classList.remove("revealed", "selected");
+        c.innerHTML = `<span class="cell-label">IH${idx + 1}</span>`;
+      }
+    });
+  }
+
+  function updateOrderBadges() {
+    selectedTokens.forEach((token, orderIdx) => {
+      const cell = gridContainer.children[token.idx];
+      if (cell) {
+        let badge = cell.querySelector(".cell-order-badge");
+        if (badge) {
+          badge.textContent = orderIdx + 1;
         }
       }
-    }
+    });
+  }
 
+  function updateButtonsUI() {
     if (checkBtn) {
       checkBtn.disabled = selectedTokens.length !== 4;
     }
@@ -88,20 +119,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function resetAllCells() {
     selectedTokens = [];
-    const cells = document.querySelectorAll(".grid-cell");
+    isFlipping = false;
+    if (!gridContainer) return;
+
+    const cells = gridContainer.querySelectorAll(".grid-cell");
     cells.forEach((cell, idx) => {
+      const code = `IH${idx + 1}`;
       cell.classList.remove("revealed", "selected");
-      cell.innerHTML = `<span class="cell-label">#${String(idx + 1).padStart(2, "0")}</span>`;
+      cell.innerHTML = `<span class="cell-label">${code}</span>`;
     });
-    updateSlotsUI();
-    if (progressBar) progressBar.style.width = "0%";
+
+    updateButtonsUI();
   }
 
   if (clearBtn) {
     clearBtn.addEventListener("click", resetAllCells);
   }
 
-  // Check Sequence Submission
+  // Check Sequence Submission (Target: 25 -> 19 -> 0 -> 15)
   if (checkBtn) {
     checkBtn.addEventListener("click", async () => {
       if (selectedTokens.length !== 4) return;
@@ -109,7 +144,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const sequence = selectedTokens.map(item => item.num);
 
       if (typeof IPL !== "undefined" && IPL.showLoading) {
-        await IPL.showLoading("VALIDATING MEMORY SEQUENCE...", 600);
+        await IPL.showLoading("VALIDATING SEQUENCE...", 600);
       }
 
       try {
@@ -121,7 +156,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const data = await res.json();
 
         if (data.ok && data.redirect) {
-          if (progressBar) progressBar.style.width = "100%";
           if (typeof IPL !== "undefined" && IPL.showToast) {
             IPL.showToast("SEQUENCE VERIFIED: Core mainframe unsealed!", "success");
           }
@@ -132,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (typeof IPL !== "undefined" && IPL.showToast) {
             IPL.showToast("SEQUENCE REJECTED: Sequence mismatch. Grid reset.", "error");
           }
-          // Conceal cells again but keep same positions
+          // Flip back / reset on failure
           setTimeout(resetAllCells, 500);
         }
       } catch (err) {

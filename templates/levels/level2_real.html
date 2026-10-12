@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Level 2 — clues-are-here.html{% endblock %}
+{% block title %}Level 2 — The Clues Are Here{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/levels/level2.css') }}">
@@ -9,74 +9,33 @@
 <div id="pause-overlay" class="state-overlay {{ 'active' if paused else '' }}">
   <div class="state-icon">EVENT PAUSED</div>
   <h2>Hold your position, Analyst.</h2>
-  <p>Command has paused the mission. Play will resume shortly.</p>
 </div>
-
 <div id="frozen-overlay" class="state-overlay frozen {{ 'active' if frozen else '' }}">
   <div class="state-icon">TERMINAL FROZEN</div>
   <h2>Your terminal has been frozen</h2>
-  <p>Contact Command for reactivation.</p>
 </div>
 
-<div class="level2-container">
+<div class="level2-container text-center">
   <div class="badge success" style="margin: 0 auto; display: inline-flex;">
-    <i data-lucide="unlock"></i> LEVEL 02 // clues-are-here.html
+    <i data-lucide="unlock"></i> LEVEL 2 — AUTHENTIC CLUE
   </div>
+  <h1 class="mt-16" style="font-size: 26px;">THE CLUES ARE HERE</h1>
 
-  <div class="card level2-real-card mt-24">
-    <div class="real-tag">[ AUTHENTIC_INTEL_DISCOVERED: 0x02 ]</div>
-    <h2 class="real-title mt-16">THE ACTUAL LEVEL 2 RIDDLE</h2>
-    <p class="real-desc mt-8">
-      You successfully decoded the address bar deception. Solve the mission riddle below to advance to Level 3.
+  <div class="card mt-24" style="max-width: 680px; margin: 24px auto 0; text-align: center; background: #050505; border: 1px solid #1a1a1a; padding: 32px 28px; border-radius: 8px;">
+    <div class="card-title" style="display:flex; justify-content:center; align-items:center; text-align:center; width:100%; margin:0 auto; font-size: 16px; color: #00e5ff; letter-spacing: 0.05em; font-family: var(--font-code, monospace);">
+      CHALLENGE
+    </div>
+    <p style="color: var(--text-white, #ffffff); font-size: 15px; line-height: 1.8; text-align: center; margin: 16px auto;">
+      The key to your next level lies with the player who scored a century with the bat and claimed three wickets with the ball in the same match. Identify the player to unlock your path.
     </p>
-
-    <!-- Quiz Question 6 -->
-    <div class="riddle-box mt-24">
-      <div class="riddle-header">
-        <i data-lucide="help-circle"></i>
-        <span>IPL QUIZ RECORD // QUESTION 06</span>
-      </div>
-      <p class="riddle-statement mt-12">
-        Who became the first player in T20 cricket history to be dismissed for obstructing the field during an IPL match?
-      </p>
-    </div>
-
-    <!-- Submission Form -->
-    <div class="submission-area mt-24">
-      <form id="level2-answer-form" class="answer-form" onsubmit="event.preventDefault();">
-        <div class="field">
-          <label for="l2-answer-input">ENTER CRICKETER'S FULL NAME</label>
-          <div class="input-group mt-8">
-            <input type="text" id="l2-answer-input" class="input" placeholder="e.g. Player Name" autocomplete="off" required>
-            <button type="submit" id="l2-submit-btn" class="btn btn-primary">
-              <i data-lucide="check"></i> SUBMIT TO URL
-            </button>
-          </div>
-        </div>
-      </form>
-      <div class="target-url-hint mt-12">
-        Target URL format: <code>/level/2/&lt;player_name&gt;</code>
-      </div>
-    </div>
   </div>
+
 </div>
 {% endblock %}
 
 {% block extra_js %}
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const form = document.getElementById("level2-answer-form");
-    const input = document.getElementById("l2-answer-input");
-
-    if (form && input) {
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const ans = input.value.trim();
-        if (!ans) return;
-        window.location.href = `/level/2/${encodeURIComponent(ans)}`;
-      });
-    }
-
     if (typeof IPL !== "undefined" && IPL.startStatusPolling) {
       IPL.startStatusPolling();
     }

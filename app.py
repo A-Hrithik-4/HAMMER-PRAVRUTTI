@@ -60,7 +60,7 @@ app.config["SESSION_COOKIE_SECURE"] = os.environ.get(
 # =========================================================
 EVENT_ACCESS_PASSWORD = os.environ.get(
     "EVENT_ACCESS_PASSWORD",
-    "monisha_2644_h"
+    "access_hammer_monisha_2644"
 )
 
 # =========================================================
@@ -68,7 +68,7 @@ EVENT_ACCESS_PASSWORD = os.environ.get(
 # =========================================================
 ADMIN_PASSWORD = os.environ.get(
     "ADMIN_PASSWORD",
-    "admin_monisha_1804"
+    "forgot_password_twice"
 )
 MAX_TEAM_NAME_LEN = 30
 
@@ -497,6 +497,9 @@ def level_view(level_num):
 
 
 # Specific Level 2 filename routes
+@app.route("/level/2/clues-are-not-here")
+@app.route("/level/2/clues_are_not_here.html")
+@app.route("/level/2/clues_are_not_here")
 @app.route("/level/2/clues-are-not-here.html")
 @require_team
 def level2_decoy():
@@ -507,7 +510,7 @@ def level2_decoy():
     if g.team["current_level"] < 2:
         return redirect(_route_for_level(g.team["current_level"], g.team))
     return render_template(
-        "levels/level2.html",
+        "levels/level2_decoy.html",
         team=g.team,
         paused=state["status"] == EVENT_PAUSED,
         frozen=bool(g.team["frozen"]),
@@ -515,6 +518,9 @@ def level2_decoy():
     )
 
 
+@app.route("/level/2/clues-are-here")
+@app.route("/level/2/clues_are_here.html")
+@app.route("/level/2/clues_are_here")
 @app.route("/level/2/clues-are-here.html")
 @require_team
 def level2_real():
@@ -527,6 +533,26 @@ def level2_real():
     return render_template(
         "levels/level2_real.html",
         team=g.team,
+        paused=state["status"] == EVENT_PAUSED,
+        frozen=bool(g.team["frozen"]),
+        ended=state["status"] == EVENT_ENDED,
+    )
+
+
+@app.route("/level/3/9")
+@app.route("/level/3/09")
+@require_team
+def level3_clue():
+    state = get_event_state()
+    gate = _gate_or_none(g.team, state)
+    if gate:
+        return gate
+    if g.team["current_level"] < 3:
+        return redirect(_route_for_level(g.team["current_level"], g.team))
+    return render_template(
+        "levels/level3.html",
+        team=g.team,
+        clue_unlocked=True,
         paused=state["status"] == EVENT_PAUSED,
         frozen=bool(g.team["frozen"]),
         ended=state["status"] == EVENT_ENDED,
@@ -546,6 +572,10 @@ def level_answer(level_num, answer):
 
     if level_num != g.team["current_level"] or level_num not in LEVEL_ROUTES:
         return render_template("levels/not_found.html"), 404
+
+    # Level 3 clue mechanic: entering 9 shows -7 shuffle instead of skipping to Level 4
+    if level_num == 3 and answer.strip() in ("9", "09"):
+        return redirect(url_for("level3_clue"))
 
     if check_level_answer(level_num, answer):
         next_level = level_num + 1
@@ -581,6 +611,22 @@ def verify_level_step(level_num):
 
     if not step_id:
         return jsonify({"ok": False, "reason": "missing_step_id"}), 400
+
+    if level_num == 3:
+        clean_ans = str(raw_answer).strip()
+        if clean_ans in ("9", "09", "9 runs", "9runs"):
+            return jsonify({"ok": True})
+        else:
+            # TRAP: Any answer other than 9 resets team to Level 0 with ZERO hint!
+            set_team_level(g.team["team_id"], 0)
+            return jsonify({"ok": False, "redirect": url_for("level0")})
+
+    if level_num == 4 and step_id in ("final", "passkey"):
+        correct = check_step_answer(level_num, step_id, raw_answer)
+        if correct:
+            set_team_level(g.team["team_id"], 5)
+            return jsonify({"ok": True, "redirect": url_for("level_view", level_num=5)})
+        return jsonify({"ok": False})
 
     correct = check_step_answer(level_num, step_id, raw_answer)
     return jsonify({"ok": correct})

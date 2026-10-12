@@ -1,214 +1,456 @@
-/* Level 3 — The Selection Cipher Stylesheet */
+/* ==========================================================================
+   Level 3 — Organic Tactical Scatter, Dead-Center Alignment & Visible Footer
+   ========================================================================== */
 
-.level3-container {
-  max-width: 740px;
-  margin: 32px auto 0;
+/* --- Solid Pitch-Black Base & Universal Layout Framing ------------------- */
+html,
+body {
+  height: 100vh !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
 }
 
-.trivia-card,
-.cipher-field-card,
-.submission-card {
-  padding: 30px 28px;
-  background: var(--card);
-  border: 1px solid var(--border-bright);
-  border-radius: var(--radius-card);
-  box-shadow: var(--glass-shadow);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+/* Global Selection: Transparent everywhere by default */
+*::selection,
+*::-moz-selection {
+  background: transparent !important;
 }
 
-.card-tag {
-  font-family: var(--font-code);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--primary);
-  letter-spacing: 0.1em;
+/* Header: Sticky at top with fixed compact height */
+header {
+  flex-shrink: 0 !important;
+  background: rgba(5, 8, 14, 0.9) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  z-index: 500 !important;
 }
 
-.trivia-title {
-  font-size: 20px;
-  font-weight: 700;
-  color: #fff;
+header .header-inner {
+  padding: 10px 32px !important;
 }
 
-.trivia-question {
-  color: var(--text-secondary);
-  font-size: 15px;
-  line-height: 1.5;
+/* Footer: Fixed at bottom, fully visible and styled */
+footer {
+  flex-shrink: 0 !important;
+  background: #000000 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 8px 32px !important;
+  font-size: 11px !important;
+  font-family: var(--font-code, monospace) !important;
+  color: var(--text-secondary, #64748b) !important;
+  z-index: 100 !important;
 }
 
-.input-group {
-  display: flex;
-  gap: 12px;
+/* Main: Takes exact remaining height between header & footer, dead-centers content */
+main {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  background: #000000 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.input-group .input {
-  flex: 1;
-}
-
-/* Shift Box */
-.shift-box {
-  background: rgba(0, 255, 102, 0.08);
-  border: 1px solid rgba(0, 255, 102, 0.35);
-  border-radius: var(--radius-input);
-  padding: 16px 20px;
-  animation: fadeIn 0.4s ease;
-}
-
-.shift-badge {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-code);
-  font-size: 13px;
-  color: var(--success);
-}
-
-.shift-value {
-  font-size: 15px;
-  color: #fff;
-  background: rgba(0, 255, 102, 0.2);
-  padding: 2px 10px;
-  border-radius: 4px;
-  border: 1px solid var(--success);
-}
-
-.shift-hint {
-  font-size: 12px;
-  color: #94a3b8;
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* Cipher Field & Scattered Letters */
-.cipher-field-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cipher-status-indicator {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-code);
-  font-size: 11px;
-  color: var(--warning);
-}
-
-.stream-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--warning);
-  animation: pulseDot 1.5s infinite;
-}
-
-.cipher-instructions {
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-
-.letter-matrix {
-  display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 10px;
-  background: rgba(4, 8, 16, 0.9);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-input);
-  padding: 20px 16px;
-  font-family: var(--font-code);
-  text-align: center;
-  user-select: all; /* Allows select all */
-}
-
-.matrix-char {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  font-size: 16px;
-  font-weight: 700;
-  border-radius: 8px;
+/* Screen Wrapper filling Main completely */
+.scatter-screen-wrapper {
   position: relative;
-  transition: all 0.25s ease;
-}
-
-.matrix-char.decoy {
-  color: #475569;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.04);
-}
-
-.matrix-char.target {
-  color: #94a3b8;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* When illuminated by Ctrl+A / Cmd+A */
-.matrix-char.target.illuminated {
-  color: #030712 !important;
-  background: #00ff66 !important;
-  border-color: #00ff66 !important;
-  box-shadow: 0 0 16px rgba(0, 255, 102, 0.8) !important;
-  transform: scale(1.08);
-}
-
-.matrix-char.target.illuminated::after {
-  content: attr(data-idx);
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  width: 18px;
-  height: 18px;
-  background: #00e5ff;
-  color: #030712;
-  font-size: 10px;
-  font-weight: 800;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 8px #00e5ff;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
-.sequence-box {
-  background: rgba(0, 240, 255, 0.08);
-  border: 1px dashed rgba(0, 240, 255, 0.4);
-  border-radius: var(--radius-input);
-  padding: 14px 18px;
+/* --- Organic Scatter Canvas (Layered behind the center block) ----------- */
+#scatter-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+#scatter-dummies {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* --- Characters: Solid Bright White, Normal Brightness, No Glow ---------- */
+.sc-char,
+.cipher-target {
+  position: absolute;
+  display: inline-block;
+  font-family: var(--font-code, monospace);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  line-height: 1;
+  pointer-events: auto;
+  transform-origin: center center;
+}
+
+/* DUMMY CHARACTERS: Never show selection highlight (Stay white & unselected!) */
+.sc-char {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.sc-char::selection,
+.sc-char::-moz-selection {
+  background: transparent !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+/* CIPHER TARGET CHARACTERS: Turn green when Cmd+A / Ctrl+A / dragged */
+.cipher-target {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  cursor: default;
+  z-index: 5;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.cipher-target::selection,
+.cipher-target::-moz-selection,
+.cipher-target.highlighted {
+  background-color: #00ff66 !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+  border-radius: 2px !important;
+  text-shadow: none !important;
+}
+
+/* Standard rotation helper classes */
+.rot-n25 { transform: rotate(-25deg); }
+.rot-n18 { transform: rotate(-18deg); }
+.rot-n12 { transform: rotate(-12deg); }
+.rot-n8  { transform: rotate(-8deg); }
+.rot-8   { transform: rotate(8deg); }
+.rot-15  { transform: rotate(15deg); }
+.rot-22  { transform: rotate(22deg); }
+.rot-35  { transform: rotate(35deg); }
+.rot-180 { transform: rotate(180deg); }
+
+/* --- Central Block: Dead-Center HAMMER Level 5 Tactical Panel ------------ */
+.level3-center-wrap {
+  position: relative;
+  z-index: 20;
+  width: 440px;
+  max-width: 440px;
+  margin: 0 auto;
+  pointer-events: auto;
+  user-select: none !important;
+  -webkit-user-select: none !important;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: center;
 }
 
-.seq-label {
-  font-family: var(--font-code);
+/* Iconic HAMMER Level 5 Master Block Panel */
+.tactical-panel-block {
+  width: 100%;
+  background: rgba(8, 13, 15, 0.95) !important;
+  border: 1px solid #162421 !important;
+  border-radius: 12px;
+  padding: 14px 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.95), 
+              0 0 0 1px rgba(16, 185, 129, 0.25),
+              0 0 30px rgba(16, 185, 129, 0.1) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.tactical-panel-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #10b981, transparent);
+  opacity: 0.9;
+  z-index: 2;
+}
+
+.badge.playing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(6, 78, 59, 0.3) !important;
+  border: 1px solid rgba(16, 185, 129, 0.4) !important;
+  color: #34d399 !important;
+  padding: 3px 12px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  backdrop-filter: blur(12px);
+}
+
+/* Card General Styling (From HAMMER Level 5) */
+.card.level4-card {
+  position: relative;
+  width: 100%;
+  background: rgba(3, 7, 8, 0.85) !important;
+  border: 1px solid #1a2a26 !important;
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card.level4-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #10b981, transparent);
+  opacity: 0.6;
+}
+
+.intel-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #f43f5e;
+  text-transform: uppercase;
+  font-family: var(--font-code, monospace);
+}
+
+.intel-tag svg {
+  width: 13px;
+  height: 13px;
+}
+
+.question-text {
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 500;
+  margin-top: 5px;
+  margin-bottom: 6px;
+  user-select: none !important;
+}
+
+.card-title {
+  color: #f8fafc;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: var(--font-code, monospace);
+}
+
+.field {
+  width: 100%;
+}
+
+.input.level4-input {
+  width: 100%;
+  height: 30px;
+  background: #020506 !important;
+  border: 1px solid #1e293b !important;
+  color: #34d399 !important;
+  font-family: var(--font-code, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  outline: none;
+  box-sizing: border-box;
+  text-align: center;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+  margin-bottom: 6px;
+}
+
+.input.level4-input:focus {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.5) !important;
+  color: #6ee7b7 !important;
+}
+
+.input.error {
+  border-color: #f43f5e !important;
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.25) !important;
+  animation: micro-shake 0.25s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes micro-shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+}
+
+.btn.level4-btn {
+  width: 100%;
+  height: 28px;
+  background: #0f172a !important;
+  border: 1px solid #10b981 !important;
+  color: #34d399 !important;
+  font-family: var(--font-code, monospace);
   font-size: 11px;
   font-weight: 700;
-  color: var(--primary);
+  letter-spacing: 1.5px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
 }
 
-.seq-stream {
-  font-family: var(--font-code);
-  font-size: 16px;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: 0.15em;
+.btn.level4-btn svg {
+  width: 13px;
+  height: 13px;
 }
 
-.target-hint {
-  font-family: var(--font-code);
-  font-size: 12px;
-  color: var(--text-muted);
+.btn.level4-btn:hover:not(:disabled) {
+  background: #10b981 !important;
+  color: #022c22 !important;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3) !important;
 }
 
-.target-hint code {
-  color: var(--primary);
+.btn.level4-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  border-color: #334155 !important;
+  color: #64748b !important;
+  background: #090d16 !important;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
+/* --- Compact Cipher Frequency Card -------------------------------------- */
+.cipher-card {
+  position: relative;
+  padding: 8px 12px !important;
+  margin-top: 6px !important;
+}
+
+.cipher-content {
+  width: 100%;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.cipher-card.locked-card .cipher-content {
+  filter: blur(10px) grayscale(90%);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.2;
+}
+
+.cipher-card.unlocked-card .cipher-content {
+  filter: blur(0px) grayscale(0%);
+  opacity: 1;
+}
+
+.lock-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(3, 7, 8, 0.7);
+  backdrop-filter: blur(3px);
+  color: #f43f5e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: var(--font-code, monospace);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lock-icon {
+  width: 16px;
+  height: 16px;
+  color: #f43f5e;
+}
+
+.cipher-card.unlocked-card .lock-overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.frequency-display {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f59e0b;
+  text-align: center;
+  padding: 4px 10px;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  background: #020506;
+  letter-spacing: 2px;
+  font-family: var(--font-code, monospace);
+  transition: all 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  line-height: 1.2;
+}
+
+.frequency-display.locked {
+  color: #34d399 !important;
+  border-color: #10b981 !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.25), inset 0 2px 4px rgba(0, 0, 0, 0.6) !important;
+}
+
+@media (max-height: 700px) {
+  .sc-char, .cipher-target {
+    font-size: 13px;
+  }
+  .tactical-panel-block {
+    padding: 8px 10px;
+  }
+  .card.level4-card {
+    padding: 8px 10px;
+  }
 }

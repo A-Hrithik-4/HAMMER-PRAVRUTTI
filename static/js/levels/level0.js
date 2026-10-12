@@ -3,70 +3,65 @@
 const RESPONSES = {
   a: {
     type: "info",
-    title: "Seriously",
+    title: "Salman Khan 🦌",
     body: `
       <div style="text-align: center;">
-        <img src="/static/images/pmmodi.webp" alt="PM Narendra Modi" style="width: 100%; max-width: 280px; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
-        <p style="font-weight: 600; color: #fff; margin-bottom: 4px;">Namaskar Mitron</p>
-        <p style="color: #94a3b8; font-size: 13px;">Give me some rest — 3 terms in a row and you want a 4th?</p>
+        <img src="/static/images/salman_khan.jpeg" alt="Salman Khan" style="width: 100%; max-width: 280px; max-height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
+        <p style="font-weight: 700; color: #facc15; font-size: 15px; line-height: 1.5; margin: 0 0 4px;">“Dear HOD , dont make BHAI treat you like a deer ” 💀</p>
       </div>
     `,
   },
   b: {
     type: "info",
-    title: "TVK!",
+    title: "Darshan 🔒",
     body: `
       <div style="text-align: center;">
-        <img src="/static/images/thalapathy.png" alt="Thalapathy Vijay" style="width: 100%; max-width: 280px; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
-        <p style="color: #facc15; font-size: 20px;">🔥🔥🔥🔥🔥🔥🔥🔥</p>
+        <img src="/static/images/darshan.jpeg" alt="Darshan" style="width: 100%; max-width: 280px; max-height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
+        <p style="font-weight: 700; color: #facc15; font-size: 15px; line-height: 1.5; margin: 0 0 4px;">“Bunking was a small crime… bro brought jail-level experience to the meeting!” 😭</p>
       </div>
     `,
   },
   c: {
     type: "info",
-    title: "Wrong Pitch",
+    title: "Vijay Thalapathy 😎",
+    audio: "/static/audio/thalapathy.mp3",
     body: `
       <div style="text-align: center;">
-        <img src="/static/images/kohli.jpg" alt="Virat Kohli" style="width: 100%; max-width: 280px; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
-        <p style="color: #94a3b8; font-size: 13px;">Prime Minister of India, not the United Kingdom.</p>
+        <img src="/static/images/thalapathy.jpg" alt="Vijay Thalapathy" style="width: 100%; max-width: 280px; max-height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
+        <p style="font-weight: 700; color: #facc15; font-size: 16px; line-height: 1.5; margin: 0 0 4px;">“Vaathi Coming 🔥🔥”</p>
       </div>
     `,
   },
   d: {
-  type: "info",
-  title: "Prime Minister 🫡",
-  body: `
-    <div style="text-align:center;line-height:1.7;color:#cbd5e1;font-size:14px;">
-      Your vote is recorded. Your cabinet position is under review. 💀
-
-      <p>Unfortunately, the Election Commission has left the chat.</p>
-      <p>Rule #1: Not everything deserves your attention.</p>
-      <p>Rule #2: Sometimes, the obvious is a distraction.</p>
-      <p style="color:#00ff66;font-weight:800;">
-        Stay alert, future analyst. Your PM has important business to attend to. 🫡
-      </p>
-    </div>
-  `,
-},
+    type: "info",
+    title: "Mohanlal 😂",
+    audio: "/static/audio/mohan_lal.mp3",
+    body: `
+      <div style="text-align: center;">
+        <img src="/static/images/mohan_lal.jpeg" alt="Mohanlal" style="width: 100%; max-width: 280px; max-height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--border);">
+        <p style="font-weight: 700; color: #facc15; font-size: 16px; line-height: 1.5; margin: 0 0 4px;">“Eda mone, attendance thadaa!”</p>
+      </div>
+    `,
+  },
 };
 
-let tvkAudio = null;
+let activeAudio = null;
 
-function playTVKAudio() {
-  if (!tvkAudio) {
-    tvkAudio = new Audio("/static/audio/apdi_podu.mp3");
+function stopActiveAudio() {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+    activeAudio = null;
   }
-  tvkAudio.currentTime = 0;
-  tvkAudio.play().catch((err) => {
-    console.log("Audio play deferred or prevented by browser policy:", err);
-  });
 }
 
-function stopTVKAudio() {
-  if (tvkAudio) {
-    tvkAudio.pause();
-    tvkAudio.currentTime = 0;
-  }
+function playTrack(audioSrc) {
+  stopActiveAudio();
+  if (!audioSrc) return;
+  activeAudio = new Audio(audioSrc);
+  activeAudio.play().catch((err) => {
+    console.log("Audio play deferred or prevented by browser policy:", err);
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -76,10 +71,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const choice = btn.dataset.choice;
       const r = RESPONSES[choice];
 
-      if (choice === "b") {
-        playTVKAudio();
+      // Audio only for Thalapathy (c) and Mohanlal (d)
+      if (r && r.audio) {
+        playTrack(r.audio);
       } else {
-        stopTVKAudio();
+        stopActiveAudio();
       }
 
       if (r && typeof IPL !== "undefined" && IPL.showPopup) {
@@ -94,17 +90,17 @@ document.addEventListener("DOMContentLoaded", () => {
       // Stop audio if popup is closed
       setTimeout(() => {
         const closeX = document.getElementById("popup-close-x");
-        if (closeX) closeX.addEventListener("click", stopTVKAudio);
+        if (closeX) closeX.addEventListener("click", stopActiveAudio);
 
         const backdrop = document.querySelector(".popup-backdrop");
-        if (backdrop) backdrop.addEventListener("click", stopTVKAudio);
+        if (backdrop) backdrop.addEventListener("click", stopActiveAudio);
       }, 50);
     });
   });
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      stopTVKAudio();
+      stopActiveAudio();
     }
   });
 
@@ -115,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function triggerCSKUnlock() {
     if (unlocked) return;
     unlocked = true;
-    stopTVKAudio();
+    stopActiveAudio();
 
     if (typeof IPL !== "undefined" && IPL.showLoading) {
       await IPL.showLoading("COMMON SENSE PROTOCOL VERIFIED... REDIRECTING", 800);
