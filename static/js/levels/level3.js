@@ -122,11 +122,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- Cmd+A / Ctrl+A Universal Handler ---
+  // --- Cmd+A / Ctrl+A Universal Handler ---
   window.addEventListener("keydown", (e) => {
     const isCmdA = (e.metaKey || e.ctrlKey) && (e.key === "a" || e.key === "A" || e.code === "KeyA");
     if (!isCmdA) return;
 
-    if (document.activeElement) {
+    if (q1Input) {
+      q1Input.blur();
+    }
+    if (document.activeElement && document.activeElement !== document.body) {
       document.activeElement.blur();
     }
     e.preventDefault();
@@ -135,9 +139,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const sel = window.getSelection();
       sel.removeAllRanges();
       const range = document.createRange();
-      const grid = document.querySelector(".scatter-screen-wrapper") || document.body;
-      range.selectNodeContents(grid);
-      sel.addRange(range);
+      const canvas = document.getElementById("scatter-canvas");
+      if (canvas) {
+        range.selectNodeContents(canvas);
+        sel.addRange(range);
+      }
     } catch (err) {}
 
     highlightAllTargets();
@@ -170,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // --- Organic Jitter Scatter Algorithm ---
   // Completely eliminates visible rows / lines / spreadsheet patterns
-  // Fills all empty spaces (including directly above and below the block)
+  // Fills all empty spaces across all screens and aspect ratios
   function initOrganicScatter() {
     const canvas = document.getElementById("scatter-canvas");
     const panel = document.getElementById("tactical-panel");
@@ -179,14 +185,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const dummiesContainer = document.getElementById("scatter-dummies");
     if (dummiesContainer) dummiesContainer.innerHTML = "";
 
-    const width = canvas.clientWidth || window.innerWidth;
-    const height = canvas.clientHeight || (window.innerHeight - 65);
+    const rect = canvas.getBoundingClientRect();
+    const width = rect.width || window.innerWidth;
+    const height = rect.height || (window.innerHeight - 60);
 
     const panelRect = panel.getBoundingClientRect();
     const canvasRect = canvas.getBoundingClientRect();
 
-    // Central panel bounding exclusion box with 16px safety margin
-    const buffer = 16;
+    // Central panel bounding exclusion box with responsive safety margin
+    const buffer = 18;
     const exLeft = (panelRect.left - canvasRect.left) - buffer;
     const exRight = (panelRect.right - canvasRect.left) + buffer;
     const exTop = (panelRect.top - canvasRect.top) - buffer;
@@ -203,7 +210,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    const cellSize = 36; // Organic spacing density
+    // Universal screen density scaling: adapt cellSize to screen resolution
+    const cellSize = Math.max(30, Math.min(42, Math.floor(width / Math.max(22, Math.floor(width / 36)))));
     const cols = Math.floor(width / cellSize);
     const rows = Math.floor(height / cellSize);
 

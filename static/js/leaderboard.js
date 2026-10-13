@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="col-rank">${rank}</div>
         <div class="col-team">${team.team_name || team.name}</div>
         <div class="col-level"><strong>${Math.min(currentLevel, TOTAL_LEVELS)}</strong> / ${TOTAL_LEVELS}</div>
+        <div class="col-time">${team.time_formatted || "00:00:00"}</div>
         <div class="col-status">
           <span class="badge-status ${hasCompletedAll ? 'completed' : 'playing'}">
             ${hasCompletedAll ? 'COMPLETED' : 'IN PROGRESS'}
@@ -65,10 +66,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function updateTimer(seconds) {
+    const timerEl = document.getElementById('lb-timer');
+    if (!timerEl) return;
+    const s = Math.floor(Math.max(0, seconds || 0));
+    const h = String(Math.floor(s / 3600)).padStart(2, '0');
+    const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+    const sec = String(s % 60).padStart(2, '0');
+    timerEl.textContent = `${h}:${m}:${sec}`;
+  }
+
   function fetchLeaderboard() {
     fetch('/api/leaderboard')
       .then(res => res.json())
-      .then(data => renderLeaderboard(data.teams || data))
+      .then(data => {
+        renderLeaderboard(data.teams || data);
+        if (data.elapsed_seconds !== undefined) {
+          updateTimer(data.elapsed_seconds);
+        }
+      })
       .catch(err => console.error('Leaderboard fetch error:', err));
   }
 

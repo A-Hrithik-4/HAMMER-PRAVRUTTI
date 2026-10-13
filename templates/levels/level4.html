@@ -66,7 +66,10 @@
 
         <!-- VISIBLE CORRUPTED BRAILLE DISPLAY (Translates to SOURCE - 143) -->
         <div class="transmission-arena mt-16">
-          <p class="wrong-code distorted-stream">⠎ ⠕ ⠥ ⠗ ⠉ ⠑   ⠤   ⠼ ⠁ ⠙ ⠉</p>
+          <p class="wrong-code distorted-stream">
+            <span>⠎ ⠕ ⠥ ⠗ ⠉ ⠑ ⠤ ⠼</span><br>
+            <span>⠁ ⠙ ⠉</span>
+          </p>
         </div>
       </div>
     </div>
@@ -99,8 +102,7 @@
       <div class="b-card"><span class="b-char">⠼⠚</span><span class="b-let">0</span><span class="b-dots"># + 2-4-5</span></div>
       <div class="b-card"><span class="b-char">⠤</span><span class="b-let">-</span><span class="b-dots">HYPHEN (3-6)</span></div>
     </div>
-    <!-- CORRECT BRAILLE CODE => ⠝ ⠊ ⠛ ⠺ ⠝ ⠝ ⠊   ⠊ ⠙ ⠃-->
-     
+
     <!-- Section 2: Letters (A - Z) -->
     <div class="section-heading mt-16"><i data-lucide="type"></i> ALPHABET (A - Z)</div>
     <div class="braille-grid mt-8">
@@ -138,3 +140,4 @@
 {% block extra_js %}
 <script src="{{ url_for('static', filename='js/levels/level4.js') }}"></script>
 {% endblock %}
+<!-- n i g w n n i   i d b -->

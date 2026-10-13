@@ -6,7 +6,9 @@
 html,
 body {
   height: 100vh !important;
+  height: 100dvh !important;
   max-height: 100vh !important;
+  max-height: 100dvh !important;
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
@@ -15,6 +17,7 @@ body {
   color: #ffffff !important;
   display: flex !important;
   flex-direction: column !important;
+  box-sizing: border-box;
 }
 
 /* Global Selection: Transparent everywhere by default */
@@ -67,12 +70,14 @@ main {
 .scatter-screen-wrapper {
   position: relative;
   width: 100%;
+  max-width: 100vw;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 /* --- Organic Scatter Canvas (Layered behind the center block) ----------- */
@@ -94,13 +99,13 @@ main {
   pointer-events: none;
 }
 
-/* --- Characters: Solid Bright White, Normal Brightness, No Glow ---------- */
+/* --- Characters: Solid Bright White, Universal Fluid Sizing ------------- */
 .sc-char,
 .cipher-target {
   position: absolute;
   display: inline-block;
   font-family: var(--font-code, monospace);
-  font-size: 14px;
+  font-size: clamp(12px, 1.15vw, 16px);
   font-weight: 600;
   color: #ffffff !important;
   text-shadow: none !important;
@@ -108,6 +113,7 @@ main {
   line-height: 1;
   pointer-events: auto;
   transform-origin: center center;
+  will-change: transform;
 }
 
 /* DUMMY CHARACTERS: Never show selection highlight (Stay white & unselected!) */
@@ -128,7 +134,7 @@ main {
   user-select: text !important;
   -webkit-user-select: text !important;
   cursor: default;
-  z-index: 5;
+  z-index: 10;
   transition: background-color 0.1s ease, color 0.1s ease;
 }
 
@@ -157,15 +163,51 @@ main {
 .level3-center-wrap {
   position: relative;
   z-index: 20;
-  width: 440px;
+  width: min(440px, 92vw);
   max-width: 440px;
   margin: 0 auto;
   pointer-events: auto;
   user-select: none !important;
   -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.level3-center-wrap *,
+.tactical-panel-block,
+.tactical-panel-block *,
+#tactical-panel,
+#tactical-panel *,
+#q1-card,
+#q1-card *,
+#q1-input,
+.level4-input,
+.frequency-display {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+#q1-input::selection,
+#q1-input::-moz-selection,
+.level4-input::selection,
+.level4-input::-moz-selection,
+.tactical-panel-block *::selection,
+.tactical-panel-block *::-moz-selection,
+.level3-center-wrap *::selection,
+.level3-center-wrap *::-moz-selection {
+  background: transparent !important;
+  color: inherit !important;
+  text-shadow: none !important;
+}
+
+#q1-input:focus {
+  user-select: text !important;
+  -webkit-user-select: text !important;
 }
 
 /* Iconic HAMMER Level 5 Master Block Panel */

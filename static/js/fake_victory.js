@@ -20,25 +20,26 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", resizeCanvas);
 
     // Initial Celebration Burst (Center outwards)
-    const confettiCount = 130;
+    const confettiCount = 110;
 
     function createParticle(isCenter = true) {
       const emoji = emojis[Math.floor(Math.random() * emojis.length)];
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
-      const spawnRadius = isCenter ? Math.random() * 220 : 0;
+      const spawnRadius = isCenter ? Math.random() * 260 : 0;
       const spawnAngle = Math.random() * Math.PI * 2;
+      const scale = 0.8 + Math.random() * 0.5;
 
       return {
         x: isCenter ? cx + Math.cos(spawnAngle) * spawnRadius : Math.random() * canvas.width,
-        y: isCenter ? cy + Math.sin(spawnAngle) * spawnRadius : -30 - Math.random() * 40,
-        size: Math.floor(Math.random() * 16) + 26, // 26px to 42px
-        vx: isCenter ? (Math.random() - 0.5) * 22 : (Math.random() - 0.5) * 3,
-        vy: isCenter ? (Math.random() - 0.5) * 22 - 6 : Math.random() * 2.5 + 2,
+        y: isCenter ? cy + Math.sin(spawnAngle) * spawnRadius : -40 - Math.random() * 50,
+        scale: scale,
+        vx: isCenter ? (Math.random() - 0.5) * 28 : (Math.random() - 0.5) * 6,
+        vy: isCenter ? (Math.random() - 0.5) * 26 - 10 : Math.random() * 5 + 4,
         rotation: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.16,
-        gravity: 0.13,
-        drag: isCenter ? 0.97 : 0.99,
+        vRot: (Math.random() - 0.5) * 0.18,
+        gravity: 0.22,
+        drag: isCenter ? 0.965 : 0.99,
         emoji: emoji,
         opacity: 1
       };
@@ -49,17 +50,17 @@ document.addEventListener("DOMContentLoaded", () => {
     // Clicking anywhere on page bursts extra laughing & crying emojis
     window.addEventListener("click", (e) => {
       if (e.target.closest("#btn-return-l0")) return;
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 18; i++) {
         const emoji = emojis[Math.floor(Math.random() * emojis.length)];
         confetti.push({
           x: e.clientX,
           y: e.clientY,
-          size: Math.floor(Math.random() * 14) + 24,
-          vx: (Math.random() - 0.5) * 16,
-          vy: (Math.random() - 0.5) * 16 - 4,
+          scale: 0.8 + Math.random() * 0.5,
+          vx: (Math.random() - 0.5) * 24,
+          vy: (Math.random() - 0.5) * 24 - 6,
           rotation: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.2,
-          gravity: 0.14,
+          vRot: (Math.random() - 0.5) * 0.25,
+          gravity: 0.22,
           drag: 0.96,
           emoji: emoji,
           opacity: 1
@@ -67,45 +68,57 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    function render() {
+    let lastTime = performance.now();
+
+    function render(now) {
+      const elapsed = now - lastTime;
+      lastTime = now;
+      // Normalizing to 60fps base (16.67ms per frame)
+      const dt = Math.min(2.5, Math.max(0.4, elapsed / 16.67));
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      confetti.forEach((c) => {
-        c.vx *= c.drag;
-        c.vy *= c.drag;
-        c.vy += c.gravity;
-        c.x += c.vx;
-        c.y += c.vy;
-        c.rotation += c.vRot;
+      ctx.font = '32px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.vx *= Math.pow(c.drag, dt);
+        c.vy *= Math.pow(c.drag, dt);
+        c.vy += c.gravity * dt;
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+        c.rotation += c.vRot * dt;
 
         // Reset particle as continuous raining stream when falling below screen
-        if (c.y > canvas.height + 60 || c.x < -80 || c.x > canvas.width + 80) {
+        if (c.y > canvas.height + 60 || c.x < -100 || c.x > canvas.width + 100) {
           c.x = Math.random() * canvas.width;
           c.y = -40;
-          c.vx = (Math.random() - 0.5) * 3.5;
-          c.vy = Math.random() * 2.5 + 2;
+          c.vx = (Math.random() - 0.5) * 5;
+          c.vy = Math.random() * 5 + 4;
           c.drag = 0.99;
-          c.gravity = 0.08;
+          c.gravity = 0.16;
           c.opacity = 1;
-          c.size = Math.floor(Math.random() * 16) + 26;
+          c.scale = 0.8 + Math.random() * 0.5;
           c.emoji = emojis[Math.floor(Math.random() * emojis.length)];
         }
 
         ctx.save();
         ctx.translate(c.x, c.y);
         ctx.rotate(c.rotation);
+        if (c.scale !== 1) {
+          ctx.scale(c.scale, c.scale);
+        }
         ctx.globalAlpha = Math.max(0, Math.min(1, c.opacity));
-        ctx.font = `${c.size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
         ctx.fillText(c.emoji, 0, 0);
         ctx.restore();
-      });
+      }
 
       requestAnimationFrame(render);
     }
 
-    render();
+    requestAnimationFrame(render);
   }
 
   // ------------------------------------------------------------------------

@@ -36,10 +36,21 @@ def init_db():
             frozen INTEGER NOT NULL DEFAULT 0,
             start_time TEXT,
             completion_time TEXT,
-            created_at TEXT NOT NULL
+            created_at TEXT NOT NULL,
+            level_reached_at TEXT
         )
         """
     )
+    # Ensure level_reached_at exists for existing databases
+    try:
+        conn.execute("ALTER TABLE teams ADD COLUMN level_reached_at TEXT")
+    except Exception:
+        pass
+    try:
+        conn.execute("UPDATE teams SET level_reached_at = created_at WHERE level_reached_at IS NULL")
+    except Exception:
+        pass
+
     conn.execute(
         """
         CREATE TABLE IF NOT EXISTS event_state (
@@ -66,13 +77,12 @@ def now_iso():
 def set_team_level(team_id, level):
     """
     Force-set a team's current_level, bypassing normal forward progression.
-    Used for penalties (e.g. Level 4 Q1 wrong-answer demotion back to Level 1)
-    where a team needs to be pushed backward instead of forward.
+    Used for penalties or progression where team level changes.
     """
     conn = get_db()
     conn.execute(
-        "UPDATE teams SET current_level = ? WHERE team_id = ?",
-        (level, team_id),
+        "UPDATE teams SET current_level = ?, level_reached_at = ? WHERE team_id = ?",
+        (level, now_iso(), team_id),
     )
     conn.commit()
     conn.close()

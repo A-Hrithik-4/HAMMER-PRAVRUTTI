@@ -231,29 +231,32 @@ def update_team_level(team_id, level):
         return False
 
     conn = get_db()
+    now_str = now_iso()
     if level >= TOTAL_LEVELS + 1:
         conn.execute(
             """
             UPDATE teams
             SET current_level = ?,
+                level_reached_at = ?,
                 status = 'completed',
                 frozen = 0,
                 completion_time = ?
             WHERE team_id = ?
             """,
-            (level, now_iso(), team_id),
+            (level, now_str, now_str, team_id),
         )
     else:
         conn.execute(
             """
             UPDATE teams
             SET current_level = ?,
+                level_reached_at = ?,
                 status = 'playing',
                 frozen = 0,
                 completion_time = NULL
             WHERE team_id = ?
             """,
-            (level, team_id),
+            (level, now_str, team_id),
         )
     conn.commit()
     conn.close()
@@ -315,18 +318,22 @@ def register():
             )
 
         conn = get_db()
+        now_str = now_iso()
         try:
             conn.execute(
                 """
-                INSERT INTO teams (team_name, current_level, status, frozen, created_at)
-                VALUES (?, 0, 'registered', 0, ?)
+                INSERT INTO teams (team_name, current_level, status, frozen, created_at, level_reached_at)
+                VALUES (?, 0, 'registered', 0, ?, ?)
                 """,
-                (team_name, now_iso()),
+                (team_name, now_str, now_str),
             )
             conn.commit()
         except Exception:
             conn.close()
-            return render_template("register.html", error="That team name is taken.")
+            return render_template(
+                "register.html",
+                error="That team name is already taken. Please choose a unique team name.",
+            )
 
         new_team = conn.execute(
             "SELECT * FROM teams WHERE team_name = ?", (team_name,)
@@ -523,7 +530,13 @@ def level2_decoy():
 @app.route("/level/2/clues_are_here")
 @app.route("/level/2/clues-are-here.html")
 @require_team
-def level2_real():
+def level2_clues_redirect():
+    return redirect(url_for("level2_remove_me"))
+
+
+@app.route("/level/2/remove_me")
+@require_team
+def level2_remove_me():
     state = get_event_state()
     gate = _gate_or_none(g.team, state)
     if gate:
@@ -704,15 +717,17 @@ def boss_verify():
     if check_boss_all_answers(submitted):
         # Genuine victory!
         conn = get_db()
+        now_str = now_iso()
         conn.execute(
             """
             UPDATE teams
             SET current_level = ?,
+                level_reached_at = ?,
                 status = 'completed',
                 completion_time = ?
             WHERE team_id = ?
             """,
-            (TOTAL_LEVELS + 1, now_iso(), g.team["team_id"]),
+            (TOTAL_LEVELS + 1, now_str, now_str, g.team["team_id"]),
         )
         conn.commit()
         conn.close()
@@ -1053,6 +1068,57 @@ def leaderboard_page():
     return render_template("leaderboard.html", total_levels=TOTAL_LEVELS)
 
 
+def format_seconds_hhmmss(seconds):
+    if seconds is None:
+        return "00:00:00"
+    s = int(max(0, seconds))
+    h = s // 3600
+    m = (s % 3600) // 60
+    sec = s % 60
+    return f"{h:02d}:{m:02d}:{sec:02d}"
+
+
+def compute_team_time(team, state):
+    if not state:
+        return "00:00:00"
+    try:
+        start_str = state["event_start_time"]
+    except Exception:
+        start_str = None
+
+    if not start_str:
+        return "00:00:00"
+
+    try:
+        start = datetime.fromisoformat(start_str)
+        try:
+            total_paused = state["total_paused_seconds"] or 0
+        except Exception:
+            total_paused = 0
+
+        # Completed team: elapsed time from start to completion
+        status = team["status"] if "status" in team.keys() else ""
+        completion_time = team["completion_time"] if "completion_time" in team.keys() else None
+
+        if status == "completed" and completion_time:
+            finish = datetime.fromisoformat(completion_time)
+            secs = max(0, (finish - start).total_seconds() - total_paused)
+            return format_seconds_hhmmss(secs)
+
+        # In-progress team on level > 0: milestone time when they reached current level
+        current_level = team["current_level"] if "current_level" in team.keys() else 0
+        level_reached_at = team["level_reached_at"] if "level_reached_at" in team.keys() else None
+
+        if current_level > 0 and level_reached_at:
+            reached = datetime.fromisoformat(level_reached_at)
+            secs = max(0, (reached - start).total_seconds() - total_paused)
+            return format_seconds_hhmmss(secs)
+
+        return "00:00:00"
+    except Exception:
+        return "00:00:00"
+
+
 @app.route("/api/leaderboard")
 def api_leaderboard():
     conn = get_db()
@@ -1064,7 +1130,17 @@ def api_leaderboard():
     playing = [team for team in rows if team["status"] != "completed"]
 
     finished.sort(key=lambda team: team["completion_time"] or "")
-    playing.sort(key=lambda team: team["current_level"], reverse=True)
+    
+    def get_fcfs_sort_key(team):
+        lvl = team["current_level"] if "current_level" in team.keys() else 0
+        lvl_time = ""
+        if "level_reached_at" in team.keys() and team["level_reached_at"]:
+            lvl_time = team["level_reached_at"]
+        elif "created_at" in team.keys() and team["created_at"]:
+            lvl_time = team["created_at"]
+        return (-lvl, lvl_time)
+
+    playing.sort(key=get_fcfs_sort_key)
 
     ranked = finished + playing
     data = []
@@ -1075,6 +1151,7 @@ def api_leaderboard():
             "current_level": min(team["current_level"], TOTAL_LEVELS),
             "status": team["status"],
             "completion_time": team["completion_time"],
+            "time_formatted": compute_team_time(team, state),
         })
 
     return jsonify({

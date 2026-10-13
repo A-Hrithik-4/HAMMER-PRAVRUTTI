@@ -537,7 +537,7 @@ section + section {
 /* Scaled Grid Definition: Rank | Team | Level | Status | Qual */
 .lb-grid {
   display: grid;
-  grid-template-columns: 110px 1fr 140px 190px 180px; /* Adjusting for bigger badges */
+  grid-template-columns: 90px 1fr 130px 150px 180px 180px; /* 6 columns: Rank, Team, Level, Time, Status, Qual */
   gap: 0 16px;
   align-items: center;
   padding: 22px 32px; /* Extra room for large fonts */
@@ -555,6 +555,7 @@ section + section {
 
 .lb-head .col-rank,
 .lb-head .col-level,
+.lb-head .col-time,
 .lb-head .col-status {
   text-align: center;
 }
@@ -606,6 +607,15 @@ section + section {
 .lb-row .col-level strong {
   color: #f8fafc;
   font-size: 20px; /* Bumped active level size */
+}
+
+.lb-row .col-time {
+  text-align: center;
+  font-family: var(--font-code, monospace);
+  font-size: 18px;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 1px;
 }
 
 .lb-row .col-status {
