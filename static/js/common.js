@@ -192,10 +192,10 @@ document.addEventListener("DOMContentLoaded", () => {
 (function initAntiInspection() {
   const currentPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();
 
-  // Exemption: Level 3 and Level 4 require inspecting source code / DevTools
+  // Exemption: Level 2 and Level 4 allow inspecting source code / DevTools (Level 3 is strictly blocked)
   if (
-    currentPath === "/level/3" ||
-    currentPath.startsWith("/level/3/") ||
+    currentPath === "/level/2" ||
+    currentPath.startsWith("/level/2/") ||
     currentPath === "/level/4" ||
     currentPath.startsWith("/level/4/")
   ) {

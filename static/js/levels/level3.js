@@ -5,11 +5,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const q1Btn = document.getElementById("q1-btn");
   const cipherTargets = document.querySelectorAll(".cipher-target");
 
-  // Explicitly ensure right-click is enabled for inspecting
-  window.addEventListener("contextmenu", (e) => {
-    return true;
-  }, true);
-
   // Initialize organic random scatter (zero straight lines, fills all gaps)
   initOrganicScatter();
 

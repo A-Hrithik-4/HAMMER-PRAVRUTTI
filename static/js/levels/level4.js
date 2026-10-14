@@ -77,9 +77,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function unlockBrailleCard() {
-    if (!brailleCard) return;
-    brailleCard.classList.remove("locked-card");
-    brailleCard.classList.add("unlocked-card");
+    if (brailleCard) {
+      brailleCard.classList.remove("locked-card");
+      brailleCard.classList.add("unlocked-card");
+    }
+    const chartWrapper = document.getElementById("braille-chart-wrapper");
+    if (chartWrapper) {
+      chartWrapper.style.display = "flex";
+      if (window.lucide) lucide.createIcons();
+    }
     if (passkeyInput) passkeyInput.focus();
   }
 
