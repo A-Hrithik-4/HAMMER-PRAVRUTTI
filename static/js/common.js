@@ -192,8 +192,13 @@ document.addEventListener("DOMContentLoaded", () => {
 (function initAntiInspection() {
   const currentPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();
 
-  // Exemption: Level 4 requires inspecting HTML source code to find the hidden Braille code
-  if (currentPath === "/level/4" || currentPath.startsWith("/level/4/")) {
+  // Exemption: Level 3 and Level 4 require inspecting source code / DevTools
+  if (
+    currentPath === "/level/3" ||
+    currentPath.startsWith("/level/3/") ||
+    currentPath === "/level/4" ||
+    currentPath.startsWith("/level/4/")
+  ) {
     return;
   }
 

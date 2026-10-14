@@ -95,7 +95,7 @@
 
       <!-- BLOCK 2: COMPACT CIPHER FREQUENCY BOX (Locked until 9 is verified) -->
       <div class="card level4-card cipher-card {{ 'unlocked-card' if clue_unlocked else 'locked-card' }}" id="cipher-card-1">
-        <div class="lock-overlay" id="lock-overlay-1" style="{{ 'display: none;' if clue_unlocked else '' }}">
+        <div class="lock-overlay" id="lock-overlay-1"{% if clue_unlocked %} style="display: none;"{% endif %}>
           <i data-lucide="lock" class="lock-icon"></i>
           <span>FREQUENCY ENCRYPTED</span>
         </div>
