@@ -108,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateFullscreenUI() {
     const active = isFullscreen();
     document.body.classList.toggle('fullscreen-active', active);
+    document.documentElement.classList.toggle('fullscreen-active', active);
     if (fsBtn) {
       if (active) {
         if (fsText) fsText.textContent = 'EXIT FULL SCREEN';
