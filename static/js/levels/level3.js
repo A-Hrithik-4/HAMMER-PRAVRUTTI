@@ -198,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const exTop = (panelRect.top - canvasRect.top) - buffer;
     const exBottom = (panelRect.bottom - canvasRect.top) + buffer;
 
-    // Fixed locations of the 10 cipher characters to avoid overlapping
+    // Fixed locations of the designated cipher characters to avoid overlapping
     const targetPoints = [];
     cipherTargets.forEach((el) => {
       const r = el.getBoundingClientRect();
@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Skip anything overlapping the central panel
         if (x >= exLeft && x <= exRight && y >= exTop && y <= exBottom) continue;
 
-        // Skip anything colliding with the 10 cipher target letters
+        // Skip anything colliding with the cipher target letters
         let tooClose = false;
         for (const tp of targetPoints) {
           if (Math.hypot(x - tp.x, y - tp.y) < 26) {
