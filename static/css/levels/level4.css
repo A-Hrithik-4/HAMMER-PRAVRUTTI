@@ -32,7 +32,9 @@ html {
 
 /* Page Container & Compact Header Spacing */
 main {
-  padding-top: 14px !important;
+  padding-top: calc(var(--header-height, 58px) + 20px) !important;
+  padding-bottom: calc(var(--footer-height, 46px) + 20px) !important;
+  box-sizing: border-box !important;
 }
 
 .level4-wrapper {

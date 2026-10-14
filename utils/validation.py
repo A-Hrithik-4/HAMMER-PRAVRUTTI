@@ -43,41 +43,29 @@ def normalize_answer(raw: str) -> str:
 
 
 def check_level_answer(level: int, raw_answer: str) -> bool:
-    """Verify route-based answer for a given level."""
+    """Verify route-based answer for a given level.
+    Only specific exact answers are correct: lowercase, underscore, zero allowances."""
     expected = LEVEL_ROUTES.get(level)
-    if expected is None:
+    if expected is None or not raw_answer:
         return False
-    norm = normalize_answer(raw_answer)
-    if level == 1:
-        return norm in ("kolkata_knight_riders", "kolkata_knight_rider", "kolkataknightriders")
-    if level == 2:
-        return norm in ("chris_gayle", "gayle", "chrisgayle", "christopher_henry_gayle")
-    if level == 3:
-        if not raw_answer:
-            return False
-        clean = raw_answer.strip()
-        return clean in ("champ1ions", "champ1ons") and clean.islower()
-    if level == 4:
-        return norm in ("winning_bid", "winningbid")
-    return norm == expected
+    clean = str(raw_answer).strip().strip("/")
+    return clean == expected
 
 
 def check_step_answer(level: int, step_id: str, raw_answer: str) -> bool:
-    """Verify multi-step verification answers."""
-    norm = normalize_answer(raw_answer)
+    """Verify multi-step verification answers.
+    Strictly exact lowercase matches with zero allowances."""
+    if not raw_answer:
+        return False
+    clean = str(raw_answer).strip().strip("/")
     if level == 3:
-        return norm in ("champ1ons", "champions", "champion", "9", "09", "9_runs", "nine")
+        return clean == "9"
     if level == 4:
         if step_id in ("riddle", "q1"):
-            return norm == "braille"
+            return clean == "braille"
         if step_id in ("final", "passkey"):
-            return norm in ("winning_bid", "winningbid")
-    expected = STEP_ANSWERS.get((level, step_id))
-    if expected is None:
-        return False
-    if step_id == "q14":
-        return norm in ("0", "zero", "none")
-    return norm == expected
+            return clean == "winning_bid"
+    return False
 
 
 def check_level5_sequence(selected_sequence: list) -> bool:
@@ -92,16 +80,12 @@ def check_level5_sequence(selected_sequence: list) -> bool:
 
 
 def check_boss_all_answers(submitted: dict) -> bool:
-    """Verify Final Boss answers. All 3 must be correct."""
+    """Verify Final Boss answers. All 3 must be strictly correct."""
     if not isinstance(submitted, dict):
         return False
-    
-    q1 = normalize_answer(submitted.get("q1", ""))
-    q2 = normalize_answer(submitted.get("q2", ""))
-    q3 = normalize_answer(submitted.get("q3", ""))
 
-    q1_ok = q1 in ("anil_kumble", "anilkumble", "kumble")
-    q2_ok = q2 in ("20", "twenty", "20_dots", "20_dot_balls")
-    q3_ok = q3 in ("slap_gate", "slapgate", "slap_gate_controversy")
+    q1 = str(submitted.get("q1", "")).strip()
+    q2 = str(submitted.get("q2", "")).strip()
+    q3 = str(submitted.get("q3", "")).strip()
 
-    return q1_ok and q2_ok and q3_ok
+    return q1 == "anil_kumble" and q2 == "20" and q3 == "slap_gate"

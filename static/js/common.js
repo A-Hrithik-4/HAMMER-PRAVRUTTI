@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* --------------------------------------------------------------------------
    ANTI-INSPECTION & DEVTOOLS GUARD
-   Protects all levels from inspection except Level 3 (where inspection is required).
+   Protects all levels from inspection except Level 4 (where inspection is required).
    -------------------------------------------------------------------------- */
 (function initAntiInspection() {
   const currentPath = window.location.pathname.replace(/\/+$/, "").toLowerCase();

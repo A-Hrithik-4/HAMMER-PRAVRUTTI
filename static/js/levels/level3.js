@@ -58,7 +58,6 @@ document.addEventListener("DOMContentLoaded", () => {
         runFrequencySelector(1, "-7");
       } else {
         if (data.redirect) {
-          // TRAP: Any answer other than 9 silently resets team to Level 0
           window.location.href = data.redirect;
           return;
         }

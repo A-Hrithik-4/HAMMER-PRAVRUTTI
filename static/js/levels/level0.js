@@ -104,11 +104,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Keyboard shortcut listener:
-  // Common Sense Kids -> CSK -> Chennai Super Kings -> Ctrl + Shift + K (or Cmd + Shift + K on Mac)
   let unlocked = false;
 
-  async function triggerCSKUnlock() {
+  async function initializeSequence() {
     if (unlocked) return;
     unlocked = true;
     stopActiveAudio();
@@ -140,7 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (isCtrlOrCmd && isShift && isK) {
       e.preventDefault();
-      triggerCSKUnlock();
+      initializeSequence();
     }
   });
 

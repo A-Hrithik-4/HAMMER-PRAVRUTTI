@@ -2,13 +2,13 @@
    CYNERGY EVENT ACCESS GATE
    ========================================================= */
 .event-access-page {
-  min-height: calc(100vh - 80px);
+  min-height: calc(100vh - var(--header-height, 58px) - var(--footer-height, 46px) - 50px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
   position: relative;
   overflow: hidden;
-  padding: 60px 20px;
+  padding: 20px 20px;
   box-sizing: border-box;
 }
 /* ---------------------------------------------------------

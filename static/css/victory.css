@@ -13,7 +13,6 @@
   --bg-dark: #030712;
 }
 
-header, 
 #animated-bg {
   display: none !important;
 }
@@ -56,16 +55,18 @@ body::before {
 }
 
 main {
-  padding: 0 !important;
+  padding-top: calc(var(--header-height, 58px) + 20px) !important;
+  padding-bottom: calc(var(--footer-height, 46px) + 20px) !important;
   position: relative;
   z-index: 1;
+  box-sizing: border-box;
 }
 
 .victory-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: calc(100vh - var(--header-height, 58px) - var(--footer-height, 46px) - 40px);
   padding: 20px;
   box-sizing: border-box;
 }

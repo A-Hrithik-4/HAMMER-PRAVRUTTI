@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   }, true);
 
-  // 1. Riddle Verification (Answer: braille)
+  // 1. Riddle Verification
   if (riddleBtn) {
     riddleBtn.addEventListener("click", verifyRiddle);
   }
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => input.classList.remove("error"), 400);
   }
 
-  // 2. Final Passkey Submission (Answer: WINNING BID)
+  // 2. Final Passkey Submission
   if (form) {
     form.addEventListener("submit", handlePasskeySubmit);
   }

@@ -31,7 +31,9 @@ html {
 }
 
 main {
-  padding-top: 14px !important;
+  padding-top: calc(var(--header-height, 58px) + 20px) !important;
+  padding-bottom: calc(var(--footer-height, 46px) + 20px) !important;
+  box-sizing: border-box !important;
 }
 
 /* Outer Wrapper (Exact HAMMER Theme) */

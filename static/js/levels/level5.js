@@ -1,7 +1,7 @@
 /* Level 5 — The Shifting Grid JavaScript Logic (Flip Mechanics & Memory Verification) */
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Deterministic 50-cell grid mapping: 25 at IH27, 19 at IH12, 0 at IH26, 15 at IH44
+  // Deterministic 50-cell grid mapping
   const GRID_MAPPING = [
     14, 3, 17, 41, 12, 50, 7, 20, 31, 16,
     2, 19, 9, 28, 38, 1, 45, 44, 4, 33,
@@ -136,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
     clearBtn.addEventListener("click", resetAllCells);
   }
 
-  // Check Sequence Submission (Target: 25 -> 19 -> 0 -> 15)
+  // Check Sequence Submission
   if (checkBtn) {
     checkBtn.addEventListener("click", async () => {
       if (selectedTokens.length !== 4) return;

@@ -32,21 +32,6 @@
         <span class="summary-label">TIER ACCESS</span>
         <span class="summary-value gold-text">FRANCHISE OWNER</span>
       </div>
-
-      {% if team.completion_time %}
-      <div class="summary-row">
-        <span class="summary-label">TIMESTAMP</span>
-        <span class="summary-value white-text">
-          {% if team.completion_time.strftime %}
-            {{ team.completion_time.strftime('%d/%m/%Y • %H:%M:%S IST') }}
-          {% else %}
-            {% set parts = team.completion_time[:10].split('-') %}
-            {{ parts[2] }}/{{ parts[1] }}/{{ parts[0] }} • {{ team.completion_time[11:19] }} IST
-          {% endif %}
-        </span>
-      </div>
-      {% endif %}
-
     </div>
 
     <!-- Primary Action Button -->

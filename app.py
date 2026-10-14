@@ -60,7 +60,7 @@ app.config["SESSION_COOKIE_SECURE"] = os.environ.get(
 # =========================================================
 EVENT_ACCESS_PASSWORD = os.environ.get(
     "EVENT_ACCESS_PASSWORD",
-    "access_hammer_monisha_2644"
+    "hammer#?_machapasswordSIKTHU"
 )
 
 # =========================================================
@@ -587,7 +587,7 @@ def level_answer(level_num, answer):
         return render_template("levels/not_found.html"), 404
 
     # Level 3 clue mechanic: entering 9 shows -7 shuffle instead of skipping to Level 4
-    if level_num == 3 and answer.strip() in ("9", "09"):
+    if level_num == 3 and answer.strip() == "9":
         return redirect(url_for("level3_clue"))
 
     if check_level_answer(level_num, answer):
@@ -627,10 +627,9 @@ def verify_level_step(level_num):
 
     if level_num == 3:
         clean_ans = str(raw_answer).strip()
-        if clean_ans in ("9", "09", "9 runs", "9runs"):
+        if clean_ans == "9":
             return jsonify({"ok": True})
         else:
-            # TRAP: Any answer other than 9 resets team to Level 0 with ZERO hint!
             set_team_level(g.team["team_id"], 0)
             return jsonify({"ok": False, "redirect": url_for("level0")})
 

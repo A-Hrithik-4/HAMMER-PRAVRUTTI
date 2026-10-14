@@ -26,37 +26,42 @@ body {
   background: transparent !important;
 }
 
-/* Header: Sticky at top with fixed compact height */
+/* Header: Fixed at top with fixed compact height */
 header {
-  flex-shrink: 0 !important;
-  background: rgba(5, 8, 14, 0.9) !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: var(--header-height, 58px) !important;
+  background: rgba(5, 8, 14, 0.92) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  z-index: 500 !important;
+  z-index: 600 !important;
 }
 
 header .header-inner {
-  padding: 10px 32px !important;
+  height: 100% !important;
+  padding: 0 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
 }
 
-/* Footer: Fixed at bottom, fully visible and styled */
+/* Footer: Explicitly removed for Level 3 */
 footer {
-  flex-shrink: 0 !important;
-  background: #000000 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  padding: 8px 32px !important;
-  font-size: 11px !important;
-  font-family: var(--font-code, monospace) !important;
-  color: var(--text-secondary, #64748b) !important;
-  z-index: 100 !important;
+  display: none !important;
 }
 
-/* Main: Takes exact remaining height between header & footer, dead-centers content */
+/* Main: Takes full remaining height below fixed header down to screen bottom */
 main {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  position: relative !important;
+  position: fixed !important;
+  top: var(--header-height, 58px) !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
   width: 100% !important;
-  height: auto !important;
+  height: calc(100vh - var(--header-height, 58px)) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -64,6 +69,7 @@ main {
   background: #000000 !important;
   margin: 0 !important;
   padding: 0 !important;
+  box-sizing: border-box !important;
 }
 
 /* Screen Wrapper filling Main completely */
