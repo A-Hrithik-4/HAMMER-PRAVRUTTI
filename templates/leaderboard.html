@@ -9,9 +9,18 @@
 <div class="lb-container" id="lb-container" data-total-levels="{{ total_levels }}" data-qual-limit="8">
   
   <div class="lb-header">
-    <h1>LEADERBOARD</h1>
-    <div class="badge-trophy">
-      <i data-lucide="trophy"></i> TOP 8 QUALIFY
+    <div class="lb-title-group">
+      <h1>LEADERBOARD</h1>
+    </div>
+    <div class="lb-header-actions">
+      <div class="badge-trophy">
+        <i data-lucide="trophy"></i> TOP 8 QUALIFY
+      </div>
+      <div id="lb-timer-fs" class="lb-timer-display mono lb-fs-timer">00:00:00</div>
+      <button type="button" id="btn-fullscreen" class="btn-lb-fullscreen" title="Toggle Fullscreen">
+        <i data-lucide="maximize" id="fs-icon"></i>
+        <span id="fs-text">FULL SCREEN</span>
+      </button>
     </div>
   </div>
 

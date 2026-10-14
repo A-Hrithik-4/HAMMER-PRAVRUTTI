@@ -66,14 +66,88 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // --- Fullscreen Toggle Logic ---
+  const fsBtn = document.getElementById('btn-fullscreen');
+  const fsIcon = document.getElementById('fs-icon');
+  const fsText = document.getElementById('fs-text');
+
+  function isFullscreen() {
+    return !!(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement
+    );
+  }
+
+  function toggleFullscreen() {
+    if (!isFullscreen()) {
+      const el = document.documentElement;
+      if (el.requestFullscreen) {
+        el.requestFullscreen();
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      } else if (el.mozRequestFullScreen) {
+        el.mozRequestFullScreen();
+      } else if (el.msRequestFullscreen) {
+        el.msRequestFullscreen();
+      }
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        document.webkitExitFullscreen();
+      } else if (document.mozCancelFullScreen) {
+        document.mozCancelFullScreen();
+      } else if (document.msExitFullscreen) {
+        document.msExitFullscreen();
+      }
+    }
+  }
+
+  function updateFullscreenUI() {
+    const active = isFullscreen();
+    document.body.classList.toggle('fullscreen-active', active);
+    if (fsBtn) {
+      if (active) {
+        if (fsText) fsText.textContent = 'EXIT FULL SCREEN';
+        fsBtn.classList.add('active');
+        if (fsIcon) {
+          fsIcon.setAttribute('data-lucide', 'minimize');
+        }
+      } else {
+        if (fsText) fsText.textContent = 'FULL SCREEN';
+        fsBtn.classList.remove('active');
+        if (fsIcon) {
+          fsIcon.setAttribute('data-lucide', 'maximize');
+        }
+      }
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+  }
+
+  if (fsBtn) {
+    fsBtn.addEventListener('click', toggleFullscreen);
+  }
+
+  document.addEventListener('fullscreenchange', updateFullscreenUI);
+  document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+  document.addEventListener('mozfullscreenchange', updateFullscreenUI);
+  document.addEventListener('MSFullscreenChange', updateFullscreenUI);
+
   function updateTimer(seconds) {
-    const timerEl = document.getElementById('lb-timer');
-    if (!timerEl) return;
     const s = Math.floor(Math.max(0, seconds || 0));
     const h = String(Math.floor(s / 3600)).padStart(2, '0');
     const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
     const sec = String(s % 60).padStart(2, '0');
-    timerEl.textContent = `${h}:${m}:${sec}`;
+    const formatted = `${h}:${m}:${sec}`;
+
+    const timerEls = document.querySelectorAll('.lb-timer-display');
+    timerEls.forEach((el) => {
+      el.textContent = formatted;
+    });
   }
 
   function fetchLeaderboard() {

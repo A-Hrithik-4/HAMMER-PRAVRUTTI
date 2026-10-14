@@ -524,67 +524,141 @@ section + section {
 }
 
 .lb-container {
-  max-width: 1150px; /* Slightly wider to support enlarged fonts */
-  margin: 40px auto;
-  padding: 0 24px;
+  max-width: 1200px;
+  margin: 20px auto 40px;
+  padding: 0 20px;
   font-family: 'JetBrains Mono', monospace;
+  transition: all 0.2s ease;
 }
 
 /* Header Section */
 .lb-header {
-  text-align: center;
-  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
-.lb-header h1 {
+.lb-title-group h1 {
   font-family: 'Orbitron', sans-serif;
-  font-size: 38px; /* Bumped title size */
+  font-size: 28px;
   font-weight: 900;
-  letter-spacing: 4px;
+  letter-spacing: 3px;
   color: #ffffff;
-  margin: 0 0 14px 0;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+}
+
+.lb-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .badge-trophy {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 22px;
+  gap: 8px;
+  padding: 6px 16px;
   border-radius: 20px;
   background: rgba(6, 182, 212, 0.1);
   border: 1px solid var(--border-cyan);
   color: #67e8f9;
-  font-size: 14px; /* Bumped trophy badge size */
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
+}
+
+.badge-trophy svg {
+  width: 14px;
+  height: 14px;
+  color: #f59e0b;
+}
+
+/* Leaderboard Fullscreen Button */
+.btn-lb-fullscreen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  color: #67e8f9;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn-lb-fullscreen:hover {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);
+  transform: translateY(-1px);
+}
+
+.btn-lb-fullscreen.active {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.6);
+  color: #34d399;
+}
+
+.btn-lb-fullscreen svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Fullscreen Timer in Leaderboard Header */
+.lb-fs-timer {
+  display: none;
+  font-size: 16px;
+  font-weight: 800;
+  color: #38bdf8;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  padding: 4px 12px;
+  border-radius: 8px;
+  letter-spacing: 1px;
 }
 
 /* Outer Card Container */
 .lb-card {
   background: var(--bg-card);
   border: 1px solid var(--border-cyan);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
 }
 
-/* Scaled Grid Definition: Rank | Team | Level | Status | Qual */
+/* Scaled Grid Definition: 6 Columns preserved exactly */
 .lb-grid {
   display: grid;
-  grid-template-columns: 90px 1fr 130px 150px 180px 180px; /* 6 columns: Rank, Team, Level, Time, Status, Qual */
-  gap: 0 16px;
+  grid-template-columns: 80px 1fr 120px 140px 160px 170px;
+  gap: 0 14px;
   align-items: center;
-  padding: 22px 32px; /* Extra room for large fonts */
+  padding: 9px 24px;
 }
 
-/* Table Header (Enlarged for Projection) */
+/* Table Header */
 .lb-head {
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(15, 23, 42, 0.95);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 15px; /* Bumped from 11px */
+  font-size: 12px;
   font-weight: 800;
-  color: #94a3b8; /* Increased contrast */
-  letter-spacing: 2px;
+  color: #94a3b8;
+  letter-spacing: 1.5px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 10px 24px;
 }
 
 .lb-head .col-rank,
@@ -601,7 +675,7 @@ section + section {
 /* Table Body Rows */
 .lb-row {
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  font-size: 18px; /* Bumped body baseline text size */
+  font-size: 14px;
   color: #f8fafc;
   position: relative;
   transition: background 0.15s ease;
@@ -612,20 +686,20 @@ section + section {
 }
 
 .lb-row:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 /* Column Text Sizes */
 .lb-row .col-rank {
   font-weight: 800;
-  font-size: 20px; /* Bumped rank size */
+  font-size: 15px;
   color: #38bdf8;
   text-align: center;
 }
 
 .lb-row .col-team {
-  font-weight: 800;
-  font-size: 20px; /* Bumped team name size */
+  font-weight: 700;
+  font-size: 15px;
   color: #ffffff;
   white-space: nowrap;
   overflow: hidden;
@@ -635,21 +709,21 @@ section + section {
 .lb-row .col-level {
   text-align: center;
   color: #94a3b8;
-  font-size: 18px; /* Bumped level size */
+  font-size: 13px;
 }
 
 .lb-row .col-level strong {
   color: #f8fafc;
-  font-size: 20px; /* Bumped active level size */
+  font-size: 15px;
 }
 
 .lb-row .col-time {
   text-align: center;
   font-family: var(--font-code, monospace);
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 700;
   color: #38bdf8;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
 }
 
 .lb-row .col-status {
@@ -662,7 +736,7 @@ section + section {
 
 /* Qualified Row Accent */
 .lb-row.row-qualified {
-  background: rgba(16, 185, 129, 0.035);
+  background: rgba(16, 185, 129, 0.04);
 }
 
 .lb-row.row-qualified::before {
@@ -671,19 +745,19 @@ section + section {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 5px;
+  width: 4px;
   background: var(--emerald-bright);
-  box-shadow: 0 0 12px var(--emerald-bright);
+  box-shadow: 0 0 10px var(--emerald-bright);
 }
 
-/* Scaled-Up Status Badges */
+/* Status Badges */
 .badge-status {
   display: inline-block;
-  padding: 8px 16px; /* Roomier padding */
-  border-radius: 6px;
-  font-size: 13px; /* Bumped badge text size */
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
 }
 
 .badge-status.completed {
@@ -698,23 +772,113 @@ section + section {
   color: #38bdf8;
 }
 
-/* Scaled-Up Qualification Badge */
+/* Qualification Badge */
 .badge-qual {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 18px; /* Roomier padding */
-  border-radius: 20px;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 12px;
   background: rgba(16, 185, 129, 0.15);
   border: 1px solid var(--emerald-bright);
   color: var(--emerald-bright);
-  font-size: 13px; /* Bumped badge text size */
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
 }
 
 .badge-pending {
   color: #475569;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   FULLSCREEN LEADERBOARD MODE (Guarantees top 10+ teams fit on screen)
+   ========================================================================== */
+:fullscreen header,
+:fullscreen footer,
+body.fullscreen-active header,
+body.fullscreen-active footer {
+  display: none !important;
+}
+
+:fullscreen,
+body.fullscreen-active {
+  overflow: hidden !important;
+  background: #02050b !important;
+}
+
+:fullscreen .lb-container,
+body.fullscreen-active .lb-container {
+  max-width: 96vw !important;
+  width: 1440px !important;
+  margin: 10px auto !important;
+  padding: 0 16px !important;
+  height: calc(100vh - 20px) !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+:fullscreen .lb-fs-timer,
+body.fullscreen-active .lb-fs-timer {
+  display: inline-block;
+}
+
+:fullscreen .lb-header,
+body.fullscreen-active .lb-header {
+  margin-bottom: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+:fullscreen .lb-title-group h1,
+body.fullscreen-active .lb-title-group h1 {
+  font-size: 24px !important;
+  letter-spacing: 3px !important;
+}
+
+:fullscreen .lb-card,
+body.fullscreen-active .lb-card {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.95) !important;
+}
+
+:fullscreen .lb-head,
+body.fullscreen-active .lb-head {
+  padding: 8px 24px !important;
+  font-size: 11px !important;
+  flex-shrink: 0 !important;
+}
+
+:fullscreen .lb-body,
+body.fullscreen-active .lb-body {
+  overflow-y: auto !important;
+  flex: 1 1 auto !important;
+}
+
+:fullscreen .lb-grid,
+body.fullscreen-active .lb-grid {
+  padding: 7px 24px !important;
+}
+
+:fullscreen .lb-row,
+body.fullscreen-active .lb-row {
+  font-size: 13.5px !important;
+}
+
+:fullscreen .badge-status,
+body.fullscreen-active .badge-status {
+  padding: 2px 9px !important;
+  font-size: 10.5px !important;
+}
+
+:fullscreen .badge-qual,
+body.fullscreen-active .badge-qual {
+  padding: 2px 10px !important;
+  font-size: 10.5px !important;
 }
